@@ -1,0 +1,9271 @@
+{
+  "schemaVersion": 1,
+  "stores": [
+    {
+      "id": "A-001",
+      "zoneId": "A",
+      "floorId": "G",
+      "kind": "ANCHOR",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            296.4,
+            80
+          ],
+          [
+            563.6,
+            80
+          ],
+          [
+            600,
+            116.4
+          ],
+          [
+            600,
+            340
+          ],
+          [
+            260,
+            340
+          ],
+          [
+            260,
+            116.4
+          ]
+        ]
+      },
+      "shapeStyle": "chamfer",
+      "labelPoint": [
+        430.0,
+        210.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            418.0,
+            340
+          ],
+          [
+            442.0,
+            340
+          ]
+        ],
+        "accessPoint": [
+          430.0,
+          345
+        ],
+        "walkwayId": "N"
+      },
+      "name": "UNIQLO",
+      "category": "FASHION_SPORTS",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [
+        "aeon-bt"
+      ],
+      "openingHours": "10:00 - 22:00",
+      "description": "Apparel, footwear and sports essentials.",
+      "status": "OPEN"
+    },
+    {
+      "id": "A-002",
+      "zoneId": "A",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "rectangle",
+        "x": 600,
+        "y": 100,
+        "width": 41.803,
+        "height": 240
+      },
+      "shapeStyle": "rectangle",
+      "labelPoint": [
+        620.901,
+        220.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            610.45025,
+            340
+          ],
+          [
+            631.3517499999999,
+            340
+          ]
+        ],
+        "accessPoint": [
+          620.901,
+          345
+        ],
+        "walkwayId": "N"
+      },
+      "name": "PEDRO",
+      "category": "JEWELRY_ACCESSORIES",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [
+        "aeon-bt",
+        "aeon-tp"
+      ],
+      "openingHours": "10:00 - 22:00",
+      "description": "Jewelry, bags, eyewear and finishing touches.",
+      "status": "UNAVAILABLE"
+    },
+    {
+      "id": "A-003",
+      "zoneId": "A",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "rectangle",
+        "x": 641.803,
+        "y": 100,
+        "width": 56.557,
+        "height": 240
+      },
+      "shapeStyle": "rectangle",
+      "labelPoint": [
+        670.082,
+        220.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            658.082,
+            340
+          ],
+          [
+            682.082,
+            340
+          ]
+        ],
+        "accessPoint": [
+          670.082,
+          345
+        ],
+        "walkwayId": "N"
+      },
+      "name": "Watsons",
+      "category": "BEAUTY_WELLNESS",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [
+        "aeon-bt"
+      ],
+      "openingHours": "10:00 - 22:00",
+      "description": "Beauty, personal care and everyday wellbeing.",
+      "status": "CLOSED"
+    },
+    {
+      "id": "A-004",
+      "zoneId": "A",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "rectangle",
+        "x": 698.36,
+        "y": 100,
+        "width": 46.721,
+        "height": 240
+      },
+      "shapeStyle": "rectangle",
+      "labelPoint": [
+        721.721,
+        220.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            710.04075,
+            340
+          ],
+          [
+            733.40125,
+            340
+          ]
+        ],
+        "accessPoint": [
+          721.721,
+          345
+        ],
+        "walkwayId": "N"
+      },
+      "name": "MINISO",
+      "category": "HOME_LIFESTYLE",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [],
+      "openingHours": "10:00 - 22:00",
+      "description": "Useful objects and thoughtful details for daily living.",
+      "status": "OPEN"
+    },
+    {
+      "id": "A-005",
+      "zoneId": "A",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            756.589,
+            100
+          ],
+          [
+            797.507,
+            100
+          ],
+          [
+            809.015,
+            111.508
+          ],
+          [
+            809.015,
+            340
+          ],
+          [
+            745.081,
+            340
+          ],
+          [
+            745.081,
+            111.508
+          ]
+        ]
+      },
+      "shapeStyle": "chamfer",
+      "labelPoint": [
+        777.048,
+        220.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            765.048,
+            340
+          ],
+          [
+            789.048,
+            340
+          ]
+        ],
+        "accessPoint": [
+          777.048,
+          345
+        ],
+        "walkwayId": "N"
+      },
+      "name": "Mango",
+      "category": "FASHION_SPORTS",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [],
+      "openingHours": "10:00 - 22:00",
+      "description": "Apparel, footwear and sports essentials.",
+      "status": "OPEN"
+    },
+    {
+      "id": "A-006",
+      "zoneId": "A",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "rectangle",
+        "x": 809.015,
+        "y": 100,
+        "width": 39.344,
+        "height": 240
+      },
+      "shapeStyle": "rectangle",
+      "labelPoint": [
+        828.687,
+        220.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            818.851,
+            340
+          ],
+          [
+            838.523,
+            340
+          ]
+        ],
+        "accessPoint": [
+          828.687,
+          345
+        ],
+        "walkwayId": "N"
+      },
+      "name": "Levi's",
+      "category": "FASHION_SPORTS",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [
+        "aeon-bt"
+      ],
+      "openingHours": "10:00 - 22:00",
+      "description": "Apparel, footwear and sports essentials.",
+      "status": "OPEN"
+    },
+    {
+      "id": "A-007",
+      "zoneId": "A",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "rectangle",
+        "x": 848.359,
+        "y": 100,
+        "width": 51.639,
+        "height": 240
+      },
+      "shapeStyle": "rectangle",
+      "labelPoint": [
+        874.178,
+        220.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            862.178,
+            340
+          ],
+          [
+            886.178,
+            340
+          ]
+        ],
+        "accessPoint": [
+          874.178,
+          345
+        ],
+        "walkwayId": "N"
+      },
+      "name": "Charles & Keith",
+      "category": "JEWELRY_ACCESSORIES",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [
+        "aeon-bt",
+        "aeon-tp"
+      ],
+      "openingHours": "10:00 - 22:00",
+      "description": "Jewelry, bags, eyewear and finishing touches.",
+      "status": "OPEN"
+    },
+    {
+      "id": "A-008",
+      "zoneId": "A",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            907.523,
+            100
+          ],
+          [
+            934.276,
+            100
+          ],
+          [
+            941.801,
+            340
+          ],
+          [
+            899.998,
+            340
+          ]
+        ]
+      },
+      "shapeStyle": "trapezoid",
+      "labelPoint": [
+        920.899,
+        220.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            910.44825,
+            340
+          ],
+          [
+            931.34975,
+            340
+          ]
+        ],
+        "accessPoint": [
+          920.899,
+          345
+        ],
+        "walkwayId": "N"
+      },
+      "name": "Guardian",
+      "category": "BEAUTY_WELLNESS",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [],
+      "openingHours": "10:00 - 22:00",
+      "description": "Beauty, personal care and everyday wellbeing.",
+      "status": "OPEN"
+    },
+    {
+      "id": "A-009",
+      "zoneId": "A",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            951.981,
+            100
+          ],
+          [
+            988.178,
+            100
+          ],
+          [
+            998.358,
+            110.18
+          ],
+          [
+            998.358,
+            340
+          ],
+          [
+            941.801,
+            340
+          ],
+          [
+            941.801,
+            110.18
+          ]
+        ]
+      },
+      "shapeStyle": "chamfer",
+      "labelPoint": [
+        970.08,
+        220.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            958.08,
+            340
+          ],
+          [
+            982.08,
+            340
+          ]
+        ],
+        "accessPoint": [
+          970.08,
+          345
+        ],
+        "walkwayId": "N"
+      },
+      "name": "Daiso",
+      "category": "HOME_LIFESTYLE",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [],
+      "openingHours": "10:00 - 22:00",
+      "description": "Useful objects and thoughtful details for daily living.",
+      "status": "OPEN"
+    },
+    {
+      "id": "A-010",
+      "zoneId": "A",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "rectangle",
+        "x": 998.358,
+        "y": 100,
+        "width": 46.721,
+        "height": 240
+      },
+      "shapeStyle": "rectangle",
+      "labelPoint": [
+        1021.718,
+        220.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            1010.03775,
+            340
+          ],
+          [
+            1033.39825,
+            340
+          ]
+        ],
+        "accessPoint": [
+          1021.718,
+          345
+        ],
+        "walkwayId": "N"
+      },
+      "name": "Routine",
+      "category": "FASHION_SPORTS",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [
+        "aeon-bt"
+      ],
+      "openingHours": "10:00 - 22:00",
+      "description": "Apparel, footwear and sports essentials.",
+      "status": "CLOSED"
+    },
+    {
+      "id": "A-011",
+      "zoneId": "A",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "rectangle",
+        "x": 1045.079,
+        "y": 100,
+        "width": 63.934,
+        "height": 240
+      },
+      "shapeStyle": "rectangle",
+      "labelPoint": [
+        1077.046,
+        220.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            1065.046,
+            340
+          ],
+          [
+            1089.046,
+            340
+          ]
+        ],
+        "accessPoint": [
+          1077.046,
+          345
+        ],
+        "walkwayId": "N"
+      },
+      "name": "Nike",
+      "category": "FASHION_SPORTS",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [
+        "aeon-bt",
+        "aeon-tp"
+      ],
+      "openingHours": "10:00 - 22:00",
+      "description": "Apparel, footwear and sports essentials.",
+      "status": "OPEN"
+    },
+    {
+      "id": "A-012",
+      "zoneId": "A",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "rectangle",
+        "x": 1109.013,
+        "y": 100,
+        "width": 39.344,
+        "height": 240
+      },
+      "shapeStyle": "rectangle",
+      "labelPoint": [
+        1128.685,
+        220.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            1118.849,
+            340
+          ],
+          [
+            1138.521,
+            340
+          ]
+        ],
+        "accessPoint": [
+          1128.685,
+          345
+        ],
+        "walkwayId": "N"
+      },
+      "name": "LYN",
+      "category": "JEWELRY_ACCESSORIES",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [
+        "aeon-bt",
+        "aeon-tp"
+      ],
+      "openingHours": "10:00 - 22:00",
+      "description": "Jewelry, bags, eyewear and finishing touches.",
+      "status": "OPEN"
+    },
+    {
+      "id": "A-013",
+      "zoneId": "A",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            1157.652,
+            100
+          ],
+          [
+            1190.701,
+            100
+          ],
+          [
+            1199.996,
+            109.295
+          ],
+          [
+            1199.996,
+            340
+          ],
+          [
+            1148.357,
+            340
+          ],
+          [
+            1148.357,
+            109.295
+          ]
+        ]
+      },
+      "shapeStyle": "chamfer",
+      "labelPoint": [
+        1174.177,
+        220.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            1162.177,
+            340
+          ],
+          [
+            1186.177,
+            340
+          ]
+        ],
+        "accessPoint": [
+          1174.177,
+          345
+        ],
+        "walkwayId": "N"
+      },
+      "name": "Innisfree",
+      "category": "BEAUTY_WELLNESS",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [],
+      "openingHours": "10:00 - 22:00",
+      "description": "Beauty, personal care and everyday wellbeing.",
+      "status": "OPEN"
+    },
+    {
+      "id": "A-014",
+      "zoneId": "A",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "rectangle",
+        "x": 1199.996,
+        "y": 100,
+        "width": 41.803,
+        "height": 240
+      },
+      "shapeStyle": "rectangle",
+      "labelPoint": [
+        1220.898,
+        220.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            1210.44725,
+            340
+          ],
+          [
+            1231.3487499999999,
+            340
+          ]
+        ],
+        "accessPoint": [
+          1220.898,
+          345
+        ],
+        "walkwayId": "N"
+      },
+      "name": "JYSK",
+      "category": "HOME_LIFESTYLE",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [],
+      "openingHours": "10:00 - 22:00",
+      "description": "Useful objects and thoughtful details for daily living.",
+      "status": "OPEN"
+    },
+    {
+      "id": "A-015",
+      "zoneId": "A",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            1251.979,
+            100
+          ],
+          [
+            1288.176,
+            100
+          ],
+          [
+            1298.356,
+            340
+          ],
+          [
+            1241.799,
+            340
+          ]
+        ]
+      },
+      "shapeStyle": "trapezoid",
+      "labelPoint": [
+        1270.077,
+        220.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            1258.077,
+            340
+          ],
+          [
+            1282.077,
+            340
+          ]
+        ],
+        "accessPoint": [
+          1270.077,
+          345
+        ],
+        "walkwayId": "N"
+      },
+      "name": "Adidas",
+      "category": "FASHION_SPORTS",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [
+        "aeon-bt",
+        "aeon-directory"
+      ],
+      "openingHours": "10:00 - 22:00",
+      "description": "Apparel, footwear and sports essentials.",
+      "status": "OPEN"
+    },
+    {
+      "id": "A-016",
+      "zoneId": "A",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "rectangle",
+        "x": 1298.356,
+        "y": 100,
+        "width": 46.721,
+        "height": 240
+      },
+      "shapeStyle": "rectangle",
+      "labelPoint": [
+        1321.716,
+        220.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            1310.03575,
+            340
+          ],
+          [
+            1333.3962499999998,
+            340
+          ]
+        ],
+        "accessPoint": [
+          1321.716,
+          345
+        ],
+        "walkwayId": "N"
+      },
+      "name": "New Balance",
+      "category": "FASHION_SPORTS",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [],
+      "openingHours": "10:00 - 22:00",
+      "description": "Apparel, footwear and sports essentials.",
+      "status": "OPEN"
+    },
+    {
+      "id": "A-017",
+      "zoneId": "A",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            1356.585,
+            100
+          ],
+          [
+            1397.503,
+            100
+          ],
+          [
+            1409.011,
+            111.508
+          ],
+          [
+            1409.011,
+            340
+          ],
+          [
+            1345.077,
+            340
+          ],
+          [
+            1345.077,
+            111.508
+          ]
+        ]
+      },
+      "shapeStyle": "chamfer",
+      "labelPoint": [
+        1377.044,
+        220.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            1365.044,
+            340
+          ],
+          [
+            1389.044,
+            340
+          ]
+        ],
+        "accessPoint": [
+          1377.044,
+          345
+        ],
+        "walkwayId": "N"
+      },
+      "name": "Swarovski",
+      "category": "JEWELRY_ACCESSORIES",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [
+        "aeon-bt",
+        "aeon-tp"
+      ],
+      "openingHours": "10:00 - 22:00",
+      "description": "Jewelry, bags, eyewear and finishing touches.",
+      "status": "UNAVAILABLE"
+    },
+    {
+      "id": "A-018",
+      "zoneId": "A",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "rectangle",
+        "x": 1409.011,
+        "y": 100,
+        "width": 39.344,
+        "height": 240
+      },
+      "shapeStyle": "rectangle",
+      "labelPoint": [
+        1428.683,
+        220.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            1418.847,
+            340
+          ],
+          [
+            1438.519,
+            340
+          ]
+        ],
+        "accessPoint": [
+          1428.683,
+          345
+        ],
+        "walkwayId": "N"
+      },
+      "name": "Shiseido",
+      "category": "BEAUTY_WELLNESS",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [],
+      "openingHours": "10:00 - 22:00",
+      "description": "Beauty, personal care and everyday wellbeing.",
+      "status": "CLOSED"
+    },
+    {
+      "id": "A-019",
+      "zoneId": "A",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "rectangle",
+        "x": 1448.355,
+        "y": 100,
+        "width": 51.639,
+        "height": 240
+      },
+      "shapeStyle": "rectangle",
+      "labelPoint": [
+        1474.175,
+        220.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            1462.175,
+            340
+          ],
+          [
+            1486.175,
+            340
+          ]
+        ],
+        "accessPoint": [
+          1474.175,
+          345
+        ],
+        "walkwayId": "N"
+      },
+      "name": "Lock&Lock",
+      "category": "HOME_LIFESTYLE",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [],
+      "openingHours": "10:00 - 22:00",
+      "description": "Useful objects and thoughtful details for daily living.",
+      "status": "OPEN"
+    },
+    {
+      "id": "A-020",
+      "zoneId": "A",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "rectangle",
+        "x": 1499.994,
+        "y": 100,
+        "width": 41.803,
+        "height": 240
+      },
+      "shapeStyle": "rectangle",
+      "labelPoint": [
+        1520.895,
+        220.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            1510.44425,
+            340
+          ],
+          [
+            1531.34575,
+            340
+          ]
+        ],
+        "accessPoint": [
+          1520.895,
+          345
+        ],
+        "walkwayId": "N"
+      },
+      "name": "Skechers",
+      "category": "FASHION_SPORTS",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [],
+      "openingHours": "10:00 - 22:00",
+      "description": "Apparel, footwear and sports essentials.",
+      "status": "OPEN"
+    },
+    {
+      "id": "A-021",
+      "zoneId": "A",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            1551.977,
+            100
+          ],
+          [
+            1588.174,
+            100
+          ],
+          [
+            1598.354,
+            110.18
+          ],
+          [
+            1598.354,
+            340
+          ],
+          [
+            1541.797,
+            340
+          ],
+          [
+            1541.797,
+            110.18
+          ]
+        ]
+      },
+      "shapeStyle": "chamfer",
+      "labelPoint": [
+        1570.075,
+        220.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            1558.075,
+            340
+          ],
+          [
+            1582.075,
+            340
+          ]
+        ],
+        "accessPoint": [
+          1570.075,
+          345
+        ],
+        "walkwayId": "N"
+      },
+      "name": "ASICS",
+      "category": "FASHION_SPORTS",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [
+        "aeon-directory"
+      ],
+      "openingHours": "10:00 - 22:00",
+      "description": "Apparel, footwear and sports essentials.",
+      "status": "OPEN"
+    },
+    {
+      "id": "A-022",
+      "zoneId": "A",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            1606.764,
+            100
+          ],
+          [
+            1636.665,
+            100
+          ],
+          [
+            1645.075,
+            340
+          ],
+          [
+            1598.354,
+            340
+          ]
+        ]
+      },
+      "shapeStyle": "trapezoid",
+      "labelPoint": [
+        1621.715,
+        220.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            1610.03475,
+            340
+          ],
+          [
+            1633.3952499999998,
+            340
+          ]
+        ],
+        "accessPoint": [
+          1621.715,
+          345
+        ],
+        "walkwayId": "N"
+      },
+      "name": "IJC",
+      "category": "JEWELRY_ACCESSORIES",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [
+        "aeon-bt"
+      ],
+      "openingHours": "10:00 - 22:00",
+      "description": "Jewelry, bags, eyewear and finishing touches.",
+      "status": "OPEN"
+    },
+    {
+      "id": "A-023",
+      "zoneId": "A",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "rectangle",
+        "x": 1645.075,
+        "y": 100,
+        "width": 63.934,
+        "height": 240
+      },
+      "shapeStyle": "rectangle",
+      "labelPoint": [
+        1677.042,
+        220.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            1665.042,
+            340
+          ],
+          [
+            1689.042,
+            340
+          ]
+        ],
+        "accessPoint": [
+          1677.042,
+          345
+        ],
+        "walkwayId": "N"
+      },
+      "name": "The Face Shop",
+      "category": "BEAUTY_WELLNESS",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [],
+      "openingHours": "10:00 - 22:00",
+      "description": "Beauty, personal care and everyday wellbeing.",
+      "status": "OPEN"
+    },
+    {
+      "id": "A-024",
+      "zoneId": "A",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "rectangle",
+        "x": 1709.009,
+        "y": 100,
+        "width": 39.344,
+        "height": 240
+      },
+      "shapeStyle": "rectangle",
+      "labelPoint": [
+        1728.681,
+        220.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            1718.845,
+            340
+          ],
+          [
+            1738.517,
+            340
+          ]
+        ],
+        "accessPoint": [
+          1728.681,
+          345
+        ],
+        "walkwayId": "N"
+      },
+      "name": "Nitori",
+      "category": "HOME_LIFESTYLE",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [],
+      "openingHours": "10:00 - 22:00",
+      "description": "Useful objects and thoughtful details for daily living.",
+      "status": "OPEN"
+    },
+    {
+      "id": "A-025",
+      "zoneId": "A",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            1757.649,
+            100
+          ],
+          [
+            1790.704,
+            100
+          ],
+          [
+            1800.0,
+            109.296
+          ],
+          [
+            1800.0,
+            340
+          ],
+          [
+            1748.353,
+            340
+          ],
+          [
+            1748.353,
+            109.296
+          ]
+        ]
+      },
+      "shapeStyle": "chamfer",
+      "labelPoint": [
+        1774.177,
+        220.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            1762.177,
+            340
+          ],
+          [
+            1786.177,
+            340
+          ]
+        ],
+        "accessPoint": [
+          1774.177,
+          345
+        ],
+        "walkwayId": "N"
+      },
+      "name": "An Phước",
+      "category": "FASHION_SPORTS",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [
+        "aeon-directory"
+      ],
+      "openingHours": "10:00 - 22:00",
+      "description": "Apparel, footwear and sports essentials.",
+      "status": "CLOSED"
+    },
+    {
+      "id": "A-026",
+      "zoneId": "A",
+      "floorId": "G",
+      "kind": "ANCHOR",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            1836.4,
+            80
+          ],
+          [
+            2103.6,
+            80
+          ],
+          [
+            2140,
+            340
+          ],
+          [
+            1800,
+            340
+          ]
+        ]
+      },
+      "shapeStyle": "trapezoid",
+      "labelPoint": [
+        1970.0,
+        210.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            1958.0,
+            340
+          ],
+          [
+            1982.0,
+            340
+          ]
+        ],
+        "accessPoint": [
+          1970.0,
+          345
+        ],
+        "walkwayId": "N"
+      },
+      "name": "H&M",
+      "category": "FASHION_SPORTS",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [],
+      "openingHours": "10:00 - 22:00",
+      "description": "Apparel, footwear and sports essentials.",
+      "status": "OPEN"
+    },
+    {
+      "id": "E-001",
+      "zoneId": "E",
+      "floorId": "G",
+      "kind": "ANCHOR",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            260,
+            1420
+          ],
+          [
+            600,
+            1420
+          ],
+          [
+            600,
+            1643.6
+          ],
+          [
+            563.6,
+            1680
+          ],
+          [
+            296.4,
+            1680
+          ],
+          [
+            260,
+            1643.6
+          ]
+        ]
+      },
+      "shapeStyle": "chamfer",
+      "labelPoint": [
+        430.0,
+        1550.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            418.0,
+            1420
+          ],
+          [
+            442.0,
+            1420
+          ]
+        ],
+        "accessPoint": [
+          430.0,
+          1415
+        ],
+        "walkwayId": "S"
+      },
+      "name": "MUJI",
+      "category": "HOME_LIFESTYLE",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [],
+      "openingHours": "10:00 - 22:00",
+      "description": "Useful objects and thoughtful details for daily living.",
+      "status": "OPEN"
+    },
+    {
+      "id": "E-002",
+      "zoneId": "E",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "rectangle",
+        "x": 600,
+        "y": 1420,
+        "width": 50.893,
+        "height": 240
+      },
+      "shapeStyle": "rectangle",
+      "labelPoint": [
+        625.447,
+        1540.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            613.447,
+            1420
+          ],
+          [
+            637.447,
+            1420
+          ]
+        ],
+        "accessPoint": [
+          625.447,
+          1415
+        ],
+        "walkwayId": "S"
+      },
+      "name": "FAHASA",
+      "category": "SERVICES_SPECIALTY",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [],
+      "openingHours": "10:00 - 22:00",
+      "description": "Books, practical services and specialty finds.",
+      "status": "OPEN"
+    },
+    {
+      "id": "E-003",
+      "zoneId": "E",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            650.893,
+            1420
+          ],
+          [
+            720.536,
+            1420
+          ],
+          [
+            720.536,
+            1647.464
+          ],
+          [
+            708.0,
+            1660
+          ],
+          [
+            663.429,
+            1660
+          ],
+          [
+            650.893,
+            1647.464
+          ]
+        ]
+      },
+      "shapeStyle": "chamfer",
+      "labelPoint": [
+        685.715,
+        1540.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            673.715,
+            1420
+          ],
+          [
+            697.715,
+            1420
+          ]
+        ],
+        "accessPoint": [
+          685.715,
+          1415
+        ],
+        "walkwayId": "S"
+      },
+      "name": "ANTA",
+      "category": "FASHION_SPORTS",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [
+        "aeon-directory"
+      ],
+      "openingHours": "10:00 - 22:00",
+      "description": "Apparel, footwear and sports essentials.",
+      "status": "OPEN"
+    },
+    {
+      "id": "E-004",
+      "zoneId": "E",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "rectangle",
+        "x": 720.536,
+        "y": 1420,
+        "width": 42.857,
+        "height": 240
+      },
+      "shapeStyle": "rectangle",
+      "labelPoint": [
+        741.964,
+        1540.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            731.2497500000001,
+            1420
+          ],
+          [
+            752.67825,
+            1420
+          ]
+        ],
+        "accessPoint": [
+          741.964,
+          1415
+        ],
+        "walkwayId": "S"
+      },
+      "name": "JBL",
+      "category": "TECHNOLOGY",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [],
+      "openingHours": "10:00 - 22:00",
+      "description": "Devices, audio and connected accessories.",
+      "status": "OPEN"
+    },
+    {
+      "id": "E-005",
+      "zoneId": "E",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "rectangle",
+        "x": 763.393,
+        "y": 1420,
+        "width": 56.25,
+        "height": 240
+      },
+      "shapeStyle": "rectangle",
+      "labelPoint": [
+        791.518,
+        1540.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            779.518,
+            1420
+          ],
+          [
+            803.518,
+            1420
+          ]
+        ],
+        "accessPoint": [
+          791.518,
+          1415
+        ],
+        "walkwayId": "S"
+      },
+      "name": "Index Living Mall",
+      "category": "HOME_LIFESTYLE",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [],
+      "openingHours": "10:00 - 22:00",
+      "description": "Useful objects and thoughtful details for daily living.",
+      "status": "OPEN"
+    },
+    {
+      "id": "E-006",
+      "zoneId": "E",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "rectangle",
+        "x": 819.643,
+        "y": 1420,
+        "width": 45.536,
+        "height": 240
+      },
+      "shapeStyle": "rectangle",
+      "labelPoint": [
+        842.411,
+        1540.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            831.0269999999999,
+            1420
+          ],
+          [
+            853.795,
+            1420
+          ]
+        ],
+        "accessPoint": [
+          842.411,
+          1415
+        ],
+        "walkwayId": "S"
+      },
+      "name": "Tupperware",
+      "category": "HOME_LIFESTYLE",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [],
+      "openingHours": "10:00 - 22:00",
+      "description": "Useful objects and thoughtful details for daily living.",
+      "status": "OPEN"
+    },
+    {
+      "id": "E-007",
+      "zoneId": "E",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            865.179,
+            1420
+          ],
+          [
+            926.786,
+            1420
+          ],
+          [
+            926.786,
+            1648.911
+          ],
+          [
+            915.697,
+            1660
+          ],
+          [
+            876.268,
+            1660
+          ],
+          [
+            865.179,
+            1648.911
+          ]
+        ]
+      },
+      "shapeStyle": "chamfer",
+      "labelPoint": [
+        895.982,
+        1540.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            883.982,
+            1420
+          ],
+          [
+            907.982,
+            1420
+          ]
+        ],
+        "accessPoint": [
+          895.982,
+          1415
+        ],
+        "walkwayId": "S"
+      },
+      "name": "Phương Nam Bookstore",
+      "category": "SERVICES_SPECIALTY",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [],
+      "openingHours": "10:00 - 22:00",
+      "description": "Books, practical services and specialty finds.",
+      "status": "OPEN"
+    },
+    {
+      "id": "E-008",
+      "zoneId": "E",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "rectangle",
+        "x": 926.786,
+        "y": 1420,
+        "width": 50.893,
+        "height": 240
+      },
+      "shapeStyle": "rectangle",
+      "labelPoint": [
+        952.232,
+        1540.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            940.232,
+            1420
+          ],
+          [
+            964.232,
+            1420
+          ]
+        ],
+        "accessPoint": [
+          952.232,
+          1415
+        ],
+        "walkwayId": "S"
+      },
+      "name": "Calvin Klein",
+      "category": "FASHION_SPORTS",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [
+        "aeon-bt",
+        "aeon-directory"
+      ],
+      "openingHours": "10:00 - 22:00",
+      "description": "Apparel, footwear and sports essentials.",
+      "status": "UNAVAILABLE"
+    },
+    {
+      "id": "E-009",
+      "zoneId": "E",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "rectangle",
+        "x": 977.679,
+        "y": 1420,
+        "width": 69.643,
+        "height": 240
+      },
+      "shapeStyle": "rectangle",
+      "labelPoint": [
+        1012.5,
+        1540.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            1000.5,
+            1420
+          ],
+          [
+            1024.5,
+            1420
+          ]
+        ],
+        "accessPoint": [
+          1012.5,
+          1415
+        ],
+        "walkwayId": "S"
+      },
+      "name": "Garmin",
+      "category": "TECHNOLOGY",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [],
+      "openingHours": "10:00 - 22:00",
+      "description": "Devices, audio and connected accessories.",
+      "status": "CLOSED"
+    },
+    {
+      "id": "E-010",
+      "zoneId": "E",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            1047.322,
+            1420
+          ],
+          [
+            1090.179,
+            1420
+          ],
+          [
+            1082.465,
+            1660
+          ],
+          [
+            1055.036,
+            1660
+          ]
+        ]
+      },
+      "shapeStyle": "trapezoid",
+      "labelPoint": [
+        1068.75,
+        1540.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            1058.03575,
+            1420
+          ],
+          [
+            1079.46425,
+            1420
+          ]
+        ],
+        "accessPoint": [
+          1068.75,
+          1415
+        ],
+        "walkwayId": "S"
+      },
+      "name": "Elmich",
+      "category": "HOME_LIFESTYLE",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [],
+      "openingHours": "10:00 - 22:00",
+      "description": "Useful objects and thoughtful details for daily living.",
+      "status": "OPEN"
+    },
+    {
+      "id": "E-011",
+      "zoneId": "E",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            1090.179,
+            1420
+          ],
+          [
+            1146.429,
+            1420
+          ],
+          [
+            1146.429,
+            1649.875
+          ],
+          [
+            1136.304,
+            1660
+          ],
+          [
+            1100.304,
+            1660
+          ],
+          [
+            1090.179,
+            1649.875
+          ]
+        ]
+      },
+      "shapeStyle": "chamfer",
+      "labelPoint": [
+        1118.304,
+        1540.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            1106.304,
+            1420
+          ],
+          [
+            1130.304,
+            1420
+          ]
+        ],
+        "accessPoint": [
+          1118.304,
+          1415
+        ],
+        "walkwayId": "S"
+      },
+      "name": "Sunhouse",
+      "category": "HOME_LIFESTYLE",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [],
+      "openingHours": "10:00 - 22:00",
+      "description": "Useful objects and thoughtful details for daily living.",
+      "status": "OPEN"
+    },
+    {
+      "id": "E-012",
+      "zoneId": "E",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "rectangle",
+        "x": 1146.429,
+        "y": 1420,
+        "width": 45.536,
+        "height": 240
+      },
+      "shapeStyle": "rectangle",
+      "labelPoint": [
+        1169.197,
+        1540.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            1157.8129999999999,
+            1420
+          ],
+          [
+            1180.581,
+            1420
+          ]
+        ],
+        "accessPoint": [
+          1169.197,
+          1415
+        ],
+        "walkwayId": "S"
+      },
+      "name": "Pharmacity",
+      "category": "SERVICES_SPECIALTY",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [],
+      "openingHours": "10:00 - 22:00",
+      "description": "Books, practical services and specialty finds.",
+      "status": "OPEN"
+    },
+    {
+      "id": "E-013",
+      "zoneId": "E",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "rectangle",
+        "x": 1191.965,
+        "y": 1420,
+        "width": 61.607,
+        "height": 240
+      },
+      "shapeStyle": "rectangle",
+      "labelPoint": [
+        1222.768,
+        1540.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            1210.768,
+            1420
+          ],
+          [
+            1234.768,
+            1420
+          ]
+        ],
+        "accessPoint": [
+          1222.768,
+          1415
+        ],
+        "walkwayId": "S"
+      },
+      "name": "Canifa",
+      "category": "FASHION_SPORTS",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [
+        "aeon-directory"
+      ],
+      "openingHours": "10:00 - 22:00",
+      "description": "Apparel, footwear and sports essentials.",
+      "status": "OPEN"
+    },
+    {
+      "id": "E-014",
+      "zoneId": "E",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "rectangle",
+        "x": 1253.572,
+        "y": 1420,
+        "width": 50.893,
+        "height": 240
+      },
+      "shapeStyle": "rectangle",
+      "labelPoint": [
+        1279.018,
+        1540.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            1267.018,
+            1420
+          ],
+          [
+            1291.018,
+            1420
+          ]
+        ],
+        "accessPoint": [
+          1279.018,
+          1415
+        ],
+        "walkwayId": "S"
+      },
+      "name": "Dyson",
+      "category": "TECHNOLOGY",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [
+        "aeon-bt"
+      ],
+      "openingHours": "10:00 - 22:00",
+      "description": "Devices, audio and connected accessories.",
+      "status": "OPEN"
+    },
+    {
+      "id": "E-015",
+      "zoneId": "E",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            1304.465,
+            1420
+          ],
+          [
+            1374.108,
+            1420
+          ],
+          [
+            1374.108,
+            1647.464
+          ],
+          [
+            1361.572,
+            1660
+          ],
+          [
+            1317.001,
+            1660
+          ],
+          [
+            1304.465,
+            1647.464
+          ]
+        ]
+      },
+      "shapeStyle": "chamfer",
+      "labelPoint": [
+        1339.286,
+        1540.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            1327.286,
+            1420
+          ],
+          [
+            1351.286,
+            1420
+          ]
+        ],
+        "accessPoint": [
+          1339.286,
+          1415
+        ],
+        "walkwayId": "S"
+      },
+      "name": "Inochi",
+      "category": "HOME_LIFESTYLE",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [],
+      "openingHours": "10:00 - 22:00",
+      "description": "Useful objects and thoughtful details for daily living.",
+      "status": "OPEN"
+    },
+    {
+      "id": "E-016",
+      "zoneId": "E",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "rectangle",
+        "x": 1374.108,
+        "y": 1420,
+        "width": 42.857,
+        "height": 240
+      },
+      "shapeStyle": "rectangle",
+      "labelPoint": [
+        1395.536,
+        1540.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            1384.82175,
+            1420
+          ],
+          [
+            1406.25025,
+            1420
+          ]
+        ],
+        "accessPoint": [
+          1395.536,
+          1415
+        ],
+        "walkwayId": "S"
+      },
+      "name": "Hanoia",
+      "category": "HOME_LIFESTYLE",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [],
+      "openingHours": "10:00 - 22:00",
+      "description": "Useful objects and thoughtful details for daily living.",
+      "status": "CLOSED"
+    },
+    {
+      "id": "E-017",
+      "zoneId": "E",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            1416.965,
+            1420
+          ],
+          [
+            1473.215,
+            1420
+          ],
+          [
+            1463.09,
+            1660
+          ],
+          [
+            1427.09,
+            1660
+          ]
+        ]
+      },
+      "shapeStyle": "trapezoid",
+      "labelPoint": [
+        1445.09,
+        1540.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            1433.09,
+            1420
+          ],
+          [
+            1457.09,
+            1420
+          ]
+        ],
+        "accessPoint": [
+          1445.09,
+          1415
+        ],
+        "walkwayId": "S"
+      },
+      "name": "Long Châu",
+      "category": "SERVICES_SPECIALTY",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [],
+      "openingHours": "10:00 - 22:00",
+      "description": "Books, practical services and specialty finds.",
+      "status": "OPEN"
+    },
+    {
+      "id": "E-018",
+      "zoneId": "E",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "rectangle",
+        "x": 1473.215,
+        "y": 1420,
+        "width": 45.536,
+        "height": 240
+      },
+      "shapeStyle": "rectangle",
+      "labelPoint": [
+        1495.983,
+        1540.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            1484.599,
+            1420
+          ],
+          [
+            1507.367,
+            1420
+          ]
+        ],
+        "accessPoint": [
+          1495.983,
+          1415
+        ],
+        "walkwayId": "S"
+      },
+      "name": "Couple TX",
+      "category": "FASHION_SPORTS",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [
+        "aeon-bt"
+      ],
+      "openingHours": "10:00 - 22:00",
+      "description": "Apparel, footwear and sports essentials.",
+      "status": "OPEN"
+    },
+    {
+      "id": "E-019",
+      "zoneId": "E",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            1518.751,
+            1420
+          ],
+          [
+            1580.358,
+            1420
+          ],
+          [
+            1580.358,
+            1648.911
+          ],
+          [
+            1569.269,
+            1660
+          ],
+          [
+            1529.84,
+            1660
+          ],
+          [
+            1518.751,
+            1648.911
+          ]
+        ]
+      },
+      "shapeStyle": "chamfer",
+      "labelPoint": [
+        1549.554,
+        1540.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            1537.554,
+            1420
+          ],
+          [
+            1561.554,
+            1420
+          ]
+        ],
+        "accessPoint": [
+          1549.554,
+          1415
+        ],
+        "walkwayId": "S"
+      },
+      "name": "Anker",
+      "category": "TECHNOLOGY",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [],
+      "openingHours": "10:00 - 22:00",
+      "description": "Devices, audio and connected accessories.",
+      "status": "OPEN"
+    },
+    {
+      "id": "E-020",
+      "zoneId": "E",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "rectangle",
+        "x": 1580.358,
+        "y": 1420,
+        "width": 50.893,
+        "height": 240
+      },
+      "shapeStyle": "rectangle",
+      "labelPoint": [
+        1605.804,
+        1540.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            1593.804,
+            1420
+          ],
+          [
+            1617.804,
+            1420
+          ]
+        ],
+        "accessPoint": [
+          1605.804,
+          1415
+        ],
+        "walkwayId": "S"
+      },
+      "name": "BAYA",
+      "category": "HOME_LIFESTYLE",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [],
+      "openingHours": "10:00 - 22:00",
+      "description": "Useful objects and thoughtful details for daily living.",
+      "status": "OPEN"
+    },
+    {
+      "id": "E-021",
+      "zoneId": "E",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "rectangle",
+        "x": 1631.251,
+        "y": 1420,
+        "width": 69.643,
+        "height": 240
+      },
+      "shapeStyle": "rectangle",
+      "labelPoint": [
+        1666.072,
+        1540.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            1654.072,
+            1420
+          ],
+          [
+            1678.072,
+            1420
+          ]
+        ],
+        "accessPoint": [
+          1666.072,
+          1415
+        ],
+        "walkwayId": "S"
+      },
+      "name": "JAJU",
+      "category": "HOME_LIFESTYLE",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [],
+      "openingHours": "10:00 - 22:00",
+      "description": "Useful objects and thoughtful details for daily living.",
+      "status": "OPEN"
+    },
+    {
+      "id": "E-022",
+      "zoneId": "E",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "rectangle",
+        "x": 1700.894,
+        "y": 1420,
+        "width": 42.857,
+        "height": 240
+      },
+      "shapeStyle": "rectangle",
+      "labelPoint": [
+        1722.322,
+        1540.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            1711.60775,
+            1420
+          ],
+          [
+            1733.0362499999999,
+            1420
+          ]
+        ],
+        "accessPoint": [
+          1722.322,
+          1415
+        ],
+        "walkwayId": "S"
+      },
+      "name": "Photo Booth Studio",
+      "category": "SERVICES_SPECIALTY",
+      "nameOrigin": "FICTIONAL",
+      "referenceIds": [],
+      "openingHours": "10:00 - 22:00",
+      "description": "Books, practical services and specialty finds.",
+      "status": "OPEN"
+    },
+    {
+      "id": "E-023",
+      "zoneId": "E",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            1743.751,
+            1420
+          ],
+          [
+            1800.0,
+            1420
+          ],
+          [
+            1800.0,
+            1649.875
+          ],
+          [
+            1789.875,
+            1660
+          ],
+          [
+            1753.876,
+            1660
+          ],
+          [
+            1743.751,
+            1649.875
+          ]
+        ]
+      },
+      "shapeStyle": "chamfer",
+      "labelPoint": [
+        1771.875,
+        1540.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            1759.875,
+            1420
+          ],
+          [
+            1783.875,
+            1420
+          ]
+        ],
+        "accessPoint": [
+          1771.875,
+          1415
+        ],
+        "walkwayId": "S"
+      },
+      "name": "Ninomaxx",
+      "category": "FASHION_SPORTS",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [
+        "aeon-bt"
+      ],
+      "openingHours": "10:00 - 22:00",
+      "description": "Apparel, footwear and sports essentials.",
+      "status": "UNAVAILABLE"
+    },
+    {
+      "id": "E-024",
+      "zoneId": "E",
+      "floorId": "G",
+      "kind": "ANCHOR",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            1800,
+            1420
+          ],
+          [
+            2140,
+            1420
+          ],
+          [
+            2140,
+            1643.6
+          ],
+          [
+            2103.6,
+            1680
+          ],
+          [
+            1836.4,
+            1680
+          ],
+          [
+            1800,
+            1643.6
+          ]
+        ]
+      },
+      "shapeStyle": "chamfer",
+      "labelPoint": [
+        1970.0,
+        1550.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            1958.0,
+            1420
+          ],
+          [
+            1982.0,
+            1420
+          ]
+        ],
+        "accessPoint": [
+          1970.0,
+          1415
+        ],
+        "walkwayId": "S"
+      },
+      "name": "KOHNAN",
+      "category": "HOME_LIFESTYLE",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [
+        "aeon-bt"
+      ],
+      "openingHours": "10:00 - 22:00",
+      "description": "Useful objects and thoughtful details for daily living.",
+      "status": "OPEN"
+    },
+    {
+      "id": "B-001",
+      "zoneId": "B",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "rectangle",
+        "x": 40,
+        "y": 440,
+        "width": 120,
+        "height": 61.311
+      },
+      "shapeStyle": "rectangle",
+      "labelPoint": [
+        100.0,
+        470.656
+      ],
+      "frontage": {
+        "segment": [
+          [
+            160,
+            458.656
+          ],
+          [
+            160,
+            482.656
+          ]
+        ],
+        "accessPoint": [
+          165,
+          470.656
+        ],
+        "walkwayId": "W"
+      },
+      "name": "JINS",
+      "category": "JEWELRY_ACCESSORIES",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [
+        "aeon-tp"
+      ],
+      "openingHours": "10:00 - 22:00",
+      "description": "Jewelry, bags, eyewear and finishing touches.",
+      "status": "CLOSED"
+    },
+    {
+      "id": "D-001",
+      "zoneId": "D",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "rectangle",
+        "x": 2240,
+        "y": 440,
+        "width": 120,
+        "height": 61.311
+      },
+      "shapeStyle": "rectangle",
+      "labelPoint": [
+        2300.0,
+        470.656
+      ],
+      "frontage": {
+        "segment": [
+          [
+            2240,
+            458.656
+          ],
+          [
+            2240,
+            482.656
+          ]
+        ],
+        "accessPoint": [
+          2235,
+          470.656
+        ],
+        "walkwayId": "E"
+      },
+      "name": "Beauty Box",
+      "category": "BEAUTY_WELLNESS",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [
+        "aeon-bt",
+        "aeon-tp",
+        "aeon-directory"
+      ],
+      "openingHours": "10:00 - 22:00",
+      "description": "Beauty, personal care and everyday wellbeing.",
+      "status": "OPEN"
+    },
+    {
+      "id": "B-002",
+      "zoneId": "B",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            51.613,
+            501.311
+          ],
+          [
+            160,
+            501.311
+          ],
+          [
+            160,
+            584.262
+          ],
+          [
+            51.613,
+            584.262
+          ],
+          [
+            40,
+            572.649
+          ],
+          [
+            40,
+            512.924
+          ]
+        ]
+      },
+      "shapeStyle": "chamfer",
+      "labelPoint": [
+        100.0,
+        542.786
+      ],
+      "frontage": {
+        "segment": [
+          [
+            160,
+            530.786
+          ],
+          [
+            160,
+            554.786
+          ]
+        ],
+        "accessPoint": [
+          165,
+          542.786
+        ],
+        "walkwayId": "W"
+      },
+      "name": "Stitch & Care",
+      "category": "SERVICES_SPECIALTY",
+      "nameOrigin": "FICTIONAL",
+      "referenceIds": [],
+      "openingHours": "10:00 - 22:00",
+      "description": "Books, practical services and specialty finds.",
+      "status": "OPEN"
+    },
+    {
+      "id": "D-002",
+      "zoneId": "D",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "rectangle",
+        "x": 2240,
+        "y": 501.311,
+        "width": 120,
+        "height": 82.951
+      },
+      "shapeStyle": "rectangle",
+      "labelPoint": [
+        2300.0,
+        542.786
+      ],
+      "frontage": {
+        "segment": [
+          [
+            2240,
+            530.786
+          ],
+          [
+            2240,
+            554.786
+          ]
+        ],
+        "accessPoint": [
+          2235,
+          542.786
+        ],
+        "walkwayId": "E"
+      },
+      "name": "Key & Craft",
+      "category": "SERVICES_SPECIALTY",
+      "nameOrigin": "FICTIONAL",
+      "referenceIds": [],
+      "openingHours": "10:00 - 22:00",
+      "description": "Books, practical services and specialty finds.",
+      "status": "OPEN"
+    },
+    {
+      "id": "B-003",
+      "zoneId": "B",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "rectangle",
+        "x": 40,
+        "y": 584.262,
+        "width": 120,
+        "height": 68.525
+      },
+      "shapeStyle": "rectangle",
+      "labelPoint": [
+        100.0,
+        618.524
+      ],
+      "frontage": {
+        "segment": [
+          [
+            160,
+            606.524
+          ],
+          [
+            160,
+            630.524
+          ]
+        ],
+        "accessPoint": [
+          165,
+          618.524
+        ],
+        "walkwayId": "W"
+      },
+      "name": "Baskin-Robbins",
+      "category": "FOOD_BEVERAGE",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [],
+      "openingHours": "10:00 - 22:00",
+      "description": "Food, refreshments and a place to take a break.",
+      "status": "OPEN"
+    },
+    {
+      "id": "D-003",
+      "zoneId": "D",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "rectangle",
+        "x": 2240,
+        "y": 584.262,
+        "width": 120,
+        "height": 68.525
+      },
+      "shapeStyle": "rectangle",
+      "labelPoint": [
+        2300.0,
+        618.524
+      ],
+      "frontage": {
+        "segment": [
+          [
+            2240,
+            606.524
+          ],
+          [
+            2240,
+            630.524
+          ]
+        ],
+        "accessPoint": [
+          2235,
+          618.524
+        ],
+        "walkwayId": "E"
+      },
+      "name": "Häagen-Dazs",
+      "category": "FOOD_BEVERAGE",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [],
+      "openingHours": "10:00 - 22:00",
+      "description": "Food, refreshments and a place to take a break.",
+      "status": "OPEN"
+    },
+    {
+      "id": "B-004",
+      "zoneId": "B",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            53.128,
+            652.787
+          ],
+          [
+            160,
+            652.787
+          ],
+          [
+            160,
+            746.557
+          ],
+          [
+            53.128,
+            746.557
+          ],
+          [
+            40,
+            733.429
+          ],
+          [
+            40,
+            665.915
+          ]
+        ]
+      },
+      "shapeStyle": "chamfer",
+      "labelPoint": [
+        100.0,
+        699.672
+      ],
+      "frontage": {
+        "segment": [
+          [
+            160,
+            687.672
+          ],
+          [
+            160,
+            711.672
+          ]
+        ],
+        "accessPoint": [
+          165,
+          699.672
+        ],
+        "walkwayId": "W"
+      },
+      "name": "Bath & Body Works",
+      "category": "BEAUTY_WELLNESS",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [
+        "aeon-bt",
+        "aeon-directory"
+      ],
+      "openingHours": "10:00 - 22:00",
+      "description": "Beauty, personal care and everyday wellbeing.",
+      "status": "OPEN"
+    },
+    {
+      "id": "D-004",
+      "zoneId": "D",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "rectangle",
+        "x": 2240,
+        "y": 652.787,
+        "width": 120,
+        "height": 93.77
+      },
+      "shapeStyle": "rectangle",
+      "labelPoint": [
+        2300.0,
+        699.672
+      ],
+      "frontage": {
+        "segment": [
+          [
+            2240,
+            687.672
+          ],
+          [
+            2240,
+            711.672
+          ]
+        ],
+        "accessPoint": [
+          2235,
+          699.672
+        ],
+        "walkwayId": "E"
+      },
+      "name": "Huawei",
+      "category": "TECHNOLOGY",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [],
+      "openingHours": "10:00 - 22:00",
+      "description": "Devices, audio and connected accessories.",
+      "status": "CLOSED"
+    },
+    {
+      "id": "B-005",
+      "zoneId": "B",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "rectangle",
+        "x": 40,
+        "y": 746.557,
+        "width": 120,
+        "height": 57.705
+      },
+      "shapeStyle": "rectangle",
+      "labelPoint": [
+        100.0,
+        775.409
+      ],
+      "frontage": {
+        "segment": [
+          [
+            160,
+            763.409
+          ],
+          [
+            160,
+            787.409
+          ]
+        ],
+        "accessPoint": [
+          165,
+          775.409
+        ],
+        "walkwayId": "W"
+      },
+      "name": "OWNDAYS",
+      "category": "JEWELRY_ACCESSORIES",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [
+        "aeon-tp"
+      ],
+      "openingHours": "10:00 - 22:00",
+      "description": "Jewelry, bags, eyewear and finishing touches.",
+      "status": "OPEN"
+    },
+    {
+      "id": "D-005",
+      "zoneId": "D",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "rectangle",
+        "x": 2240,
+        "y": 746.557,
+        "width": 120,
+        "height": 57.705
+      },
+      "shapeStyle": "rectangle",
+      "labelPoint": [
+        2300.0,
+        775.409
+      ],
+      "frontage": {
+        "segment": [
+          [
+            2240,
+            763.409
+          ],
+          [
+            2240,
+            787.409
+          ]
+        ],
+        "accessPoint": [
+          2235,
+          775.409
+        ],
+        "walkwayId": "E"
+      },
+      "name": "Lush",
+      "category": "BEAUTY_WELLNESS",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [
+        "aeon-tp"
+      ],
+      "openingHours": "10:00 - 22:00",
+      "description": "Beauty, personal care and everyday wellbeing.",
+      "status": "OPEN"
+    },
+    {
+      "id": "B-006",
+      "zoneId": "B",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            50.603,
+            804.262
+          ],
+          [
+            160,
+            804.262
+          ],
+          [
+            160,
+            880.0
+          ],
+          [
+            50.603,
+            880.0
+          ],
+          [
+            40,
+            869.397
+          ],
+          [
+            40,
+            814.865
+          ]
+        ]
+      },
+      "shapeStyle": "chamfer",
+      "labelPoint": [
+        100.0,
+        842.131
+      ],
+      "frontage": {
+        "segment": [
+          [
+            160,
+            830.131
+          ],
+          [
+            160,
+            854.131
+          ]
+        ],
+        "accessPoint": [
+          165,
+          842.131
+        ],
+        "walkwayId": "W"
+      },
+      "name": "Gallery Gifts",
+      "category": "SERVICES_SPECIALTY",
+      "nameOrigin": "FICTIONAL",
+      "referenceIds": [],
+      "openingHours": "10:00 - 22:00",
+      "description": "Books, practical services and specialty finds.",
+      "status": "OPEN"
+    },
+    {
+      "id": "D-006",
+      "zoneId": "D",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "rectangle",
+        "x": 2240,
+        "y": 804.262,
+        "width": 120,
+        "height": 75.738
+      },
+      "shapeStyle": "rectangle",
+      "labelPoint": [
+        2300.0,
+        842.131
+      ],
+      "frontage": {
+        "segment": [
+          [
+            2240,
+            830.131
+          ],
+          [
+            2240,
+            854.131
+          ]
+        ],
+        "accessPoint": [
+          2235,
+          842.131
+        ],
+        "walkwayId": "E"
+      },
+      "name": "Art Paper Club",
+      "category": "SERVICES_SPECIALTY",
+      "nameOrigin": "FICTIONAL",
+      "referenceIds": [],
+      "openingHours": "10:00 - 22:00",
+      "description": "Books, practical services and specialty finds.",
+      "status": "OPEN"
+    },
+    {
+      "id": "B-007",
+      "zoneId": "B",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "rectangle",
+        "x": 40,
+        "y": 880.0,
+        "width": 120,
+        "height": 61.311
+      },
+      "shapeStyle": "rectangle",
+      "labelPoint": [
+        100.0,
+        910.655
+      ],
+      "frontage": {
+        "segment": [
+          [
+            160,
+            898.655
+          ],
+          [
+            160,
+            922.655
+          ]
+        ],
+        "accessPoint": [
+          165,
+          910.655
+        ],
+        "walkwayId": "W"
+      },
+      "name": "Marukame Udon",
+      "category": "FOOD_BEVERAGE",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [],
+      "openingHours": "10:00 - 22:00",
+      "description": "Food, refreshments and a place to take a break.",
+      "status": "OPEN"
+    },
+    {
+      "id": "D-007",
+      "zoneId": "D",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "rectangle",
+        "x": 2240,
+        "y": 880.0,
+        "width": 120,
+        "height": 61.311
+      },
+      "shapeStyle": "rectangle",
+      "labelPoint": [
+        2300.0,
+        910.655
+      ],
+      "frontage": {
+        "segment": [
+          [
+            2240,
+            898.655
+          ],
+          [
+            2240,
+            922.655
+          ]
+        ],
+        "accessPoint": [
+          2235,
+          910.655
+        ],
+        "walkwayId": "E"
+      },
+      "name": "Sukiya",
+      "category": "FOOD_BEVERAGE",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [],
+      "openingHours": "10:00 - 22:00",
+      "description": "Food, refreshments and a place to take a break.",
+      "status": "OPEN"
+    },
+    {
+      "id": "B-008",
+      "zoneId": "B",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            51.613,
+            941.311
+          ],
+          [
+            160,
+            941.311
+          ],
+          [
+            160,
+            1024.262
+          ],
+          [
+            51.613,
+            1024.262
+          ],
+          [
+            40,
+            1012.649
+          ],
+          [
+            40,
+            952.924
+          ]
+        ]
+      },
+      "shapeStyle": "chamfer",
+      "labelPoint": [
+        100.0,
+        982.787
+      ],
+      "frontage": {
+        "segment": [
+          [
+            160,
+            970.787
+          ],
+          [
+            160,
+            994.787
+          ]
+        ],
+        "accessPoint": [
+          165,
+          982.787
+        ],
+        "walkwayId": "W"
+      },
+      "name": "Laneige",
+      "category": "BEAUTY_WELLNESS",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [],
+      "openingHours": "10:00 - 22:00",
+      "description": "Beauty, personal care and everyday wellbeing.",
+      "status": "UNAVAILABLE"
+    },
+    {
+      "id": "D-008",
+      "zoneId": "D",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "rectangle",
+        "x": 2240,
+        "y": 941.311,
+        "width": 120,
+        "height": 82.951
+      },
+      "shapeStyle": "rectangle",
+      "labelPoint": [
+        2300.0,
+        982.787
+      ],
+      "frontage": {
+        "segment": [
+          [
+            2240,
+            970.787
+          ],
+          [
+            2240,
+            994.787
+          ]
+        ],
+        "accessPoint": [
+          2235,
+          982.787
+        ],
+        "walkwayId": "E"
+      },
+      "name": "Oppo",
+      "category": "TECHNOLOGY",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [],
+      "openingHours": "10:00 - 22:00",
+      "description": "Devices, audio and connected accessories.",
+      "status": "CLOSED"
+    },
+    {
+      "id": "B-009",
+      "zoneId": "B",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "rectangle",
+        "x": 40,
+        "y": 1024.262,
+        "width": 120,
+        "height": 68.525
+      },
+      "shapeStyle": "rectangle",
+      "labelPoint": [
+        100.0,
+        1058.524
+      ],
+      "frontage": {
+        "segment": [
+          [
+            160,
+            1046.524
+          ],
+          [
+            160,
+            1070.524
+          ]
+        ],
+        "accessPoint": [
+          165,
+          1058.524
+        ],
+        "walkwayId": "W"
+      },
+      "name": "Megane Prince",
+      "category": "JEWELRY_ACCESSORIES",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [
+        "aeon-bt"
+      ],
+      "openingHours": "10:00 - 22:00",
+      "description": "Jewelry, bags, eyewear and finishing touches.",
+      "status": "OPEN"
+    },
+    {
+      "id": "D-009",
+      "zoneId": "D",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "rectangle",
+        "x": 2240,
+        "y": 1024.262,
+        "width": 120,
+        "height": 68.525
+      },
+      "shapeStyle": "rectangle",
+      "labelPoint": [
+        2300.0,
+        1058.524
+      ],
+      "frontage": {
+        "segment": [
+          [
+            2240,
+            1046.524
+          ],
+          [
+            2240,
+            1070.524
+          ]
+        ],
+        "accessPoint": [
+          2235,
+          1058.524
+        ],
+        "walkwayId": "E"
+      },
+      "name": "Kiehl's",
+      "category": "BEAUTY_WELLNESS",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [],
+      "openingHours": "10:00 - 22:00",
+      "description": "Beauty, personal care and everyday wellbeing.",
+      "status": "OPEN"
+    },
+    {
+      "id": "B-010",
+      "zoneId": "B",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            53.128,
+            1092.787
+          ],
+          [
+            160,
+            1092.787
+          ],
+          [
+            160,
+            1186.557
+          ],
+          [
+            53.128,
+            1186.557
+          ],
+          [
+            40,
+            1173.429
+          ],
+          [
+            40,
+            1105.915
+          ]
+        ]
+      },
+      "shapeStyle": "chamfer",
+      "labelPoint": [
+        100.0,
+        1139.672
+      ],
+      "frontage": {
+        "segment": [
+          [
+            160,
+            1127.672
+          ],
+          [
+            160,
+            1151.672
+          ]
+        ],
+        "accessPoint": [
+          165,
+          1139.672
+        ],
+        "walkwayId": "W"
+      },
+      "name": "Green Parcel",
+      "category": "SERVICES_SPECIALTY",
+      "nameOrigin": "FICTIONAL",
+      "referenceIds": [],
+      "openingHours": "10:00 - 22:00",
+      "description": "Books, practical services and specialty finds.",
+      "status": "OPEN"
+    },
+    {
+      "id": "D-010",
+      "zoneId": "D",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "rectangle",
+        "x": 2240,
+        "y": 1092.787,
+        "width": 120,
+        "height": 93.77
+      },
+      "shapeStyle": "rectangle",
+      "labelPoint": [
+        2300.0,
+        1139.672
+      ],
+      "frontage": {
+        "segment": [
+          [
+            2240,
+            1127.672
+          ],
+          [
+            2240,
+            1151.672
+          ]
+        ],
+        "accessPoint": [
+          2235,
+          1139.672
+        ],
+        "walkwayId": "E"
+      },
+      "name": "GoGi House",
+      "category": "FOOD_BEVERAGE",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [],
+      "openingHours": "10:00 - 22:00",
+      "description": "Food, refreshments and a place to take a break.",
+      "status": "OPEN"
+    },
+    {
+      "id": "B-011",
+      "zoneId": "B",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "rectangle",
+        "x": 40,
+        "y": 1186.557,
+        "width": 120,
+        "height": 57.705
+      },
+      "shapeStyle": "rectangle",
+      "labelPoint": [
+        100.0,
+        1215.409
+      ],
+      "frontage": {
+        "segment": [
+          [
+            160,
+            1203.409
+          ],
+          [
+            160,
+            1227.409
+          ]
+        ],
+        "accessPoint": [
+          165,
+          1215.409
+        ],
+        "walkwayId": "W"
+      },
+      "name": "Manwah",
+      "category": "FOOD_BEVERAGE",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [],
+      "openingHours": "10:00 - 22:00",
+      "description": "Food, refreshments and a place to take a break.",
+      "status": "OPEN"
+    },
+    {
+      "id": "D-011",
+      "zoneId": "D",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "rectangle",
+        "x": 2240,
+        "y": 1186.557,
+        "width": 120,
+        "height": 57.705
+      },
+      "shapeStyle": "rectangle",
+      "labelPoint": [
+        2300.0,
+        1215.409
+      ],
+      "frontage": {
+        "segment": [
+          [
+            2240,
+            1203.409
+          ],
+          [
+            2240,
+            1227.409
+          ]
+        ],
+        "accessPoint": [
+          2235,
+          1215.409
+        ],
+        "walkwayId": "E"
+      },
+      "name": "Haidilao",
+      "category": "FOOD_BEVERAGE",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [],
+      "openingHours": "10:00 - 22:00",
+      "description": "Food, refreshments and a place to take a break.",
+      "status": "OPEN"
+    },
+    {
+      "id": "B-012",
+      "zoneId": "B",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            50.603,
+            1244.262
+          ],
+          [
+            160,
+            1244.262
+          ],
+          [
+            160,
+            1320.0
+          ],
+          [
+            50.603,
+            1320.0
+          ],
+          [
+            40,
+            1309.397
+          ],
+          [
+            40,
+            1254.865
+          ]
+        ]
+      },
+      "shapeStyle": "chamfer",
+      "labelPoint": [
+        100.0,
+        1282.131
+      ],
+      "frontage": {
+        "segment": [
+          [
+            160,
+            1270.131
+          ],
+          [
+            160,
+            1294.131
+          ]
+        ],
+        "accessPoint": [
+          165,
+          1282.131
+        ],
+        "walkwayId": "W"
+      },
+      "name": "The Body Shop",
+      "category": "BEAUTY_WELLNESS",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [],
+      "openingHours": "10:00 - 22:00",
+      "description": "Beauty, personal care and everyday wellbeing.",
+      "status": "CLOSED"
+    },
+    {
+      "id": "D-012",
+      "zoneId": "D",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "rectangle",
+        "x": 2240,
+        "y": 1244.262,
+        "width": 120,
+        "height": 75.738
+      },
+      "shapeStyle": "rectangle",
+      "labelPoint": [
+        2300.0,
+        1282.131
+      ],
+      "frontage": {
+        "segment": [
+          [
+            2240,
+            1270.131
+          ],
+          [
+            2240,
+            1294.131
+          ]
+        ],
+        "accessPoint": [
+          2235,
+          1282.131
+        ],
+        "walkwayId": "E"
+      },
+      "name": "Vivo",
+      "category": "TECHNOLOGY",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [],
+      "openingHours": "10:00 - 22:00",
+      "description": "Devices, audio and connected accessories.",
+      "status": "OPEN"
+    },
+    {
+      "id": "A-027",
+      "zoneId": "A",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "rectangle",
+        "x": 260,
+        "y": 440,
+        "width": 60.328,
+        "height": 160
+      },
+      "shapeStyle": "rectangle",
+      "labelPoint": [
+        290.164,
+        520.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            278.164,
+            440
+          ],
+          [
+            302.164,
+            440
+          ]
+        ],
+        "accessPoint": [
+          290.164,
+          435
+        ],
+        "walkwayId": "N"
+      },
+      "name": "iBasic",
+      "category": "FASHION_SPORTS",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [
+        "aeon-bt"
+      ],
+      "openingHours": "10:00 - 22:00",
+      "description": "Apparel, footwear and sports essentials.",
+      "status": "OPEN"
+    },
+    {
+      "id": "A-028",
+      "zoneId": "A",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "rectangle",
+        "x": 320.328,
+        "y": 440,
+        "width": 49.836,
+        "height": 160
+      },
+      "shapeStyle": "rectangle",
+      "labelPoint": [
+        345.246,
+        520.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            333.246,
+            440
+          ],
+          [
+            357.246,
+            440
+          ]
+        ],
+        "accessPoint": [
+          345.246,
+          435
+        ],
+        "walkwayId": "N"
+      },
+      "name": "Fossil",
+      "category": "JEWELRY_ACCESSORIES",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [
+        "aeon-tp"
+      ],
+      "openingHours": "10:00 - 22:00",
+      "description": "Jewelry, bags, eyewear and finishing touches.",
+      "status": "OPEN"
+    },
+    {
+      "id": "A-029",
+      "zoneId": "A",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            370.164,
+            440
+          ],
+          [
+            438.361,
+            440
+          ],
+          [
+            438.361,
+            587.725
+          ],
+          [
+            426.086,
+            600
+          ],
+          [
+            382.439,
+            600
+          ],
+          [
+            370.164,
+            587.725
+          ]
+        ]
+      },
+      "shapeStyle": "chamfer",
+      "labelPoint": [
+        404.262,
+        520.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            392.262,
+            440
+          ],
+          [
+            416.262,
+            440
+          ]
+        ],
+        "accessPoint": [
+          404.262,
+          435
+        ],
+        "walkwayId": "N"
+      },
+      "name": "L'Occitane",
+      "category": "BEAUTY_WELLNESS",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [],
+      "openingHours": "10:00 - 22:00",
+      "description": "Beauty, personal care and everyday wellbeing.",
+      "status": "OPEN"
+    },
+    {
+      "id": "A-030",
+      "zoneId": "A",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            438.361,
+            440
+          ],
+          [
+            480.328,
+            440
+          ],
+          [
+            472.774,
+            600
+          ],
+          [
+            445.915,
+            600
+          ]
+        ]
+      },
+      "shapeStyle": "trapezoid",
+      "labelPoint": [
+        459.344,
+        520.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            448.85224999999997,
+            440
+          ],
+          [
+            469.83575,
+            440
+          ]
+        ],
+        "accessPoint": [
+          459.344,
+          435
+        ],
+        "walkwayId": "N"
+      },
+      "name": "Giordano",
+      "category": "FASHION_SPORTS",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [
+        "aeon-bt"
+      ],
+      "openingHours": "10:00 - 22:00",
+      "description": "Apparel, footwear and sports essentials.",
+      "status": "OPEN"
+    },
+    {
+      "id": "A-031",
+      "zoneId": "A",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "rectangle",
+        "x": 480.328,
+        "y": 440,
+        "width": 55.082,
+        "height": 160
+      },
+      "shapeStyle": "rectangle",
+      "labelPoint": [
+        507.869,
+        520.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            495.869,
+            440
+          ],
+          [
+            519.869,
+            440
+          ]
+        ],
+        "accessPoint": [
+          507.869,
+          435
+        ],
+        "walkwayId": "N"
+      },
+      "name": "Daniel Wellington",
+      "category": "JEWELRY_ACCESSORIES",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [
+        "aeon-tp"
+      ],
+      "openingHours": "10:00 - 22:00",
+      "description": "Jewelry, bags, eyewear and finishing touches.",
+      "status": "OPEN"
+    },
+    {
+      "id": "A-032",
+      "zoneId": "A",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "rectangle",
+        "x": 535.41,
+        "y": 440,
+        "width": 44.59,
+        "height": 160
+      },
+      "shapeStyle": "rectangle",
+      "labelPoint": [
+        557.705,
+        520.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            546.5575,
+            440
+          ],
+          [
+            568.8525000000001,
+            440
+          ]
+        ],
+        "accessPoint": [
+          557.705,
+          435
+        ],
+        "walkwayId": "N"
+      },
+      "name": "Yves Rocher",
+      "category": "BEAUTY_WELLNESS",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [],
+      "openingHours": "10:00 - 22:00",
+      "description": "Beauty, personal care and everyday wellbeing.",
+      "status": "UNAVAILABLE"
+    },
+    {
+      "id": "A-033",
+      "zoneId": "A",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            580.0,
+            440
+          ],
+          [
+            640.328,
+            440
+          ],
+          [
+            640.328,
+            589.141
+          ],
+          [
+            629.469,
+            600
+          ],
+          [
+            590.859,
+            600
+          ],
+          [
+            580.0,
+            589.141
+          ]
+        ]
+      },
+      "shapeStyle": "chamfer",
+      "labelPoint": [
+        610.164,
+        520.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            598.164,
+            440
+          ],
+          [
+            622.164,
+            440
+          ]
+        ],
+        "accessPoint": [
+          610.164,
+          435
+        ],
+        "walkwayId": "N"
+      },
+      "name": "Tommy Hilfiger",
+      "category": "FASHION_SPORTS",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [
+        "aeon-bt"
+      ],
+      "openingHours": "10:00 - 22:00",
+      "description": "Apparel, footwear and sports essentials.",
+      "status": "CLOSED"
+    },
+    {
+      "id": "A-034",
+      "zoneId": "A",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "rectangle",
+        "x": 640.328,
+        "y": 440,
+        "width": 49.836,
+        "height": 160
+      },
+      "shapeStyle": "rectangle",
+      "labelPoint": [
+        665.246,
+        520.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            653.246,
+            440
+          ],
+          [
+            677.246,
+            440
+          ]
+        ],
+        "accessPoint": [
+          665.246,
+          435
+        ],
+        "walkwayId": "N"
+      },
+      "name": "Casio",
+      "category": "JEWELRY_ACCESSORIES",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [],
+      "openingHours": "10:00 - 22:00",
+      "description": "Jewelry, bags, eyewear and finishing touches.",
+      "status": "OPEN"
+    },
+    {
+      "id": "A-035",
+      "zoneId": "A",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "rectangle",
+        "x": 690.164,
+        "y": 440,
+        "width": 68.197,
+        "height": 160
+      },
+      "shapeStyle": "rectangle",
+      "labelPoint": [
+        724.263,
+        520.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            712.263,
+            440
+          ],
+          [
+            736.263,
+            440
+          ]
+        ],
+        "accessPoint": [
+          724.263,
+          435
+        ],
+        "walkwayId": "N"
+      },
+      "name": "Nature Republic",
+      "category": "BEAUTY_WELLNESS",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [],
+      "openingHours": "10:00 - 22:00",
+      "description": "Beauty, personal care and everyday wellbeing.",
+      "status": "OPEN"
+    },
+    {
+      "id": "A-036",
+      "zoneId": "A",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "rectangle",
+        "x": 758.361,
+        "y": 440,
+        "width": 41.967,
+        "height": 160
+      },
+      "shapeStyle": "rectangle",
+      "labelPoint": [
+        779.345,
+        520.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            768.85325,
+            440
+          ],
+          [
+            789.83675,
+            440
+          ]
+        ],
+        "accessPoint": [
+          779.345,
+          435
+        ],
+        "walkwayId": "N"
+      },
+      "name": "MLB",
+      "category": "FASHION_SPORTS",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [
+        "aeon-bt"
+      ],
+      "openingHours": "10:00 - 22:00",
+      "description": "Apparel, footwear and sports essentials.",
+      "status": "OPEN"
+    },
+    {
+      "id": "A-037",
+      "zoneId": "A",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            800.328,
+            440
+          ],
+          [
+            855.41,
+            440
+          ],
+          [
+            855.41,
+            590.085
+          ],
+          [
+            845.495,
+            600
+          ],
+          [
+            810.243,
+            600
+          ],
+          [
+            800.328,
+            590.085
+          ]
+        ]
+      },
+      "shapeStyle": "chamfer",
+      "labelPoint": [
+        827.869,
+        520.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            815.869,
+            440
+          ],
+          [
+            839.869,
+            440
+          ]
+        ],
+        "accessPoint": [
+          827.869,
+          435
+        ],
+        "walkwayId": "N"
+      },
+      "name": "Samsonite",
+      "category": "JEWELRY_ACCESSORIES",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [
+        "aeon-bt"
+      ],
+      "openingHours": "10:00 - 22:00",
+      "description": "Jewelry, bags, eyewear and finishing touches.",
+      "status": "OPEN"
+    },
+    {
+      "id": "A-038",
+      "zoneId": "A",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "rectangle",
+        "x": 855.41,
+        "y": 440,
+        "width": 44.59,
+        "height": 160
+      },
+      "shapeStyle": "rectangle",
+      "labelPoint": [
+        877.705,
+        520.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            866.5575,
+            440
+          ],
+          [
+            888.8525000000001,
+            440
+          ]
+        ],
+        "accessPoint": [
+          877.705,
+          435
+        ],
+        "walkwayId": "N"
+      },
+      "name": "SkinFood",
+      "category": "BEAUTY_WELLNESS",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [],
+      "openingHours": "10:00 - 22:00",
+      "description": "Beauty, personal care and everyday wellbeing.",
+      "status": "OPEN"
+    },
+    {
+      "id": "F-001",
+      "zoneId": "F",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "rectangle",
+        "x": 260,
+        "y": 600,
+        "width": 41.967,
+        "height": 160
+      },
+      "shapeStyle": "rectangle",
+      "labelPoint": [
+        280.983,
+        680.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            270.49125,
+            760
+          ],
+          [
+            291.47475000000003,
+            760
+          ]
+        ],
+        "accessPoint": [
+          280.983,
+          765
+        ],
+        "walkwayId": "X"
+      },
+      "name": "Kichi-Kichi",
+      "category": "FOOD_BEVERAGE",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [],
+      "openingHours": "10:00 - 22:00",
+      "description": "Food, refreshments and a place to take a break.",
+      "status": "OPEN"
+    },
+    {
+      "id": "F-002",
+      "zoneId": "F",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "rectangle",
+        "x": 301.967,
+        "y": 600,
+        "width": 55.082,
+        "height": 160
+      },
+      "shapeStyle": "rectangle",
+      "labelPoint": [
+        329.508,
+        680.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            317.508,
+            760
+          ],
+          [
+            341.508,
+            760
+          ]
+        ],
+        "accessPoint": [
+          329.508,
+          765
+        ],
+        "walkwayId": "X"
+      },
+      "name": "GUESS",
+      "category": "FASHION_SPORTS",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [
+        "aeon-bt"
+      ],
+      "openingHours": "10:00 - 22:00",
+      "description": "Apparel, footwear and sports essentials.",
+      "status": "CLOSED"
+    },
+    {
+      "id": "F-003",
+      "zoneId": "F",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            365.075,
+            600
+          ],
+          [
+            393.613,
+            600
+          ],
+          [
+            401.639,
+            608.026
+          ],
+          [
+            401.639,
+            760
+          ],
+          [
+            357.049,
+            760
+          ],
+          [
+            357.049,
+            608.026
+          ]
+        ]
+      },
+      "shapeStyle": "chamfer",
+      "labelPoint": [
+        379.344,
+        680.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            368.1965,
+            760
+          ],
+          [
+            390.4915,
+            760
+          ]
+        ],
+        "accessPoint": [
+          379.344,
+          765
+        ],
+        "walkwayId": "X"
+      },
+      "name": "Sumo Yakiniku",
+      "category": "FOOD_BEVERAGE",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [],
+      "openingHours": "10:00 - 22:00",
+      "description": "Food, refreshments and a place to take a break.",
+      "status": "OPEN"
+    },
+    {
+      "id": "F-004",
+      "zoneId": "F",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "rectangle",
+        "x": 401.639,
+        "y": 600,
+        "width": 60.328,
+        "height": 160
+      },
+      "shapeStyle": "rectangle",
+      "labelPoint": [
+        431.803,
+        680.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            419.803,
+            760
+          ],
+          [
+            443.803,
+            760
+          ]
+        ],
+        "accessPoint": [
+          431.803,
+          765
+        ],
+        "walkwayId": "X"
+      },
+      "name": "Pizza 4P's",
+      "category": "FOOD_BEVERAGE",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [],
+      "openingHours": "10:00 - 22:00",
+      "description": "Food, refreshments and a place to take a break.",
+      "status": "OPEN"
+    },
+    {
+      "id": "F-005",
+      "zoneId": "F",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "rectangle",
+        "x": 461.967,
+        "y": 600,
+        "width": 49.836,
+        "height": 160
+      },
+      "shapeStyle": "rectangle",
+      "labelPoint": [
+        486.885,
+        680.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            474.885,
+            760
+          ],
+          [
+            498.885,
+            760
+          ]
+        ],
+        "accessPoint": [
+          486.885,
+          765
+        ],
+        "walkwayId": "X"
+      },
+      "name": "Lacoste",
+      "category": "FASHION_SPORTS",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [],
+      "openingHours": "10:00 - 22:00",
+      "description": "Apparel, footwear and sports essentials.",
+      "status": "OPEN"
+    },
+    {
+      "id": "F-006",
+      "zoneId": "F",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            524.078,
+            600
+          ],
+          [
+            567.725,
+            600
+          ],
+          [
+            580.0,
+            760
+          ],
+          [
+            511.803,
+            760
+          ]
+        ]
+      },
+      "shapeStyle": "trapezoid",
+      "labelPoint": [
+        545.901,
+        680.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            533.901,
+            760
+          ],
+          [
+            557.901,
+            760
+          ]
+        ],
+        "accessPoint": [
+          545.901,
+          765
+        ],
+        "walkwayId": "X"
+      },
+      "name": "Pizza Hut",
+      "category": "FOOD_BEVERAGE",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [],
+      "openingHours": "10:00 - 22:00",
+      "description": "Food, refreshments and a place to take a break.",
+      "status": "OPEN"
+    },
+    {
+      "id": "F-007",
+      "zoneId": "F",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            587.554,
+            600
+          ],
+          [
+            614.413,
+            600
+          ],
+          [
+            621.967,
+            607.554
+          ],
+          [
+            621.967,
+            760
+          ],
+          [
+            580.0,
+            760
+          ],
+          [
+            580.0,
+            607.554
+          ]
+        ]
+      },
+      "shapeStyle": "chamfer",
+      "labelPoint": [
+        600.984,
+        680.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            590.49225,
+            760
+          ],
+          [
+            611.4757500000001,
+            760
+          ]
+        ],
+        "accessPoint": [
+          600.984,
+          765
+        ],
+        "walkwayId": "X"
+      },
+      "name": "Pepper Lunch",
+      "category": "FOOD_BEVERAGE",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [],
+      "openingHours": "10:00 - 22:00",
+      "description": "Food, refreshments and a place to take a break.",
+      "status": "OPEN"
+    },
+    {
+      "id": "F-008",
+      "zoneId": "F",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "rectangle",
+        "x": 621.967,
+        "y": 600,
+        "width": 55.082,
+        "height": 160
+      },
+      "shapeStyle": "rectangle",
+      "labelPoint": [
+        649.508,
+        680.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            637.508,
+            760
+          ],
+          [
+            661.508,
+            760
+          ]
+        ],
+        "accessPoint": [
+          649.508,
+          765
+        ],
+        "walkwayId": "X"
+      },
+      "name": "Converse",
+      "category": "FASHION_SPORTS",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [],
+      "openingHours": "10:00 - 22:00",
+      "description": "Apparel, footwear and sports essentials.",
+      "status": "OPEN"
+    },
+    {
+      "id": "F-009",
+      "zoneId": "F",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "rectangle",
+        "x": 677.049,
+        "y": 600,
+        "width": 44.59,
+        "height": 160
+      },
+      "shapeStyle": "rectangle",
+      "labelPoint": [
+        699.344,
+        680.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            688.1965,
+            760
+          ],
+          [
+            710.4915000000001,
+            760
+          ]
+        ],
+        "accessPoint": [
+          699.344,
+          765
+        ],
+        "walkwayId": "X"
+      },
+      "name": "Bonchon",
+      "category": "FOOD_BEVERAGE",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [
+        "aeon-directory"
+      ],
+      "openingHours": "10:00 - 22:00",
+      "description": "Food, refreshments and a place to take a break.",
+      "status": "UNAVAILABLE"
+    },
+    {
+      "id": "F-010",
+      "zoneId": "F",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "rectangle",
+        "x": 721.639,
+        "y": 600,
+        "width": 60.328,
+        "height": 160
+      },
+      "shapeStyle": "rectangle",
+      "labelPoint": [
+        751.803,
+        680.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            739.803,
+            760
+          ],
+          [
+            763.803,
+            760
+          ]
+        ],
+        "accessPoint": [
+          751.803,
+          765
+        ],
+        "walkwayId": "X"
+      },
+      "name": "Boat Noodle",
+      "category": "FOOD_BEVERAGE",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [
+        "aeon-directory"
+      ],
+      "openingHours": "10:00 - 22:00",
+      "description": "Food, refreshments and a place to take a break.",
+      "status": "CLOSED"
+    },
+    {
+      "id": "F-011",
+      "zoneId": "F",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            790.937,
+            600
+          ],
+          [
+            822.833,
+            600
+          ],
+          [
+            831.803,
+            608.97
+          ],
+          [
+            831.803,
+            760
+          ],
+          [
+            781.967,
+            760
+          ],
+          [
+            781.967,
+            608.97
+          ]
+        ]
+      },
+      "shapeStyle": "chamfer",
+      "labelPoint": [
+        806.885,
+        680.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            794.885,
+            760
+          ],
+          [
+            818.885,
+            760
+          ]
+        ],
+        "accessPoint": [
+          806.885,
+          765
+        ],
+        "walkwayId": "X"
+      },
+      "name": "Vans",
+      "category": "FASHION_SPORTS",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [],
+      "openingHours": "10:00 - 22:00",
+      "description": "Apparel, footwear and sports essentials.",
+      "status": "OPEN"
+    },
+    {
+      "id": "F-012",
+      "zoneId": "F",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "rectangle",
+        "x": 831.803,
+        "y": 600,
+        "width": 68.197,
+        "height": 160
+      },
+      "shapeStyle": "rectangle",
+      "labelPoint": [
+        865.901,
+        680.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            853.901,
+            760
+          ],
+          [
+            877.901,
+            760
+          ]
+        ],
+        "accessPoint": [
+          865.901,
+          765
+        ],
+        "walkwayId": "X"
+      },
+      "name": "ThaiExpress",
+      "category": "FOOD_BEVERAGE",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [],
+      "openingHours": "10:00 - 22:00",
+      "description": "Food, refreshments and a place to take a break.",
+      "status": "OPEN"
+    },
+    {
+      "id": "D-013",
+      "zoneId": "D",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            1500,
+            440
+          ],
+          [
+            1549.836,
+            440
+          ],
+          [
+            1540.866,
+            600
+          ],
+          [
+            1508.97,
+            600
+          ]
+        ]
+      },
+      "shapeStyle": "trapezoid",
+      "labelPoint": [
+        1524.918,
+        520.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            1512.918,
+            440
+          ],
+          [
+            1536.918,
+            440
+          ]
+        ],
+        "accessPoint": [
+          1524.918,
+          435
+        ],
+        "walkwayId": "N"
+      },
+      "name": "Belkin",
+      "category": "TECHNOLOGY",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [],
+      "openingHours": "10:00 - 22:00",
+      "description": "Devices, audio and connected accessories.",
+      "status": "OPEN"
+    },
+    {
+      "id": "D-014",
+      "zoneId": "D",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "rectangle",
+        "x": 1549.836,
+        "y": 440,
+        "width": 68.197,
+        "height": 160
+      },
+      "shapeStyle": "rectangle",
+      "labelPoint": [
+        1583.935,
+        520.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            1571.935,
+            440
+          ],
+          [
+            1595.935,
+            440
+          ]
+        ],
+        "accessPoint": [
+          1583.935,
+          435
+        ],
+        "walkwayId": "N"
+      },
+      "name": "Bảo Tín Mạnh Hải",
+      "category": "JEWELRY_ACCESSORIES",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [
+        "aeon-tp",
+        "aeon-directory"
+      ],
+      "openingHours": "10:00 - 22:00",
+      "description": "Jewelry, bags, eyewear and finishing touches.",
+      "status": "OPEN"
+    },
+    {
+      "id": "D-015",
+      "zoneId": "D",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            1618.033,
+            440
+          ],
+          [
+            1660.0,
+            440
+          ],
+          [
+            1660.0,
+            592.446
+          ],
+          [
+            1652.446,
+            600
+          ],
+          [
+            1625.587,
+            600
+          ],
+          [
+            1618.033,
+            592.446
+          ]
+        ]
+      },
+      "shapeStyle": "chamfer",
+      "labelPoint": [
+        1639.016,
+        520.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            1628.5242500000002,
+            440
+          ],
+          [
+            1649.50775,
+            440
+          ]
+        ],
+        "accessPoint": [
+          1639.016,
+          435
+        ],
+        "walkwayId": "N"
+      },
+      "name": "Puma",
+      "category": "FASHION_SPORTS",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [],
+      "openingHours": "10:00 - 22:00",
+      "description": "Apparel, footwear and sports essentials.",
+      "status": "OPEN"
+    },
+    {
+      "id": "D-016",
+      "zoneId": "D",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "rectangle",
+        "x": 1660.0,
+        "y": 440,
+        "width": 55.082,
+        "height": 160
+      },
+      "shapeStyle": "rectangle",
+      "labelPoint": [
+        1687.541,
+        520.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            1675.541,
+            440
+          ],
+          [
+            1699.541,
+            440
+          ]
+        ],
+        "accessPoint": [
+          1687.541,
+          435
+        ],
+        "walkwayId": "N"
+      },
+      "name": "Ugreen",
+      "category": "TECHNOLOGY",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [],
+      "openingHours": "10:00 - 22:00",
+      "description": "Devices, audio and connected accessories.",
+      "status": "OPEN"
+    },
+    {
+      "id": "D-017",
+      "zoneId": "D",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "rectangle",
+        "x": 1715.082,
+        "y": 440,
+        "width": 44.59,
+        "height": 160
+      },
+      "shapeStyle": "rectangle",
+      "labelPoint": [
+        1737.377,
+        520.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            1726.2295,
+            440
+          ],
+          [
+            1748.5245,
+            440
+          ]
+        ],
+        "accessPoint": [
+          1737.377,
+          435
+        ],
+        "walkwayId": "N"
+      },
+      "name": "Coach",
+      "category": "JEWELRY_ACCESSORIES",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [
+        "aeon-tp"
+      ],
+      "openingHours": "10:00 - 22:00",
+      "description": "Jewelry, bags, eyewear and finishing touches.",
+      "status": "CLOSED"
+    },
+    {
+      "id": "D-018",
+      "zoneId": "D",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "rectangle",
+        "x": 1759.672,
+        "y": 440,
+        "width": 60.328,
+        "height": 160
+      },
+      "shapeStyle": "rectangle",
+      "labelPoint": [
+        1789.836,
+        520.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            1777.836,
+            440
+          ],
+          [
+            1801.836,
+            440
+          ]
+        ],
+        "accessPoint": [
+          1789.836,
+          435
+        ],
+        "walkwayId": "N"
+      },
+      "name": "Reebok",
+      "category": "FASHION_SPORTS",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [],
+      "openingHours": "10:00 - 22:00",
+      "description": "Apparel, footwear and sports essentials.",
+      "status": "OPEN"
+    },
+    {
+      "id": "D-019",
+      "zoneId": "D",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            1820.0,
+            440
+          ],
+          [
+            1869.836,
+            440
+          ],
+          [
+            1869.836,
+            591.03
+          ],
+          [
+            1860.866,
+            600
+          ],
+          [
+            1828.97,
+            600
+          ],
+          [
+            1820.0,
+            591.03
+          ]
+        ]
+      },
+      "shapeStyle": "chamfer",
+      "labelPoint": [
+        1844.918,
+        520.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            1832.918,
+            440
+          ],
+          [
+            1856.918,
+            440
+          ]
+        ],
+        "accessPoint": [
+          1844.918,
+          435
+        ],
+        "walkwayId": "N"
+      },
+      "name": "Huy Thanh",
+      "category": "JEWELRY_ACCESSORIES",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [
+        "aeon-tp"
+      ],
+      "openingHours": "10:00 - 22:00",
+      "description": "Jewelry, bags, eyewear and finishing touches.",
+      "status": "OPEN"
+    },
+    {
+      "id": "D-020",
+      "zoneId": "D",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            1869.836,
+            440
+          ],
+          [
+            1938.033,
+            440
+          ],
+          [
+            1925.758,
+            600
+          ],
+          [
+            1882.111,
+            600
+          ]
+        ]
+      },
+      "shapeStyle": "trapezoid",
+      "labelPoint": [
+        1903.935,
+        520.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            1891.935,
+            440
+          ],
+          [
+            1915.935,
+            440
+          ]
+        ],
+        "accessPoint": [
+          1903.935,
+          435
+        ],
+        "walkwayId": "N"
+      },
+      "name": "Under Armour",
+      "category": "FASHION_SPORTS",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [],
+      "openingHours": "10:00 - 22:00",
+      "description": "Apparel, footwear and sports essentials.",
+      "status": "OPEN"
+    },
+    {
+      "id": "D-021",
+      "zoneId": "D",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "rectangle",
+        "x": 1938.033,
+        "y": 440,
+        "width": 41.967,
+        "height": 160
+      },
+      "shapeStyle": "rectangle",
+      "labelPoint": [
+        1959.016,
+        520.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            1948.5242500000002,
+            440
+          ],
+          [
+            1969.50775,
+            440
+          ]
+        ],
+        "accessPoint": [
+          1959.016,
+          435
+        ],
+        "walkwayId": "N"
+      },
+      "name": "Decathlon",
+      "category": "FASHION_SPORTS",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [],
+      "openingHours": "10:00 - 22:00",
+      "description": "Apparel, footwear and sports essentials.",
+      "status": "OPEN"
+    },
+    {
+      "id": "D-022",
+      "zoneId": "D",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "rectangle",
+        "x": 1980.0,
+        "y": 440,
+        "width": 55.082,
+        "height": 160
+      },
+      "shapeStyle": "rectangle",
+      "labelPoint": [
+        2007.541,
+        520.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            1995.541,
+            440
+          ],
+          [
+            2019.541,
+            440
+          ]
+        ],
+        "accessPoint": [
+          2007.541,
+          435
+        ],
+        "walkwayId": "N"
+      },
+      "name": "Onitsuka Tiger",
+      "category": "FASHION_SPORTS",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [],
+      "openingHours": "10:00 - 22:00",
+      "description": "Apparel, footwear and sports essentials.",
+      "status": "OPEN"
+    },
+    {
+      "id": "D-023",
+      "zoneId": "D",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            2035.082,
+            440
+          ],
+          [
+            2079.672,
+            440
+          ],
+          [
+            2079.672,
+            591.974
+          ],
+          [
+            2071.646,
+            600
+          ],
+          [
+            2043.108,
+            600
+          ],
+          [
+            2035.082,
+            591.974
+          ]
+        ]
+      },
+      "shapeStyle": "chamfer",
+      "labelPoint": [
+        2057.377,
+        520.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            2046.2295,
+            440
+          ],
+          [
+            2068.5245,
+            440
+          ]
+        ],
+        "accessPoint": [
+          2057.377,
+          435
+        ],
+        "walkwayId": "N"
+      },
+      "name": "Li-Ning",
+      "category": "FASHION_SPORTS",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [],
+      "openingHours": "10:00 - 22:00",
+      "description": "Apparel, footwear and sports essentials.",
+      "status": "OPEN"
+    },
+    {
+      "id": "D-024",
+      "zoneId": "D",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "rectangle",
+        "x": 2079.672,
+        "y": 440,
+        "width": 60.328,
+        "height": 160
+      },
+      "shapeStyle": "rectangle",
+      "labelPoint": [
+        2109.836,
+        520.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            2097.836,
+            440
+          ],
+          [
+            2121.836,
+            440
+          ]
+        ],
+        "accessPoint": [
+          2109.836,
+          435
+        ],
+        "walkwayId": "N"
+      },
+      "name": "361°",
+      "category": "FASHION_SPORTS",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [],
+      "openingHours": "10:00 - 22:00",
+      "description": "Apparel, footwear and sports essentials.",
+      "status": "UNAVAILABLE"
+    },
+    {
+      "id": "D-025",
+      "zoneId": "D",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "rectangle",
+        "x": 1500,
+        "y": 600,
+        "width": 68.197,
+        "height": 160
+      },
+      "shapeStyle": "rectangle",
+      "labelPoint": [
+        1534.099,
+        680.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            1522.099,
+            760
+          ],
+          [
+            1546.099,
+            760
+          ]
+        ],
+        "accessPoint": [
+          1534.099,
+          765
+        ],
+        "walkwayId": "X"
+      },
+      "name": "ABC-MART",
+      "category": "FASHION_SPORTS",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [
+        "aeon-directory"
+      ],
+      "openingHours": "10:00 - 22:00",
+      "description": "Apparel, footwear and sports essentials.",
+      "status": "CLOSED"
+    },
+    {
+      "id": "D-026",
+      "zoneId": "D",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "rectangle",
+        "x": 1568.197,
+        "y": 600,
+        "width": 41.967,
+        "height": 160
+      },
+      "shapeStyle": "rectangle",
+      "labelPoint": [
+        1589.18,
+        680.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            1578.6882500000002,
+            760
+          ],
+          [
+            1599.67175,
+            760
+          ]
+        ],
+        "accessPoint": [
+          1589.18,
+          765
+        ],
+        "walkwayId": "X"
+      },
+      "name": "Aristino",
+      "category": "FASHION_SPORTS",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [],
+      "openingHours": "10:00 - 22:00",
+      "description": "Apparel, footwear and sports essentials.",
+      "status": "OPEN"
+    },
+    {
+      "id": "D-027",
+      "zoneId": "D",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            1620.079,
+            600
+          ],
+          [
+            1655.331,
+            600
+          ],
+          [
+            1665.246,
+            609.915
+          ],
+          [
+            1665.246,
+            760
+          ],
+          [
+            1610.164,
+            760
+          ],
+          [
+            1610.164,
+            609.915
+          ]
+        ]
+      },
+      "shapeStyle": "chamfer",
+      "labelPoint": [
+        1637.705,
+        680.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            1625.705,
+            760
+          ],
+          [
+            1649.705,
+            760
+          ]
+        ],
+        "accessPoint": [
+          1637.705,
+          765
+        ],
+        "walkwayId": "X"
+      },
+      "name": "Ohui",
+      "category": "BEAUTY_WELLNESS",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [],
+      "openingHours": "10:00 - 22:00",
+      "description": "Beauty, personal care and everyday wellbeing.",
+      "status": "OPEN"
+    },
+    {
+      "id": "D-028",
+      "zoneId": "D",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "rectangle",
+        "x": 1665.246,
+        "y": 600,
+        "width": 44.59,
+        "height": 160
+      },
+      "shapeStyle": "rectangle",
+      "labelPoint": [
+        1687.541,
+        680.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            1676.3935,
+            760
+          ],
+          [
+            1698.6885,
+            760
+          ]
+        ],
+        "accessPoint": [
+          1687.541,
+          765
+        ],
+        "walkwayId": "X"
+      },
+      "name": "Belluni",
+      "category": "FASHION_SPORTS",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [
+        "aeon-directory"
+      ],
+      "openingHours": "10:00 - 22:00",
+      "description": "Apparel, footwear and sports essentials.",
+      "status": "OPEN"
+    },
+    {
+      "id": "D-029",
+      "zoneId": "D",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "rectangle",
+        "x": 1709.836,
+        "y": 600,
+        "width": 60.328,
+        "height": 160
+      },
+      "shapeStyle": "rectangle",
+      "labelPoint": [
+        1740.0,
+        680.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            1728.0,
+            760
+          ],
+          [
+            1752.0,
+            760
+          ]
+        ],
+        "accessPoint": [
+          1740.0,
+          765
+        ],
+        "walkwayId": "X"
+      },
+      "name": "Bala Bala",
+      "category": "FASHION_SPORTS",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [
+        "aeon-directory"
+      ],
+      "openingHours": "10:00 - 22:00",
+      "description": "Apparel, footwear and sports essentials.",
+      "status": "OPEN"
+    },
+    {
+      "id": "D-030",
+      "zoneId": "D",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "rectangle",
+        "x": 1770.164,
+        "y": 600,
+        "width": 49.836,
+        "height": 160
+      },
+      "shapeStyle": "rectangle",
+      "labelPoint": [
+        1795.082,
+        680.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            1783.082,
+            760
+          ],
+          [
+            1807.082,
+            760
+          ]
+        ],
+        "accessPoint": [
+          1795.082,
+          765
+        ],
+        "walkwayId": "X"
+      },
+      "name": "Sulwhasoo",
+      "category": "BEAUTY_WELLNESS",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [],
+      "openingHours": "10:00 - 22:00",
+      "description": "Beauty, personal care and everyday wellbeing.",
+      "status": "OPEN"
+    },
+    {
+      "id": "D-031",
+      "zoneId": "D",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            1832.275,
+            600
+          ],
+          [
+            1875.922,
+            600
+          ],
+          [
+            1888.197,
+            612.275
+          ],
+          [
+            1888.197,
+            760
+          ],
+          [
+            1820.0,
+            760
+          ],
+          [
+            1820.0,
+            612.275
+          ]
+        ]
+      },
+      "shapeStyle": "chamfer",
+      "labelPoint": [
+        1854.099,
+        680.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            1842.099,
+            760
+          ],
+          [
+            1866.099,
+            760
+          ]
+        ],
+        "accessPoint": [
+          1854.099,
+          765
+        ],
+        "walkwayId": "X"
+      },
+      "name": "GAP",
+      "category": "FASHION_SPORTS",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [],
+      "openingHours": "10:00 - 22:00",
+      "description": "Apparel, footwear and sports essentials.",
+      "status": "OPEN"
+    },
+    {
+      "id": "D-032",
+      "zoneId": "D",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "rectangle",
+        "x": 1888.197,
+        "y": 600,
+        "width": 41.967,
+        "height": 160
+      },
+      "shapeStyle": "rectangle",
+      "labelPoint": [
+        1909.18,
+        680.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            1898.6882500000002,
+            760
+          ],
+          [
+            1919.67175,
+            760
+          ]
+        ],
+        "accessPoint": [
+          1909.18,
+          765
+        ],
+        "walkwayId": "X"
+      },
+      "name": "Urban Revivo",
+      "category": "FASHION_SPORTS",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [],
+      "openingHours": "10:00 - 22:00",
+      "description": "Apparel, footwear and sports essentials.",
+      "status": "CLOSED"
+    },
+    {
+      "id": "D-033",
+      "zoneId": "D",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "rectangle",
+        "x": 1930.164,
+        "y": 600,
+        "width": 55.082,
+        "height": 160
+      },
+      "shapeStyle": "rectangle",
+      "labelPoint": [
+        1957.705,
+        680.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            1945.705,
+            760
+          ],
+          [
+            1969.705,
+            760
+          ]
+        ],
+        "accessPoint": [
+          1957.705,
+          765
+        ],
+        "walkwayId": "X"
+      },
+      "name": "Face Wash Fox",
+      "category": "BEAUTY_WELLNESS",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [
+        "aeon-bt"
+      ],
+      "openingHours": "10:00 - 22:00",
+      "description": "Beauty, personal care and everyday wellbeing.",
+      "status": "OPEN"
+    },
+    {
+      "id": "D-034",
+      "zoneId": "D",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            1993.272,
+            600
+          ],
+          [
+            2021.81,
+            600
+          ],
+          [
+            2029.836,
+            760
+          ],
+          [
+            1985.246,
+            760
+          ]
+        ]
+      },
+      "shapeStyle": "trapezoid",
+      "labelPoint": [
+        2007.541,
+        680.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            1996.3935,
+            760
+          ],
+          [
+            2018.6885,
+            760
+          ]
+        ],
+        "accessPoint": [
+          2007.541,
+          765
+        ],
+        "walkwayId": "X"
+      },
+      "name": "Olive Atelier",
+      "category": "FASHION_SPORTS",
+      "nameOrigin": "FICTIONAL",
+      "referenceIds": [],
+      "openingHours": "10:00 - 22:00",
+      "description": "Apparel, footwear and sports essentials.",
+      "status": "OPEN"
+    },
+    {
+      "id": "D-035",
+      "zoneId": "D",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            2040.695,
+            600
+          ],
+          [
+            2079.305,
+            600
+          ],
+          [
+            2090.164,
+            610.859
+          ],
+          [
+            2090.164,
+            760
+          ],
+          [
+            2029.836,
+            760
+          ],
+          [
+            2029.836,
+            610.859
+          ]
+        ]
+      },
+      "shapeStyle": "chamfer",
+      "labelPoint": [
+        2060.0,
+        680.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            2048.0,
+            760
+          ],
+          [
+            2072.0,
+            760
+          ]
+        ],
+        "accessPoint": [
+          2060.0,
+          765
+        ],
+        "walkwayId": "X"
+      },
+      "name": "Linen House",
+      "category": "FASHION_SPORTS",
+      "nameOrigin": "FICTIONAL",
+      "referenceIds": [],
+      "openingHours": "10:00 - 22:00",
+      "description": "Apparel, footwear and sports essentials.",
+      "status": "OPEN"
+    },
+    {
+      "id": "D-036",
+      "zoneId": "D",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "rectangle",
+        "x": 2090.164,
+        "y": 600,
+        "width": 49.836,
+        "height": 160
+      },
+      "shapeStyle": "rectangle",
+      "labelPoint": [
+        2115.082,
+        680.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            2103.082,
+            760
+          ],
+          [
+            2127.082,
+            760
+          ]
+        ],
+        "accessPoint": [
+          2115.082,
+          765
+        ],
+        "walkwayId": "X"
+      },
+      "name": "Olive Nail Atelier",
+      "category": "BEAUTY_WELLNESS",
+      "nameOrigin": "FICTIONAL",
+      "referenceIds": [],
+      "openingHours": "10:00 - 22:00",
+      "description": "Beauty, personal care and everyday wellbeing.",
+      "status": "OPEN"
+    },
+    {
+      "id": "B-013",
+      "zoneId": "B",
+      "floorId": "G",
+      "kind": "ANCHOR",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            260,
+            860
+          ],
+          [
+            900,
+            860
+          ],
+          [
+            900,
+            1057.8
+          ],
+          [
+            867.8,
+            1090
+          ],
+          [
+            292.2,
+            1090
+          ],
+          [
+            260,
+            1057.8
+          ]
+        ]
+      },
+      "shapeStyle": "chamfer",
+      "labelPoint": [
+        580.0,
+        975.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            568.0,
+            860
+          ],
+          [
+            592.0,
+            860
+          ]
+        ],
+        "accessPoint": [
+          580.0,
+          855
+        ],
+        "walkwayId": "X"
+      },
+      "name": "CGV",
+      "category": "ENTERTAINMENT",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [],
+      "openingHours": "10:00 - 22:00",
+      "description": "Play, hobbies and experiences for all ages.",
+      "status": "OPEN"
+    },
+    {
+      "id": "B-014",
+      "zoneId": "B",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "rectangle",
+        "x": 260,
+        "y": 1090,
+        "width": 59.608,
+        "height": 230
+      },
+      "shapeStyle": "rectangle",
+      "labelPoint": [
+        289.804,
+        1205.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            277.804,
+            1320
+          ],
+          [
+            301.804,
+            1320
+          ]
+        ],
+        "accessPoint": [
+          289.804,
+          1325
+        ],
+        "walkwayId": "S"
+      },
+      "name": "Willow Studio",
+      "category": "FASHION_SPORTS",
+      "nameOrigin": "FICTIONAL",
+      "referenceIds": [],
+      "openingHours": "10:00 - 22:00",
+      "description": "Apparel, footwear and sports essentials.",
+      "status": "OPEN"
+    },
+    {
+      "id": "B-015",
+      "zoneId": "B",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            334.29,
+            1090
+          ],
+          [
+            386.495,
+            1090
+          ],
+          [
+            401.177,
+            1104.682
+          ],
+          [
+            401.177,
+            1320
+          ],
+          [
+            319.608,
+            1320
+          ],
+          [
+            319.608,
+            1104.682
+          ]
+        ]
+      },
+      "shapeStyle": "chamfer",
+      "labelPoint": [
+        360.392,
+        1205.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            348.392,
+            1320
+          ],
+          [
+            372.392,
+            1320
+          ]
+        ],
+        "accessPoint": [
+          360.392,
+          1325
+        ],
+        "walkwayId": "S"
+      },
+      "name": "North Court Denim",
+      "category": "FASHION_SPORTS",
+      "nameOrigin": "FICTIONAL",
+      "referenceIds": [],
+      "openingHours": "10:00 - 22:00",
+      "description": "Apparel, footwear and sports essentials.",
+      "status": "OPEN"
+    },
+    {
+      "id": "B-016",
+      "zoneId": "B",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "rectangle",
+        "x": 401.177,
+        "y": 1090,
+        "width": 50.196,
+        "height": 230
+      },
+      "shapeStyle": "rectangle",
+      "labelPoint": [
+        426.275,
+        1205.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            414.275,
+            1320
+          ],
+          [
+            438.275,
+            1320
+          ]
+        ],
+        "accessPoint": [
+          426.275,
+          1325
+        ],
+        "walkwayId": "S"
+      },
+      "name": "Timezone",
+      "category": "ENTERTAINMENT",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [],
+      "openingHours": "10:00 - 22:00",
+      "description": "Play, hobbies and experiences for all ages.",
+      "status": "UNAVAILABLE"
+    },
+    {
+      "id": "B-017",
+      "zoneId": "B",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            463.232,
+            1090
+          ],
+          [
+            505.396,
+            1090
+          ],
+          [
+            517.255,
+            1320
+          ],
+          [
+            451.373,
+            1320
+          ]
+        ]
+      },
+      "shapeStyle": "trapezoid",
+      "labelPoint": [
+        484.314,
+        1205.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            472.314,
+            1320
+          ],
+          [
+            496.314,
+            1320
+          ]
+        ],
+        "accessPoint": [
+          484.314,
+          1325
+        ],
+        "walkwayId": "S"
+      },
+      "name": "Komonoya",
+      "category": "HOME_LIFESTYLE",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [],
+      "openingHours": "10:00 - 22:00",
+      "description": "Useful objects and thoughtful details for daily living.",
+      "status": "CLOSED"
+    },
+    {
+      "id": "B-018",
+      "zoneId": "B",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "rectangle",
+        "x": 517.255,
+        "y": 1090,
+        "width": 53.333,
+        "height": 230
+      },
+      "shapeStyle": "rectangle",
+      "labelPoint": [
+        543.922,
+        1205.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            531.922,
+            1320
+          ],
+          [
+            555.922,
+            1320
+          ]
+        ],
+        "accessPoint": [
+          543.922,
+          1325
+        ],
+        "walkwayId": "S"
+      },
+      "name": "Forme Active",
+      "category": "FASHION_SPORTS",
+      "nameOrigin": "FICTIONAL",
+      "referenceIds": [],
+      "openingHours": "10:00 - 22:00",
+      "description": "Apparel, footwear and sports essentials.",
+      "status": "OPEN"
+    },
+    {
+      "id": "B-019",
+      "zoneId": "B",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            583.576,
+            1090
+          ],
+          [
+            629.757,
+            1090
+          ],
+          [
+            642.745,
+            1102.988
+          ],
+          [
+            642.745,
+            1320
+          ],
+          [
+            570.588,
+            1320
+          ],
+          [
+            570.588,
+            1102.988
+          ]
+        ]
+      },
+      "shapeStyle": "chamfer",
+      "labelPoint": [
+        606.666,
+        1205.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            594.666,
+            1320
+          ],
+          [
+            618.666,
+            1320
+          ]
+        ],
+        "accessPoint": [
+          606.666,
+          1325
+        ],
+        "walkwayId": "S"
+      },
+      "name": "Little Fern Kids",
+      "category": "FASHION_SPORTS",
+      "nameOrigin": "FICTIONAL",
+      "referenceIds": [],
+      "openingHours": "10:00 - 22:00",
+      "description": "Apparel, footwear and sports essentials.",
+      "status": "OPEN"
+    },
+    {
+      "id": "B-020",
+      "zoneId": "B",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "rectangle",
+        "x": 642.745,
+        "y": 1090,
+        "width": 59.608,
+        "height": 230
+      },
+      "shapeStyle": "rectangle",
+      "labelPoint": [
+        672.549,
+        1205.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            660.549,
+            1320
+          ],
+          [
+            684.549,
+            1320
+          ]
+        ],
+        "accessPoint": [
+          672.549,
+          1325
+        ],
+        "walkwayId": "S"
+      },
+      "name": "tiNiWorld",
+      "category": "ENTERTAINMENT",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [],
+      "openingHours": "10:00 - 22:00",
+      "description": "Play, hobbies and experiences for all ages.",
+      "status": "OPEN"
+    },
+    {
+      "id": "B-021",
+      "zoneId": "B",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "rectangle",
+        "x": 702.353,
+        "y": 1090,
+        "width": 81.569,
+        "height": 230
+      },
+      "shapeStyle": "rectangle",
+      "labelPoint": [
+        743.137,
+        1205.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            731.137,
+            1320
+          ],
+          [
+            755.137,
+            1320
+          ]
+        ],
+        "accessPoint": [
+          743.137,
+          1325
+        ],
+        "walkwayId": "S"
+      },
+      "name": "Home's Harmony",
+      "category": "HOME_LIFESTYLE",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [],
+      "openingHours": "10:00 - 22:00",
+      "description": "Useful objects and thoughtful details for daily living.",
+      "status": "OPEN"
+    },
+    {
+      "id": "B-022",
+      "zoneId": "B",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "rectangle",
+        "x": 783.922,
+        "y": 1090,
+        "width": 50.196,
+        "height": 230
+      },
+      "shapeStyle": "rectangle",
+      "labelPoint": [
+        809.02,
+        1205.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            797.02,
+            1320
+          ],
+          [
+            821.02,
+            1320
+          ]
+        ],
+        "accessPoint": [
+          809.02,
+          1325
+        ],
+        "walkwayId": "S"
+      },
+      "name": "Atelier Nâu",
+      "category": "FASHION_SPORTS",
+      "nameOrigin": "FICTIONAL",
+      "referenceIds": [],
+      "openingHours": "10:00 - 22:00",
+      "description": "Apparel, footwear and sports essentials.",
+      "status": "OPEN"
+    },
+    {
+      "id": "B-023",
+      "zoneId": "B",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            845.977,
+            1090
+          ],
+          [
+            888.141,
+            1090
+          ],
+          [
+            900.0,
+            1101.859
+          ],
+          [
+            900.0,
+            1320
+          ],
+          [
+            834.118,
+            1320
+          ],
+          [
+            834.118,
+            1101.859
+          ]
+        ]
+      },
+      "shapeStyle": "chamfer",
+      "labelPoint": [
+        867.059,
+        1205.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            855.059,
+            1320
+          ],
+          [
+            879.059,
+            1320
+          ]
+        ],
+        "accessPoint": [
+          867.059,
+          1325
+        ],
+        "walkwayId": "S"
+      },
+      "name": "Everyday Cotton",
+      "category": "FASHION_SPORTS",
+      "nameOrigin": "FICTIONAL",
+      "referenceIds": [],
+      "openingHours": "10:00 - 22:00",
+      "description": "Apparel, footwear and sports essentials.",
+      "status": "OPEN"
+    },
+    {
+      "id": "E-025",
+      "zoneId": "E",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            1500,
+            860
+          ],
+          [
+            1566.535,
+            860
+          ],
+          [
+            1554.559,
+            1090
+          ],
+          [
+            1511.976,
+            1090
+          ]
+        ]
+      },
+      "shapeStyle": "trapezoid",
+      "labelPoint": [
+        1533.267,
+        975.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            1521.267,
+            860
+          ],
+          [
+            1545.267,
+            860
+          ]
+        ],
+        "accessPoint": [
+          1533.267,
+          855
+        ],
+        "walkwayId": "X"
+      },
+      "name": "MyKingdom",
+      "category": "ENTERTAINMENT",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [],
+      "openingHours": "10:00 - 22:00",
+      "description": "Play, hobbies and experiences for all ages.",
+      "status": "CLOSED"
+    },
+    {
+      "id": "E-026",
+      "zoneId": "E",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "rectangle",
+        "x": 1566.535,
+        "y": 860,
+        "width": 53.861,
+        "height": 230
+      },
+      "shapeStyle": "rectangle",
+      "labelPoint": [
+        1593.466,
+        975.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            1581.466,
+            860
+          ],
+          [
+            1605.466,
+            860
+          ]
+        ],
+        "accessPoint": [
+          1593.466,
+          855
+        ],
+        "walkwayId": "X"
+      },
+      "name": "Petemo",
+      "category": "HOME_LIFESTYLE",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [
+        "aeon-bt"
+      ],
+      "openingHours": "10:00 - 22:00",
+      "description": "Useful objects and thoughtful details for daily living.",
+      "status": "OPEN"
+    },
+    {
+      "id": "E-027",
+      "zoneId": "E",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "rectangle",
+        "x": 1620.396,
+        "y": 860,
+        "width": 72.871,
+        "height": 230
+      },
+      "shapeStyle": "rectangle",
+      "labelPoint": [
+        1656.832,
+        975.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            1644.832,
+            860
+          ],
+          [
+            1668.832,
+            860
+          ]
+        ],
+        "accessPoint": [
+          1656.832,
+          855
+        ],
+        "walkwayId": "X"
+      },
+      "name": "AEON Bicycle",
+      "category": "HOME_LIFESTYLE",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [
+        "aeon-bt"
+      ],
+      "openingHours": "10:00 - 22:00",
+      "description": "Useful objects and thoughtful details for daily living.",
+      "status": "OPEN"
+    },
+    {
+      "id": "E-028",
+      "zoneId": "E",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            1693.267,
+            860
+          ],
+          [
+            1753.465,
+            860
+          ],
+          [
+            1753.465,
+            1079.164
+          ],
+          [
+            1742.629,
+            1090
+          ],
+          [
+            1704.103,
+            1090
+          ],
+          [
+            1693.267,
+            1079.164
+          ]
+        ]
+      },
+      "shapeStyle": "chamfer",
+      "labelPoint": [
+        1723.366,
+        975.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            1711.366,
+            860
+          ],
+          [
+            1735.366,
+            860
+          ]
+        ],
+        "accessPoint": [
+          1723.366,
+          855
+        ],
+        "walkwayId": "X"
+      },
+      "name": "Zakka Living",
+      "category": "HOME_LIFESTYLE",
+      "nameOrigin": "FICTIONAL",
+      "referenceIds": [],
+      "openingHours": "10:00 - 22:00",
+      "description": "Useful objects and thoughtful details for daily living.",
+      "status": "OPEN"
+    },
+    {
+      "id": "E-029",
+      "zoneId": "E",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "rectangle",
+        "x": 1753.465,
+        "y": 860,
+        "width": 82.376,
+        "height": 230
+      },
+      "shapeStyle": "rectangle",
+      "labelPoint": [
+        1794.653,
+        975.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            1782.653,
+            860
+          ],
+          [
+            1806.653,
+            860
+          ]
+        ],
+        "accessPoint": [
+          1794.653,
+          855
+        ],
+        "walkwayId": "X"
+      },
+      "name": "LEGO",
+      "category": "ENTERTAINMENT",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [],
+      "openingHours": "10:00 - 22:00",
+      "description": "Play, hobbies and experiences for all ages.",
+      "status": "OPEN"
+    },
+    {
+      "id": "E-030",
+      "zoneId": "E",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "rectangle",
+        "x": 1835.841,
+        "y": 860,
+        "width": 50.693,
+        "height": 230
+      },
+      "shapeStyle": "rectangle",
+      "labelPoint": [
+        1861.188,
+        975.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            1849.188,
+            860
+          ],
+          [
+            1873.188,
+            860
+          ]
+        ],
+        "accessPoint": [
+          1861.188,
+          855
+        ],
+        "walkwayId": "X"
+      },
+      "name": "Fern & Form",
+      "category": "HOME_LIFESTYLE",
+      "nameOrigin": "FICTIONAL",
+      "referenceIds": [],
+      "openingHours": "10:00 - 22:00",
+      "description": "Useful objects and thoughtful details for daily living.",
+      "status": "OPEN"
+    },
+    {
+      "id": "E-031",
+      "zoneId": "E",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "rectangle",
+        "x": 1886.534,
+        "y": 860,
+        "width": 66.535,
+        "height": 230
+      },
+      "shapeStyle": "rectangle",
+      "labelPoint": [
+        1919.802,
+        975.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            1907.802,
+            860
+          ],
+          [
+            1931.802,
+            860
+          ]
+        ],
+        "accessPoint": [
+          1919.802,
+          855
+        ],
+        "walkwayId": "X"
+      },
+      "name": "Ivory Table",
+      "category": "HOME_LIFESTYLE",
+      "nameOrigin": "FICTIONAL",
+      "referenceIds": [],
+      "openingHours": "10:00 - 22:00",
+      "description": "Useful objects and thoughtful details for daily living.",
+      "status": "OPEN"
+    },
+    {
+      "id": "E-032",
+      "zoneId": "E",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            1953.069,
+            860
+          ],
+          [
+            2006.93,
+            860
+          ],
+          [
+            2006.93,
+            1080.305
+          ],
+          [
+            1997.235,
+            1090
+          ],
+          [
+            1962.764,
+            1090
+          ],
+          [
+            1953.069,
+            1080.305
+          ]
+        ]
+      },
+      "shapeStyle": "chamfer",
+      "labelPoint": [
+        1979.999,
+        975.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            1967.999,
+            860
+          ],
+          [
+            1991.999,
+            860
+          ]
+        ],
+        "accessPoint": [
+          1979.999,
+          855
+        ],
+        "walkwayId": "X"
+      },
+      "name": "The Woven Room",
+      "category": "HOME_LIFESTYLE",
+      "nameOrigin": "FICTIONAL",
+      "referenceIds": [],
+      "openingHours": "10:00 - 22:00",
+      "description": "Useful objects and thoughtful details for daily living.",
+      "status": "UNAVAILABLE"
+    },
+    {
+      "id": "E-033",
+      "zoneId": "E",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "rectangle",
+        "x": 2006.93,
+        "y": 860,
+        "width": 72.871,
+        "height": 230
+      },
+      "shapeStyle": "rectangle",
+      "labelPoint": [
+        2043.366,
+        975.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            2031.366,
+            860
+          ],
+          [
+            2055.366,
+            860
+          ]
+        ],
+        "accessPoint": [
+          2043.366,
+          855
+        ],
+        "walkwayId": "X"
+      },
+      "name": "Playtime",
+      "category": "ENTERTAINMENT",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [],
+      "openingHours": "10:00 - 22:00",
+      "description": "Play, hobbies and experiences for all ages.",
+      "status": "CLOSED"
+    },
+    {
+      "id": "E-034",
+      "zoneId": "E",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "rectangle",
+        "x": 2079.801,
+        "y": 860,
+        "width": 60.199,
+        "height": 230
+      },
+      "shapeStyle": "rectangle",
+      "labelPoint": [
+        2109.9,
+        975.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            2097.9,
+            860
+          ],
+          [
+            2121.9,
+            860
+          ]
+        ],
+        "accessPoint": [
+          2109.9,
+          855
+        ],
+        "walkwayId": "X"
+      },
+      "name": "Moss Home",
+      "category": "HOME_LIFESTYLE",
+      "nameOrigin": "FICTIONAL",
+      "referenceIds": [],
+      "openingHours": "10:00 - 22:00",
+      "description": "Useful objects and thoughtful details for daily living.",
+      "status": "OPEN"
+    },
+    {
+      "id": "E-035",
+      "zoneId": "E",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "rectangle",
+        "x": 1500,
+        "y": 1090,
+        "width": 71.456,
+        "height": 230
+      },
+      "shapeStyle": "rectangle",
+      "labelPoint": [
+        1535.728,
+        1205.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            1523.728,
+            1320
+          ],
+          [
+            1547.728,
+            1320
+          ]
+        ],
+        "accessPoint": [
+          1535.728,
+          1325
+        ],
+        "walkwayId": "S"
+      },
+      "name": "Paper Garden",
+      "category": "HOME_LIFESTYLE",
+      "nameOrigin": "FICTIONAL",
+      "referenceIds": [],
+      "openingHours": "10:00 - 22:00",
+      "description": "Useful objects and thoughtful details for daily living.",
+      "status": "OPEN"
+    },
+    {
+      "id": "E-036",
+      "zoneId": "E",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            1582.081,
+            1090
+          ],
+          [
+            1619.86,
+            1090
+          ],
+          [
+            1630.485,
+            1100.625
+          ],
+          [
+            1630.485,
+            1320
+          ],
+          [
+            1571.456,
+            1320
+          ],
+          [
+            1571.456,
+            1100.625
+          ]
+        ]
+      },
+      "shapeStyle": "chamfer",
+      "labelPoint": [
+        1600.97,
+        1205.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            1588.97,
+            1320
+          ],
+          [
+            1612.97,
+            1320
+          ]
+        ],
+        "accessPoint": [
+          1600.97,
+          1325
+        ],
+        "walkwayId": "S"
+      },
+      "name": "Dream Games",
+      "category": "ENTERTAINMENT",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [],
+      "openingHours": "10:00 - 22:00",
+      "description": "Play, hobbies and experiences for all ages.",
+      "status": "OPEN"
+    },
+    {
+      "id": "E-037",
+      "zoneId": "E",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "rectangle",
+        "x": 1630.485,
+        "y": 1090,
+        "width": 80.777,
+        "height": 230
+      },
+      "shapeStyle": "rectangle",
+      "labelPoint": [
+        1670.873,
+        1205.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            1658.873,
+            1320
+          ],
+          [
+            1682.873,
+            1320
+          ]
+        ],
+        "accessPoint": [
+          1670.873,
+          1325
+        ],
+        "walkwayId": "S"
+      },
+      "name": "Botanical Arcade",
+      "category": "ENTERTAINMENT",
+      "nameOrigin": "FICTIONAL",
+      "referenceIds": [],
+      "openingHours": "10:00 - 22:00",
+      "description": "Play, hobbies and experiences for all ages.",
+      "status": "OPEN"
+    },
+    {
+      "id": "E-038",
+      "zoneId": "E",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "rectangle",
+        "x": 1711.262,
+        "y": 1090,
+        "width": 49.709,
+        "height": 230
+      },
+      "shapeStyle": "rectangle",
+      "labelPoint": [
+        1736.116,
+        1205.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            1724.116,
+            1320
+          ],
+          [
+            1748.116,
+            1320
+          ]
+        ],
+        "accessPoint": [
+          1736.116,
+          1325
+        ],
+        "walkwayId": "S"
+      },
+      "name": "Ippudo",
+      "category": "FOOD_BEVERAGE",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [],
+      "openingHours": "10:00 - 22:00",
+      "description": "Food, refreshments and a place to take a break.",
+      "status": "OPEN"
+    },
+    {
+      "id": "E-039",
+      "zoneId": "E",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            1772.715,
+            1090
+          ],
+          [
+            1814.47,
+            1090
+          ],
+          [
+            1826.214,
+            1320
+          ],
+          [
+            1760.971,
+            1320
+          ]
+        ]
+      },
+      "shapeStyle": "trapezoid",
+      "labelPoint": [
+        1793.592,
+        1205.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            1781.592,
+            1320
+          ],
+          [
+            1805.592,
+            1320
+          ]
+        ],
+        "accessPoint": [
+          1793.592,
+          1325
+        ],
+        "walkwayId": "S"
+      },
+      "name": "Chang Kang Kung",
+      "category": "FOOD_BEVERAGE",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [],
+      "openingHours": "10:00 - 22:00",
+      "description": "Food, refreshments and a place to take a break.",
+      "status": "OPEN"
+    },
+    {
+      "id": "E-040",
+      "zoneId": "E",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            1835.721,
+            1090
+          ],
+          [
+            1869.523,
+            1090
+          ],
+          [
+            1879.03,
+            1099.507
+          ],
+          [
+            1879.03,
+            1320
+          ],
+          [
+            1826.214,
+            1320
+          ],
+          [
+            1826.214,
+            1099.507
+          ]
+        ]
+      },
+      "shapeStyle": "chamfer",
+      "labelPoint": [
+        1852.622,
+        1205.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            1840.622,
+            1320
+          ],
+          [
+            1864.622,
+            1320
+          ]
+        ],
+        "accessPoint": [
+          1852.622,
+          1325
+        ],
+        "walkwayId": "S"
+      },
+      "name": "Hotpot Story",
+      "category": "FOOD_BEVERAGE",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [],
+      "openingHours": "10:00 - 22:00",
+      "description": "Food, refreshments and a place to take a break.",
+      "status": "CLOSED"
+    },
+    {
+      "id": "E-041",
+      "zoneId": "E",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "rectangle",
+        "x": 1879.03,
+        "y": 1090,
+        "width": 71.456,
+        "height": 230
+      },
+      "shapeStyle": "rectangle",
+      "labelPoint": [
+        1914.758,
+        1205.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            1902.758,
+            1320
+          ],
+          [
+            1926.758,
+            1320
+          ]
+        ],
+        "accessPoint": [
+          1914.758,
+          1325
+        ],
+        "walkwayId": "S"
+      },
+      "name": "Verdant Tea Bar",
+      "category": "FOOD_BEVERAGE",
+      "nameOrigin": "FICTIONAL",
+      "referenceIds": [],
+      "openingHours": "10:00 - 22:00",
+      "description": "Food, refreshments and a place to take a break.",
+      "status": "OPEN"
+    },
+    {
+      "id": "E-042",
+      "zoneId": "E",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "rectangle",
+        "x": 1950.486,
+        "y": 1090,
+        "width": 59.029,
+        "height": 230
+      },
+      "shapeStyle": "rectangle",
+      "labelPoint": [
+        1980.001,
+        1205.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            1968.001,
+            1320
+          ],
+          [
+            1992.001,
+            1320
+          ]
+        ],
+        "accessPoint": [
+          1980.001,
+          1325
+        ],
+        "walkwayId": "S"
+      },
+      "name": "Garden Gelato",
+      "category": "FOOD_BEVERAGE",
+      "nameOrigin": "FICTIONAL",
+      "referenceIds": [],
+      "openingHours": "10:00 - 22:00",
+      "description": "Food, refreshments and a place to take a break.",
+      "status": "OPEN"
+    },
+    {
+      "id": "E-043",
+      "zoneId": "E",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "rectangle",
+        "x": 2009.515,
+        "y": 1090,
+        "width": 80.777,
+        "height": 230
+      },
+      "shapeStyle": "rectangle",
+      "labelPoint": [
+        2049.903,
+        1205.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            2037.9029999999998,
+            1320
+          ],
+          [
+            2061.903,
+            1320
+          ]
+        ],
+        "accessPoint": [
+          2049.903,
+          1325
+        ],
+        "walkwayId": "S"
+      },
+      "name": "Lotus Bowl",
+      "category": "FOOD_BEVERAGE",
+      "nameOrigin": "FICTIONAL",
+      "referenceIds": [],
+      "openingHours": "10:00 - 22:00",
+      "description": "Food, refreshments and a place to take a break.",
+      "status": "OPEN"
+    },
+    {
+      "id": "E-044",
+      "zoneId": "E",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            2099.239,
+            1090
+          ],
+          [
+            2131.053,
+            1090
+          ],
+          [
+            2140.0,
+            1098.947
+          ],
+          [
+            2140.0,
+            1320
+          ],
+          [
+            2090.292,
+            1320
+          ],
+          [
+            2090.292,
+            1098.947
+          ]
+        ]
+      },
+      "shapeStyle": "chamfer",
+      "labelPoint": [
+        2115.146,
+        1205.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            2103.146,
+            1320
+          ],
+          [
+            2127.146,
+            1320
+          ]
+        ],
+        "accessPoint": [
+          2115.146,
+          1325
+        ],
+        "walkwayId": "S"
+      },
+      "name": "Sage Wellness",
+      "category": "BEAUTY_WELLNESS",
+      "nameOrigin": "FICTIONAL",
+      "referenceIds": [],
+      "openingHours": "10:00 - 22:00",
+      "description": "Beauty, personal care and everyday wellbeing.",
+      "status": "OPEN"
+    },
+    {
+      "id": "F-013",
+      "zoneId": "F",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "rectangle",
+        "x": 1000,
+        "y": 440,
+        "width": 41.975,
+        "height": 100
+      },
+      "shapeStyle": "rectangle",
+      "labelPoint": [
+        1020.987,
+        490.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            1010.49325,
+            540
+          ],
+          [
+            1031.48075,
+            540
+          ]
+        ],
+        "accessPoint": [
+          1020.987,
+          545
+        ],
+        "walkwayId": "FC-N"
+      },
+      "name": "Starbucks",
+      "category": "FOOD_BEVERAGE",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [
+        "aeon-bt",
+        "aeon-tp"
+      ],
+      "openingHours": "10:00 - 22:00",
+      "description": "Food, refreshments and a place to take a break.",
+      "status": "OPEN"
+    },
+    {
+      "id": "F-014",
+      "zoneId": "F",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            1052.197,
+            440
+          ],
+          [
+            1088.543,
+            440
+          ],
+          [
+            1098.765,
+            540
+          ],
+          [
+            1041.975,
+            540
+          ]
+        ]
+      },
+      "shapeStyle": "trapezoid",
+      "labelPoint": [
+        1070.37,
+        490.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            1058.37,
+            540
+          ],
+          [
+            1082.37,
+            540
+          ]
+        ],
+        "accessPoint": [
+          1070.37,
+          545
+        ],
+        "walkwayId": "FC-N"
+      },
+      "name": "Highlands Coffee",
+      "category": "FOOD_BEVERAGE",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [
+        "aeon-bt"
+      ],
+      "openingHours": "10:00 - 22:00",
+      "description": "Food, refreshments and a place to take a break.",
+      "status": "OPEN"
+    },
+    {
+      "id": "F-015",
+      "zoneId": "F",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "rectangle",
+        "x": 1098.765,
+        "y": 440,
+        "width": 46.914,
+        "height": 100
+      },
+      "shapeStyle": "rectangle",
+      "labelPoint": [
+        1122.222,
+        490.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            1110.4935,
+            540
+          ],
+          [
+            1133.9505,
+            540
+          ]
+        ],
+        "accessPoint": [
+          1122.222,
+          545
+        ],
+        "walkwayId": "FC-N"
+      },
+      "name": "Phúc Long",
+      "category": "FOOD_BEVERAGE",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [
+        "aeon-bt"
+      ],
+      "openingHours": "10:00 - 22:00",
+      "description": "Food, refreshments and a place to take a break.",
+      "status": "UNAVAILABLE"
+    },
+    {
+      "id": "F-016",
+      "zoneId": "F",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            1157.235,
+            440
+          ],
+          [
+            1198.321,
+            440
+          ],
+          [
+            1209.877,
+            451.556
+          ],
+          [
+            1209.877,
+            540
+          ],
+          [
+            1145.679,
+            540
+          ],
+          [
+            1145.679,
+            451.556
+          ]
+        ]
+      },
+      "shapeStyle": "chamfer",
+      "labelPoint": [
+        1177.778,
+        490.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            1165.778,
+            540
+          ],
+          [
+            1189.778,
+            540
+          ]
+        ],
+        "accessPoint": [
+          1177.778,
+          545
+        ],
+        "walkwayId": "FC-N"
+      },
+      "name": "McDonald's",
+      "category": "FOOD_BEVERAGE",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [
+        "aeon-bt",
+        "aeon-tp"
+      ],
+      "openingHours": "10:00 - 22:00",
+      "description": "Food, refreshments and a place to take a break.",
+      "status": "CLOSED"
+    },
+    {
+      "id": "F-017",
+      "zoneId": "F",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "rectangle",
+        "x": 1209.877,
+        "y": 440,
+        "width": 39.506,
+        "height": 100
+      },
+      "shapeStyle": "rectangle",
+      "labelPoint": [
+        1229.63,
+        490.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            1219.7535,
+            540
+          ],
+          [
+            1239.5065000000002,
+            540
+          ]
+        ],
+        "accessPoint": [
+          1229.63,
+          545
+        ],
+        "walkwayId": "FC-N"
+      },
+      "name": "KFC",
+      "category": "FOOD_BEVERAGE",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [
+        "aeon-bt",
+        "aeon-tp"
+      ],
+      "openingHours": "10:00 - 22:00",
+      "description": "Food, refreshments and a place to take a break.",
+      "status": "OPEN"
+    },
+    {
+      "id": "F-018",
+      "zoneId": "F",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "rectangle",
+        "x": 1249.383,
+        "y": 440,
+        "width": 51.852,
+        "height": 100
+      },
+      "shapeStyle": "rectangle",
+      "labelPoint": [
+        1275.309,
+        490.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            1263.309,
+            540
+          ],
+          [
+            1287.309,
+            540
+          ]
+        ],
+        "accessPoint": [
+          1275.309,
+          545
+        ],
+        "walkwayId": "FC-N"
+      },
+      "name": "Texas Chicken",
+      "category": "FOOD_BEVERAGE",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [
+        "aeon-tp"
+      ],
+      "openingHours": "10:00 - 22:00",
+      "description": "Food, refreshments and a place to take a break.",
+      "status": "OPEN"
+    },
+    {
+      "id": "F-019",
+      "zoneId": "F",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "rectangle",
+        "x": 1301.235,
+        "y": 440,
+        "width": 41.975,
+        "height": 100
+      },
+      "shapeStyle": "rectangle",
+      "labelPoint": [
+        1322.222,
+        490.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            1311.72825,
+            540
+          ],
+          [
+            1332.71575,
+            540
+          ]
+        ],
+        "accessPoint": [
+          1322.222,
+          545
+        ],
+        "walkwayId": "FC-N"
+      },
+      "name": "BreadTalk",
+      "category": "FOOD_BEVERAGE",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [
+        "aeon-bt",
+        "aeon-tp",
+        "aeon-directory"
+      ],
+      "openingHours": "10:00 - 22:00",
+      "description": "Food, refreshments and a place to take a break.",
+      "status": "OPEN"
+    },
+    {
+      "id": "F-020",
+      "zoneId": "F",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            1353.432,
+            440
+          ],
+          [
+            1389.778,
+            440
+          ],
+          [
+            1400.0,
+            450.222
+          ],
+          [
+            1400.0,
+            540
+          ],
+          [
+            1343.21,
+            540
+          ],
+          [
+            1343.21,
+            450.222
+          ]
+        ]
+      },
+      "shapeStyle": "chamfer",
+      "labelPoint": [
+        1371.605,
+        490.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            1359.605,
+            540
+          ],
+          [
+            1383.605,
+            540
+          ]
+        ],
+        "accessPoint": [
+          1371.605,
+          545
+        ],
+        "walkwayId": "FC-N"
+      },
+      "name": "KOI Thé",
+      "category": "FOOD_BEVERAGE",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [
+        "aeon-tp"
+      ],
+      "openingHours": "10:00 - 22:00",
+      "description": "Food, refreshments and a place to take a break.",
+      "status": "OPEN"
+    },
+    {
+      "id": "C-001",
+      "zoneId": "C",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            1000,
+            1220
+          ],
+          [
+            1041.975,
+            1220
+          ],
+          [
+            1034.419,
+            1320
+          ],
+          [
+            1007.556,
+            1320
+          ]
+        ]
+      },
+      "shapeStyle": "trapezoid",
+      "labelPoint": [
+        1020.987,
+        1270.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            1010.49325,
+            1220
+          ],
+          [
+            1031.48075,
+            1220
+          ]
+        ],
+        "accessPoint": [
+          1020.987,
+          1215
+        ],
+        "walkwayId": "FC-S"
+      },
+      "name": "Shuyi",
+      "category": "FOOD_BEVERAGE",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [
+        "aeon-tp"
+      ],
+      "openingHours": "10:00 - 22:00",
+      "description": "Food, refreshments and a place to take a break.",
+      "status": "OPEN"
+    },
+    {
+      "id": "C-002",
+      "zoneId": "C",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "rectangle",
+        "x": 1041.975,
+        "y": 1220,
+        "width": 56.79,
+        "height": 100
+      },
+      "shapeStyle": "rectangle",
+      "labelPoint": [
+        1070.37,
+        1270.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            1058.37,
+            1220
+          ],
+          [
+            1082.37,
+            1220
+          ]
+        ],
+        "accessPoint": [
+          1070.37,
+          1215
+        ],
+        "walkwayId": "FC-S"
+      },
+      "name": "Yamazaki",
+      "category": "FOOD_BEVERAGE",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [
+        "aeon-tp"
+      ],
+      "openingHours": "10:00 - 22:00",
+      "description": "Food, refreshments and a place to take a break.",
+      "status": "OPEN"
+    },
+    {
+      "id": "C-003",
+      "zoneId": "C",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "rectangle",
+        "x": 1098.765,
+        "y": 1220,
+        "width": 46.914,
+        "height": 100
+      },
+      "shapeStyle": "rectangle",
+      "labelPoint": [
+        1122.222,
+        1270.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            1110.4935,
+            1220
+          ],
+          [
+            1133.9505,
+            1220
+          ]
+        ],
+        "accessPoint": [
+          1122.222,
+          1215
+        ],
+        "walkwayId": "FC-S"
+      },
+      "name": "Chateraise",
+      "category": "FOOD_BEVERAGE",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [
+        "aeon-bt"
+      ],
+      "openingHours": "10:00 - 22:00",
+      "description": "Food, refreshments and a place to take a break.",
+      "status": "CLOSED"
+    },
+    {
+      "id": "C-004",
+      "zoneId": "C",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            1145.679,
+            1220
+          ],
+          [
+            1209.877,
+            1220
+          ],
+          [
+            1209.877,
+            1308.444
+          ],
+          [
+            1198.321,
+            1320
+          ],
+          [
+            1157.235,
+            1320
+          ],
+          [
+            1145.679,
+            1308.444
+          ]
+        ]
+      },
+      "shapeStyle": "chamfer",
+      "labelPoint": [
+        1177.778,
+        1270.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            1165.778,
+            1220
+          ],
+          [
+            1189.778,
+            1220
+          ]
+        ],
+        "accessPoint": [
+          1177.778,
+          1215
+        ],
+        "walkwayId": "FC-S"
+      },
+      "name": "The Coffee House",
+      "category": "FOOD_BEVERAGE",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [],
+      "openingHours": "10:00 - 22:00",
+      "description": "Food, refreshments and a place to take a break.",
+      "status": "OPEN"
+    },
+    {
+      "id": "C-005",
+      "zoneId": "C",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "rectangle",
+        "x": 1209.877,
+        "y": 1220,
+        "width": 39.506,
+        "height": 100
+      },
+      "shapeStyle": "rectangle",
+      "labelPoint": [
+        1229.63,
+        1270.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            1219.7535,
+            1220
+          ],
+          [
+            1239.5065000000002,
+            1220
+          ]
+        ],
+        "accessPoint": [
+          1229.63,
+          1215
+        ],
+        "walkwayId": "FC-S"
+      },
+      "name": "Trung Nguyên Legend",
+      "category": "FOOD_BEVERAGE",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [],
+      "openingHours": "10:00 - 22:00",
+      "description": "Food, refreshments and a place to take a break.",
+      "status": "OPEN"
+    },
+    {
+      "id": "C-006",
+      "zoneId": "C",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "rectangle",
+        "x": 1249.383,
+        "y": 1220,
+        "width": 51.852,
+        "height": 100
+      },
+      "shapeStyle": "rectangle",
+      "labelPoint": [
+        1275.309,
+        1270.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            1263.309,
+            1220
+          ],
+          [
+            1287.309,
+            1220
+          ]
+        ],
+        "accessPoint": [
+          1275.309,
+          1215
+        ],
+        "walkwayId": "FC-S"
+      },
+      "name": "Gong Cha",
+      "category": "FOOD_BEVERAGE",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [],
+      "openingHours": "10:00 - 22:00",
+      "description": "Food, refreshments and a place to take a break.",
+      "status": "OPEN"
+    },
+    {
+      "id": "C-007",
+      "zoneId": "C",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "rectangle",
+        "x": 1301.235,
+        "y": 1220,
+        "width": 41.975,
+        "height": 100
+      },
+      "shapeStyle": "rectangle",
+      "labelPoint": [
+        1322.222,
+        1270.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            1311.72825,
+            1220
+          ],
+          [
+            1332.71575,
+            1220
+          ]
+        ],
+        "accessPoint": [
+          1322.222,
+          1215
+        ],
+        "walkwayId": "FC-S"
+      },
+      "name": "Tocotoco",
+      "category": "FOOD_BEVERAGE",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [],
+      "openingHours": "10:00 - 22:00",
+      "description": "Food, refreshments and a place to take a break.",
+      "status": "OPEN"
+    },
+    {
+      "id": "C-008",
+      "zoneId": "C",
+      "floorId": "G",
+      "kind": "SHOP",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            1343.21,
+            1220
+          ],
+          [
+            1400.0,
+            1220
+          ],
+          [
+            1400.0,
+            1309.778
+          ],
+          [
+            1389.778,
+            1320
+          ],
+          [
+            1353.432,
+            1320
+          ],
+          [
+            1343.21,
+            1309.778
+          ]
+        ]
+      },
+      "shapeStyle": "chamfer",
+      "labelPoint": [
+        1371.605,
+        1270.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            1359.605,
+            1220
+          ],
+          [
+            1383.605,
+            1220
+          ]
+        ],
+        "accessPoint": [
+          1371.605,
+          1215
+        ],
+        "walkwayId": "FC-S"
+      },
+      "name": "Ding Tea",
+      "category": "FOOD_BEVERAGE",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [],
+      "openingHours": "10:00 - 22:00",
+      "description": "Food, refreshments and a place to take a break.",
+      "status": "OPEN"
+    },
+    {
+      "id": "A-039",
+      "zoneId": "A",
+      "floorId": "G",
+      "kind": "KIOSK",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            524.48,
+            374
+          ],
+          [
+            561.52,
+            374
+          ],
+          [
+            566,
+            378.48
+          ],
+          [
+            566,
+            401.52
+          ],
+          [
+            561.52,
+            406
+          ],
+          [
+            524.48,
+            406
+          ],
+          [
+            520,
+            401.52
+          ],
+          [
+            520,
+            378.48
+          ]
+        ]
+      },
+      "shapeStyle": "octagon",
+      "labelPoint": [
+        543.0,
+        390.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            535.0,
+            406
+          ],
+          [
+            551.0,
+            406
+          ]
+        ],
+        "accessPoint": [
+          543.0,
+          411
+        ],
+        "walkwayId": "N"
+      },
+      "name": "The Alley",
+      "category": "FOOD_BEVERAGE",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [],
+      "openingHours": "10:00 - 22:00",
+      "description": "Food, refreshments and a place to take a break.",
+      "status": "OPEN"
+    },
+    {
+      "id": "E-045",
+      "zoneId": "E",
+      "floorId": "G",
+      "kind": "KIOSK",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            524.48,
+            1354
+          ],
+          [
+            561.52,
+            1354
+          ],
+          [
+            566,
+            1358.48
+          ],
+          [
+            566,
+            1381.52
+          ],
+          [
+            561.52,
+            1386
+          ],
+          [
+            524.48,
+            1386
+          ],
+          [
+            520,
+            1381.52
+          ],
+          [
+            520,
+            1358.48
+          ]
+        ]
+      },
+      "shapeStyle": "octagon",
+      "labelPoint": [
+        543.0,
+        1370.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            535.0,
+            1354
+          ],
+          [
+            551.0,
+            1354
+          ]
+        ],
+        "accessPoint": [
+          543.0,
+          1349
+        ],
+        "walkwayId": "S"
+      },
+      "name": "Cheese Coffee",
+      "category": "FOOD_BEVERAGE",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [],
+      "openingHours": "10:00 - 22:00",
+      "description": "Food, refreshments and a place to take a break.",
+      "status": "UNAVAILABLE"
+    },
+    {
+      "id": "A-040",
+      "zoneId": "A",
+      "floorId": "G",
+      "kind": "KIOSK",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            854.48,
+            374
+          ],
+          [
+            891.52,
+            374
+          ],
+          [
+            896,
+            378.48
+          ],
+          [
+            896,
+            401.52
+          ],
+          [
+            891.52,
+            406
+          ],
+          [
+            854.48,
+            406
+          ],
+          [
+            850,
+            401.52
+          ],
+          [
+            850,
+            378.48
+          ]
+        ]
+      },
+      "shapeStyle": "octagon",
+      "labelPoint": [
+        873.0,
+        390.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            865.0,
+            406
+          ],
+          [
+            881.0,
+            406
+          ]
+        ],
+        "accessPoint": [
+          873.0,
+          411
+        ],
+        "walkwayId": "N"
+      },
+      "name": "PNJ",
+      "category": "JEWELRY_ACCESSORIES",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [
+        "aeon-bt",
+        "aeon-tp"
+      ],
+      "openingHours": "10:00 - 22:00",
+      "description": "Jewelry, bags, eyewear and finishing touches.",
+      "status": "CLOSED"
+    },
+    {
+      "id": "E-046",
+      "zoneId": "E",
+      "floorId": "G",
+      "kind": "KIOSK",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            854.48,
+            1354
+          ],
+          [
+            891.52,
+            1354
+          ],
+          [
+            896,
+            1358.48
+          ],
+          [
+            896,
+            1381.52
+          ],
+          [
+            891.52,
+            1386
+          ],
+          [
+            854.48,
+            1386
+          ],
+          [
+            850,
+            1381.52
+          ],
+          [
+            850,
+            1358.48
+          ]
+        ]
+      },
+      "shapeStyle": "octagon",
+      "labelPoint": [
+        873.0,
+        1370.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            865.0,
+            1354
+          ],
+          [
+            881.0,
+            1354
+          ]
+        ],
+        "accessPoint": [
+          873.0,
+          1349
+        ],
+        "walkwayId": "S"
+      },
+      "name": "Pandora",
+      "category": "JEWELRY_ACCESSORIES",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [
+        "aeon-bt",
+        "aeon-tp"
+      ],
+      "openingHours": "10:00 - 22:00",
+      "description": "Jewelry, bags, eyewear and finishing touches.",
+      "status": "OPEN"
+    },
+    {
+      "id": "A-041",
+      "zoneId": "A",
+      "floorId": "G",
+      "kind": "KIOSK",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            1514.48,
+            374
+          ],
+          [
+            1551.52,
+            374
+          ],
+          [
+            1556,
+            378.48
+          ],
+          [
+            1556,
+            401.52
+          ],
+          [
+            1551.52,
+            406
+          ],
+          [
+            1514.48,
+            406
+          ],
+          [
+            1510,
+            401.52
+          ],
+          [
+            1510,
+            378.48
+          ]
+        ]
+      },
+      "shapeStyle": "octagon",
+      "labelPoint": [
+        1533.0,
+        390.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            1525.0,
+            406
+          ],
+          [
+            1541.0,
+            406
+          ]
+        ],
+        "accessPoint": [
+          1533.0,
+          411
+        ],
+        "walkwayId": "N"
+      },
+      "name": "Samsung",
+      "category": "TECHNOLOGY",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [],
+      "openingHours": "10:00 - 22:00",
+      "description": "Devices, audio and connected accessories.",
+      "status": "OPEN"
+    },
+    {
+      "id": "E-047",
+      "zoneId": "E",
+      "floorId": "G",
+      "kind": "KIOSK",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            1514.48,
+            1354
+          ],
+          [
+            1551.52,
+            1354
+          ],
+          [
+            1556,
+            1358.48
+          ],
+          [
+            1556,
+            1381.52
+          ],
+          [
+            1551.52,
+            1386
+          ],
+          [
+            1514.48,
+            1386
+          ],
+          [
+            1510,
+            1381.52
+          ],
+          [
+            1510,
+            1358.48
+          ]
+        ]
+      },
+      "shapeStyle": "octagon",
+      "labelPoint": [
+        1533.0,
+        1370.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            1525.0,
+            1354
+          ],
+          [
+            1541.0,
+            1354
+          ]
+        ],
+        "accessPoint": [
+          1533.0,
+          1349
+        ],
+        "walkwayId": "S"
+      },
+      "name": "Xiaomi",
+      "category": "TECHNOLOGY",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [
+        "aeon-bt"
+      ],
+      "openingHours": "10:00 - 22:00",
+      "description": "Devices, audio and connected accessories.",
+      "status": "OPEN"
+    },
+    {
+      "id": "A-042",
+      "zoneId": "A",
+      "floorId": "G",
+      "kind": "KIOSK",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            1844.48,
+            374
+          ],
+          [
+            1881.52,
+            374
+          ],
+          [
+            1886,
+            378.48
+          ],
+          [
+            1886,
+            401.52
+          ],
+          [
+            1881.52,
+            406
+          ],
+          [
+            1844.48,
+            406
+          ],
+          [
+            1840,
+            401.52
+          ],
+          [
+            1840,
+            378.48
+          ]
+        ]
+      },
+      "shapeStyle": "octagon",
+      "labelPoint": [
+        1863.0,
+        390.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            1855.0,
+            406
+          ],
+          [
+            1871.0,
+            406
+          ]
+        ],
+        "accessPoint": [
+          1863.0,
+          411
+        ],
+        "walkwayId": "N"
+      },
+      "name": "Paris Baguette",
+      "category": "FOOD_BEVERAGE",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [],
+      "openingHours": "10:00 - 22:00",
+      "description": "Food, refreshments and a place to take a break.",
+      "status": "OPEN"
+    },
+    {
+      "id": "E-048",
+      "zoneId": "E",
+      "floorId": "G",
+      "kind": "KIOSK",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            1844.48,
+            1354
+          ],
+          [
+            1881.52,
+            1354
+          ],
+          [
+            1886,
+            1358.48
+          ],
+          [
+            1886,
+            1381.52
+          ],
+          [
+            1881.52,
+            1386
+          ],
+          [
+            1844.48,
+            1386
+          ],
+          [
+            1840,
+            1381.52
+          ],
+          [
+            1840,
+            1358.48
+          ]
+        ]
+      },
+      "shapeStyle": "octagon",
+      "labelPoint": [
+        1863.0,
+        1370.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            1855.0,
+            1354
+          ],
+          [
+            1871.0,
+            1354
+          ]
+        ],
+        "accessPoint": [
+          1863.0,
+          1349
+        ],
+        "walkwayId": "S"
+      },
+      "name": "TOUS les JOURS",
+      "category": "FOOD_BEVERAGE",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [],
+      "openingHours": "10:00 - 22:00",
+      "description": "Food, refreshments and a place to take a break.",
+      "status": "OPEN"
+    },
+    {
+      "id": "C-009",
+      "zoneId": "C",
+      "floorId": "G",
+      "kind": "KIOSK",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            1064.48,
+            792
+          ],
+          [
+            1097.52,
+            792
+          ],
+          [
+            1102,
+            796.48
+          ],
+          [
+            1102,
+            819.52
+          ],
+          [
+            1097.52,
+            824
+          ],
+          [
+            1064.48,
+            824
+          ],
+          [
+            1060,
+            819.52
+          ],
+          [
+            1060,
+            796.48
+          ]
+        ]
+      },
+      "shapeStyle": "octagon",
+      "labelPoint": [
+        1081.0,
+        808.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            1073.0,
+            824
+          ],
+          [
+            1089.0,
+            824
+          ]
+        ],
+        "accessPoint": [
+          1081.0,
+          829
+        ],
+        "walkwayId": "X"
+      },
+      "name": "Dairy Queen",
+      "category": "FOOD_BEVERAGE",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [],
+      "openingHours": "10:00 - 22:00",
+      "description": "Food, refreshments and a place to take a break.",
+      "status": "OPEN"
+    },
+    {
+      "id": "C-010",
+      "zoneId": "C",
+      "floorId": "G",
+      "kind": "KIOSK",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            1184.48,
+            792
+          ],
+          [
+            1217.52,
+            792
+          ],
+          [
+            1222,
+            796.48
+          ],
+          [
+            1222,
+            819.52
+          ],
+          [
+            1217.52,
+            824
+          ],
+          [
+            1184.48,
+            824
+          ],
+          [
+            1180,
+            819.52
+          ],
+          [
+            1180,
+            796.48
+          ]
+        ]
+      },
+      "shapeStyle": "octagon",
+      "labelPoint": [
+        1201.0,
+        808.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            1193.0,
+            824
+          ],
+          [
+            1209.0,
+            824
+          ]
+        ],
+        "accessPoint": [
+          1201.0,
+          829
+        ],
+        "walkwayId": "X"
+      },
+      "name": "ALDO",
+      "category": "JEWELRY_ACCESSORIES",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [
+        "aeon-bt",
+        "aeon-tp",
+        "aeon-directory"
+      ],
+      "openingHours": "10:00 - 22:00",
+      "description": "Jewelry, bags, eyewear and finishing touches.",
+      "status": "CLOSED"
+    },
+    {
+      "id": "C-011",
+      "zoneId": "C",
+      "floorId": "G",
+      "kind": "KIOSK",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            1304.48,
+            792
+          ],
+          [
+            1337.52,
+            792
+          ],
+          [
+            1342,
+            796.48
+          ],
+          [
+            1342,
+            819.52
+          ],
+          [
+            1337.52,
+            824
+          ],
+          [
+            1304.48,
+            824
+          ],
+          [
+            1300,
+            819.52
+          ],
+          [
+            1300,
+            796.48
+          ]
+        ]
+      },
+      "shapeStyle": "octagon",
+      "labelPoint": [
+        1321.0,
+        808.0
+      ],
+      "frontage": {
+        "segment": [
+          [
+            1313.0,
+            824
+          ],
+          [
+            1329.0,
+            824
+          ]
+        ],
+        "accessPoint": [
+          1321.0,
+          829
+        ],
+        "walkwayId": "X"
+      },
+      "name": "Sony",
+      "category": "TECHNOLOGY",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [],
+      "openingHours": "10:00 - 22:00",
+      "description": "Devices, audio and connected accessories.",
+      "status": "OPEN"
+    }
+  ]
+}

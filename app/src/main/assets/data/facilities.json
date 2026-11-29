@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "facilities": [
+    {
+      "id": "ENTRY-N",
+      "type": "ENTRANCE",
+      "name": "North entrance",
+      "position": [
+        210,
+        45
+      ],
+      "accessPoint": [
+        210,
+        45
+      ]
+    },
+    {
+      "id": "ENTRY-S",
+      "type": "ENTRANCE",
+      "name": "South entrance",
+      "position": [
+        2190,
+        1715
+      ],
+      "accessPoint": [
+        2190,
+        1715
+      ]
+    },
+    {
+      "id": "ENTRY-W",
+      "type": "ENTRANCE",
+      "name": "West entrance",
+      "position": [
+        175,
+        810
+      ],
+      "accessPoint": [
+        175,
+        810
+      ]
+    },
+    {
+      "id": "ENTRY-E",
+      "type": "ENTRANCE",
+      "name": "East entrance",
+      "position": [
+        2225,
+        810
+      ],
+      "accessPoint": [
+        2225,
+        810
+      ]
+    },
+    {
+      "id": "WC-N",
+      "type": "RESTROOM",
+      "name": "North restrooms",
+      "position": [
+        215,
+        200
+      ]
+    },
+    {
+      "id": "WC-S",
+      "type": "RESTROOM",
+      "name": "South restrooms",
+      "position": [
+        2185,
+        1570
+      ]
+    },
+    {
+      "id": "INFO",
+      "type": "INFORMATION",
+      "name": "Information desk",
+      "position": [
+        950,
+        810
+      ]
+    },
+    {
+      "id": "ATM-N",
+      "type": "ATM",
+      "name": "North ATM",
+      "position": [
+        2190,
+        200
+      ]
+    },
+    {
+      "id": "ATM-S",
+      "type": "ATM",
+      "name": "South ATM",
+      "position": [
+        210,
+        1560
+      ]
+    },
+    {
+      "id": "REST",
+      "type": "REST_AREA",
+      "name": "Garden seating",
+      "position": [
+        1450,
+        1035
+      ]
+    }
+  ]
+}

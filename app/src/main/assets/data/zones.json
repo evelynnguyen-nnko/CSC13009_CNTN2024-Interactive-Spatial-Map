@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "zones": [
+    {
+      "id": "A",
+      "name": "North Arcade",
+      "labelPoint": [
+        1200,
+        395
+      ]
+    },
+    {
+      "id": "B",
+      "name": "West Gallery",
+      "labelPoint": [
+        580,
+        818
+      ]
+    },
+    {
+      "id": "C",
+      "name": "Garden Court",
+      "labelPoint": [
+        1200,
+        940
+      ]
+    },
+    {
+      "id": "D",
+      "name": "East Gallery",
+      "labelPoint": [
+        1820,
+        818
+      ]
+    },
+    {
+      "id": "E",
+      "name": "South Gallery",
+      "labelPoint": [
+        1200,
+        1380
+      ]
+    },
+    {
+      "id": "F",
+      "name": "Dining Terrace",
+      "labelPoint": [
+        1200,
+        685
+      ]
+    }
+  ]
+}

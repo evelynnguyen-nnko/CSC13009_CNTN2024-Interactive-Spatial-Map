@@ -5,7 +5,7 @@ Ngày 29/11/2026: sinh viên cho phép làm Phase 0–1 và tự chốt lựa ch
 | Phase | Kết quả / gate | Trạng thái |
 |---|---|---|
 | 0 | Đọc đề/ref; xác minh build; chốt schema/state/visual; Git + README | Hoàn thành |
-| 1 | 180 stores, geometry, validator, preview từ JSON; build assets | Đang thực hiện |
+| 1 | 180 stores, geometry, validator, preview từ JSON; build assets | Hoàn thành; chờ sinh viên duyệt preview |
 | 2 | Một Canvas, fit/pan/pinch/tap/Reset; test tọa độ và gesture | Chưa làm; chờ duyệt preview |
 | 3 | Shared state, Bottom Sheet, favorite, search/filter/Legend, rotation | Chưa làm |
 | 4 | Tinh chỉnh botanical, nhãn/icon, landscape; regression | Chưa làm |
@@ -23,6 +23,16 @@ Giữ đủ 180 gian và category counts. Dùng row/band biến thiên kích th�
 - Remote được kiểm tra bằng `git ls-remote`, không có ref được trả về; đã khởi tạo main và commit scaffold. Không đổi global Git identity.
 - 8 ảnh trong `../ref` đã xem. AEON floor maps/directory truy cập được; Dolphin PDF quá lớn cho web tool, dùng ảnh local.
 - Chưa chạy emulator hoặc test gesture. App vẫn là scaffold trong Phase 0–1.
+
+## Kết quả Phase 1
+
+- 4 JSON assets trong `app/src/main/assets/data/`: đúng 180 cửa hàng, category counts đúng brief, 6 zones, 5 anchors, 11 kiosks, 3 base states; ID và geometry ổn định.
+- Geometry: 107 rectangles, 46 chamfers, 16 trapezoids, 11 octagons. Mall có hành lang vòng, nhánh qua vườn, food stalls, seating/fountain và facilities. Shape convex đơn giản đủ để học Canvas Path + hit-test polygon.
+- `python tools/validate_mall.py`: PASS về count/IDs/metadata/shape/bounds/overlap/frontage; 10.380/10.380 ô corridor (10 world units) nối được với entrance sau khi trừ kiosk.
+- `python -m unittest discover -s tools -p 'test_*.py' -v`: 7 tests PASS; các fixture sai được validator từ chối. Đây là test checker dữ liệu, không phải test app mobile.
+- Generate lại cho 4 JSON + SVG/PNG/HTML: byte-identical. `:app:assembleDebug --offline --console=plain`: BUILD SUCCESSFUL sau khi thêm assets.
+- Preview từ chính JSON: [SVG](floor-plan-preview.svg), [PNG](floor-plan-preview.png), [HTML directory](floor-plan-review.html). Agent đã xem PNG; sửa glyph Closed trong Legend. Chờ sinh viên duyệt hình học/bố cục; chưa có kết quả review của sinh viên.
+- Không mở rộng sang Phase 2: app vẫn scaffold. Chưa test touch/animation/rotation; chưa chứng nhận clearance kiến trúc. Chi tiết [validation](data-validation.md).
 
 ## Các mốc commit
 

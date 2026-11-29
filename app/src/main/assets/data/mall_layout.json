@@ -1,0 +1,318 @@
+{
+  "schemaVersion": 1,
+  "floorId": "G",
+  "name": "Floréa — Shopping Gallery",
+  "disclaimer": "Fictional mall. All locations, hours and operating states are mock data.",
+  "worldBounds": {
+    "type": "rectangle",
+    "x": 0,
+    "y": 0,
+    "width": 2400,
+    "height": 1760
+  },
+  "outline": {
+    "type": "polygon",
+    "vertices": [
+      [
+        160,
+        40
+      ],
+      [
+        2240,
+        40
+      ],
+      [
+        2240,
+        340
+      ],
+      [
+        2400,
+        340
+      ],
+      [
+        2400,
+        1420
+      ],
+      [
+        2240,
+        1420
+      ],
+      [
+        2240,
+        1720
+      ],
+      [
+        160,
+        1720
+      ],
+      [
+        160,
+        1420
+      ],
+      [
+        0,
+        1420
+      ],
+      [
+        0,
+        340
+      ],
+      [
+        160,
+        340
+      ]
+    ]
+  },
+  "categories": [
+    {
+      "id": "FASHION_SPORTS",
+      "name": "Fashion & Sports",
+      "expectedCount": 45,
+      "color": "#CBBDD6",
+      "description": "Apparel, footwear and sports essentials."
+    },
+    {
+      "id": "FOOD_BEVERAGE",
+      "name": "Food & Beverage",
+      "expectedCount": 42,
+      "color": "#DFC5A6",
+      "description": "Food, refreshments and a place to take a break."
+    },
+    {
+      "id": "BEAUTY_WELLNESS",
+      "name": "Beauty & Wellness",
+      "expectedCount": 20,
+      "color": "#DEC0CD",
+      "description": "Beauty, personal care and everyday wellbeing."
+    },
+    {
+      "id": "JEWELRY_ACCESSORIES",
+      "name": "Jewelry & Accessories",
+      "expectedCount": 18,
+      "color": "#DDCEA1",
+      "description": "Jewelry, bags, eyewear and finishing touches."
+    },
+    {
+      "id": "HOME_LIFESTYLE",
+      "name": "Home & Lifestyle",
+      "expectedCount": 25,
+      "color": "#BFCEB0",
+      "description": "Useful objects and thoughtful details for daily living."
+    },
+    {
+      "id": "TECHNOLOGY",
+      "name": "Technology",
+      "expectedCount": 12,
+      "color": "#B8CDD6",
+      "description": "Devices, audio and connected accessories."
+    },
+    {
+      "id": "ENTERTAINMENT",
+      "name": "Entertainment",
+      "expectedCount": 8,
+      "color": "#B6ACC7",
+      "description": "Play, hobbies and experiences for all ages."
+    },
+    {
+      "id": "SERVICES_SPECIALTY",
+      "name": "Services & Specialty",
+      "expectedCount": 10,
+      "color": "#C1C5BD",
+      "description": "Books, practical services and specialty finds."
+    }
+  ],
+  "walkways": [
+    {
+      "id": "N",
+      "geometry": {
+        "type": "rectangle",
+        "x": 160,
+        "y": 340,
+        "width": 2080,
+        "height": 100
+      }
+    },
+    {
+      "id": "S",
+      "geometry": {
+        "type": "rectangle",
+        "x": 160,
+        "y": 1320,
+        "width": 2080,
+        "height": 100
+      }
+    },
+    {
+      "id": "W",
+      "geometry": {
+        "type": "rectangle",
+        "x": 160,
+        "y": 340,
+        "width": 100,
+        "height": 1080
+      }
+    },
+    {
+      "id": "E",
+      "geometry": {
+        "type": "rectangle",
+        "x": 2140,
+        "y": 340,
+        "width": 100,
+        "height": 1080
+      }
+    },
+    {
+      "id": "X",
+      "geometry": {
+        "type": "rectangle",
+        "x": 260,
+        "y": 760,
+        "width": 1880,
+        "height": 100
+      }
+    },
+    {
+      "id": "G-W",
+      "geometry": {
+        "type": "rectangle",
+        "x": 900,
+        "y": 440,
+        "width": 100,
+        "height": 880
+      }
+    },
+    {
+      "id": "G-E",
+      "geometry": {
+        "type": "rectangle",
+        "x": 1400,
+        "y": 440,
+        "width": 100,
+        "height": 880
+      }
+    },
+    {
+      "id": "FC-N",
+      "geometry": {
+        "type": "rectangle",
+        "x": 1000,
+        "y": 540,
+        "width": 400,
+        "height": 60
+      }
+    },
+    {
+      "id": "FC-S",
+      "geometry": {
+        "type": "rectangle",
+        "x": 1000,
+        "y": 1160,
+        "width": 400,
+        "height": 60
+      }
+    },
+    {
+      "id": "LOBBY-NW",
+      "geometry": {
+        "type": "rectangle",
+        "x": 180,
+        "y": 40,
+        "width": 60,
+        "height": 300
+      }
+    },
+    {
+      "id": "LOBBY-NE",
+      "geometry": {
+        "type": "rectangle",
+        "x": 2160,
+        "y": 40,
+        "width": 60,
+        "height": 300
+      }
+    },
+    {
+      "id": "LOBBY-SW",
+      "geometry": {
+        "type": "rectangle",
+        "x": 180,
+        "y": 1420,
+        "width": 60,
+        "height": 300
+      }
+    },
+    {
+      "id": "LOBBY-SE",
+      "geometry": {
+        "type": "rectangle",
+        "x": 2160,
+        "y": 1420,
+        "width": 60,
+        "height": 300
+      }
+    }
+  ],
+  "gardens": [
+    {
+      "id": "GARDEN-N",
+      "name": "Dining Garden",
+      "geometry": {
+        "type": "rectangle",
+        "x": 1000,
+        "y": 600,
+        "width": 400,
+        "height": 160
+      }
+    },
+    {
+      "id": "GARDEN-S",
+      "name": "Botanical Court",
+      "geometry": {
+        "type": "rectangle",
+        "x": 1000,
+        "y": 860,
+        "width": 400,
+        "height": 300
+      }
+    }
+  ],
+  "decorations": [
+    {
+      "type": "FOUNTAIN",
+      "position": [
+        1200,
+        1035
+      ],
+      "radius": 46
+    },
+    {
+      "type": "SEATING",
+      "position": [
+        1100,
+        575
+      ]
+    },
+    {
+      "type": "SEATING",
+      "position": [
+        1300,
+        575
+      ]
+    },
+    {
+      "type": "SEATING",
+      "position": [
+        1100,
+        1190
+      ]
+    },
+    {
+      "type": "SEATING",
+      "position": [
+        1300,
+        1190
+      ]
+    }
+  ]
+}
