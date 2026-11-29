@@ -8,8 +8,14 @@
 | aeon-tp | https://aeonmall-tanphuceladon.com.vn/ban-do-san | Tenant/facilities; truy cập được |
 | aeon-directory | https://aeonmall-tanphuceladon.com.vn/danh-muc-cua-hang | Tên/category, không sao chép trạng thái tenant thật; truy cập được |
 | dolphin-local | `../ref/Screenshot 2026-11-29 123626.png` (tính từ project root) | Circulation/anchor; ảnh sinh viên cung cấp |
+| dolphin-web | https://www.simon.com/mall/dolphin-mall/map | Trang map chính thức đã truy cập; sơ đồ tương tác phụ thuộc JavaScript |
+| dolphin-pdf | https://mallmaverick.imgix.net/web/property_managers/1/properties/726/all/20251120040018/24735_oct27.p2.pdf | Directory PDF 11/25: đã tải qua CLI, render và xem trực tiếp để đối chiếu tuyến/anchor |
+| vaughan-official | https://www.vaughanmills.com/directory/ | Website directory chính thức đã truy cập; phần map động không trích được bằng text fetch |
+| vaughan-historical | https://visitorfun.com/storage/engage/Media/prf_4774/Docs/map.pdf | Bản directory Vaughan Mills lưu trên VisitorFun, đã render/xem: tham khảo loop/neighbourhood/court; không dùng làm dữ liệu tenant hiện tại |
 
-PDF Dolphin trong brief không tải qua web tool do dung lượng ~21.7MB; không tuyên bố đã đọc PDF. Bố cục Floréa được dựng mới, không trace nguyên sơ đồ.
+Phase 0: PDF Dolphin trong brief không tải qua web tool do dung lượng ~21.7MB. Revision 2: đã tải PDF directory khác ở link `dolphin-pdf` bằng CLI và xem ảnh render; cũng đã xem PDF Vaughan Mills ở nguồn lưu trữ nêu trên. Các file tải nằm tạm ngoài repo, không đóng gói vào app. Không tuyên bố bản Vaughan là sơ đồ hiện hành lấy từ website chính thức. Bố cục Floréa được dựng mới, không trace nguyên sơ đồ.
+
+Diễn giải áp dụng: Dolphin gợi ý các tuyến chuyển hướng, cụm lệch trục và anchor ở các đầu tuyến; Vaughan gợi ý loop gắn court/neighbourhood; AEON gợi ý storefront liền nhau, chênh lệch diện tích và food/facilities. Những quyết định geometry cụ thể là thiết kế mới cho Floréa, không phải thuộc tính được đo từ các sơ đồ nguồn.
 
 ## Mapping ảnh local (thư mục MIDTERM/ref)
 

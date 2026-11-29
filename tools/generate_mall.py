@@ -1,233 +1,177 @@
-"""Generate deterministic Phase 1 assets and review artifacts. No runtime dependency.
-
-Run from any directory: python tools/generate_mall.py
-SVG/HTML require only Python stdlib; PNG additionally uses Pillow if installed.
-"""
+"""Generate the reviewed mall assets; GIS is used offline, never in Android."""
 import json
-from collections import Counter, deque
+import math
+from collections import Counter
 from pathlib import Path
 
+from shapely import constrained_delaunay_triangles
+from shapely.geometry import Polygon,Point
+from shapely.ops import unary_union, polylabel
+from floor_plan import build_geometry,shape,LOOP
 from mall_geometry import rectangle
 
-ROOT = Path(__file__).resolve().parents[1]
-DATA = ROOT / "app/src/main/assets/data"
-DOCS = ROOT / "docs"
-
-CATEGORIES = [
-    ("FASHION_SPORTS", "Fashion & Sports", 45, "#CBBDD6", "Apparel, footwear and sports essentials."),
-    ("FOOD_BEVERAGE", "Food & Beverage", 42, "#DFC5A6", "Food, refreshments and a place to take a break."),
-    ("BEAUTY_WELLNESS", "Beauty & Wellness", 20, "#DEC0CD", "Beauty, personal care and everyday wellbeing."),
-    ("JEWELRY_ACCESSORIES", "Jewelry & Accessories", 18, "#DDCEA1", "Jewelry, bags, eyewear and finishing touches."),
-    ("HOME_LIFESTYLE", "Home & Lifestyle", 25, "#BFCEB0", "Useful objects and thoughtful details for daily living."),
-    ("TECHNOLOGY", "Technology", 12, "#B8CDD6", "Devices, audio and connected accessories."),
-    ("ENTERTAINMENT", "Entertainment", 8, "#B6ACC7", "Play, hobbies and experiences for all ages."),
-    ("SERVICES_SPECIALTY", "Services & Specialty", 10, "#C1C5BD", "Books, practical services and specialty finds."),
+ROOT=Path(__file__).resolve().parents[1]
+DATA=ROOT/"app/src/main/assets/data"
+CATEGORIES=[
+    ("FASHION_SPORTS","Fashion & Sports",45,"#CBBDD6"),
+    ("FOOD_BEVERAGE","Food & Beverage",42,"#DFC5A6"),
+    ("BEAUTY_WELLNESS","Beauty & Wellness",20,"#DEC0CD"),
+    ("JEWELRY_ACCESSORIES","Jewelry & Accessories",18,"#DDCEA1"),
+    ("HOME_LIFESTYLE","Home & Lifestyle",25,"#BFCEB0"),
+    ("TECHNOLOGY","Technology",12,"#B8CDD6"),
+    ("ENTERTAINMENT","Entertainment",8,"#B6ACC7"),
+    ("SERVICES_SPECIALTY","Services & Specialty",10,"#C1C5BD"),
 ]
-
-# Curated brand examples; no claim that every name is an actual AEON tenant.
-# Source IDs are attached only to names observed in the researched directories.
-NAMES = [
-    "UNIQLO|H&M|Mango|Levi's|Routine|Nike|Adidas|New Balance|Skechers|ASICS|An Phước|ANTA|Calvin Klein|Canifa|Couple TX|Ninomaxx|iBasic|Giordano|Tommy Hilfiger|MLB|GUESS|Lacoste|Converse|Vans|Puma|Reebok|Under Armour|Decathlon|Onitsuka Tiger|Li-Ning|361°|ABC-MART|Aristino|Belluni|Bala Bala|GAP|Urban Revivo|Olive Atelier|Linen House|Willow Studio|North Court Denim|Forme Active|Little Fern Kids|Atelier Nâu|Everyday Cotton",
-    "Starbucks|Highlands Coffee|Phúc Long|McDonald's|KFC|Texas Chicken|BreadTalk|KOI Thé|Shuyi|Yamazaki|Chateraise|The Coffee House|Trung Nguyên Legend|Gong Cha|Tocotoco|Ding Tea|The Alley|Cheese Coffee|Paris Baguette|TOUS les JOURS|Dairy Queen|Baskin-Robbins|Häagen-Dazs|Marukame Udon|Sukiya|GoGi House|Manwah|Haidilao|Kichi-Kichi|Sumo Yakiniku|Pizza 4P's|Pizza Hut|Pepper Lunch|Bonchon|Boat Noodle|ThaiExpress|Ippudo|Chang Kang Kung|Hotpot Story|Verdant Tea Bar|Garden Gelato|Lotus Bowl",
-    "Watsons|Guardian|Innisfree|Shiseido|The Face Shop|Beauty Box|Bath & Body Works|Lush|Laneige|Kiehl's|The Body Shop|L'Occitane|Yves Rocher|Nature Republic|SkinFood|Ohui|Sulwhasoo|Face Wash Fox|Olive Nail Atelier|Sage Wellness",
-    "PNJ|Pandora|ALDO|PEDRO|Charles & Keith|LYN|Swarovski|IJC|JINS|OWNDAYS|Megane Prince|Fossil|Daniel Wellington|Casio|Samsonite|Bảo Tín Mạnh Hải|Coach|Huy Thanh",
-    "MUJI|KOHNAN|MINISO|Daiso|JYSK|Lock&Lock|Nitori|Index Living Mall|Tupperware|Elmich|Sunhouse|Inochi|Hanoia|BAYA|JAJU|Komonoya|Home's Harmony|Petemo|AEON Bicycle|Zakka Living|Fern & Form|Ivory Table|The Woven Room|Moss Home|Paper Garden",
-    "Samsung|Xiaomi|Sony|JBL|Garmin|Dyson|Anker|Huawei|Oppo|Vivo|Belkin|Ugreen",
-    "CGV|Timezone|tiNiWorld|MyKingdom|LEGO|Playtime|Dream Games|Botanical Arcade",
-    "FAHASA|Phương Nam Bookstore|Pharmacity|Long Châu|Photo Booth Studio|Stitch & Care|Key & Craft|Gallery Gifts|Art Paper Club|Green Parcel",
-]
-FICTIONAL = set("Olive Atelier|Linen House|Willow Studio|North Court Denim|Forme Active|Little Fern Kids|Atelier Nâu|Everyday Cotton|Verdant Tea Bar|Garden Gelato|Lotus Bowl|Olive Nail Atelier|Sage Wellness|Zakka Living|Fern & Form|Ivory Table|The Woven Room|Moss Home|Paper Garden|Botanical Arcade|Photo Booth Studio|Stitch & Care|Key & Craft|Gallery Gifts|Art Paper Club|Green Parcel".split("|"))
-OBSERVED_BT = set("Adidas|Giordano|Levi's|Nike|UNIQLO|Tommy Hilfiger|Calvin Klein|MLB|GUESS|ALDO|Samsonite|Megane Prince|Charles & Keith|LYN|Swarovski|PEDRO|BreadTalk|Highlands Coffee|KFC|Phúc Long|McDonald's|Starbucks|Chateraise|KOHNAN|AEON Bicycle|Petemo|Dyson|Xiaomi|Bath & Body Works|PNJ|Beauty Box|Watsons|Pandora|IJC|Face Wash Fox|Couple TX|iBasic|Ninomaxx|Routine".split("|"))
-OBSERVED_TP = set("BreadTalk|Texas Chicken|KFC|KOI Thé|Shuyi|Starbucks|McDonald's|Yamazaki|ALDO|Charles & Keith|PEDRO|PNJ|Beauty Box|LYN|Pandora|OWNDAYS|Nike|Fossil|Daniel Wellington|JINS|Coach|Bảo Tín Mạnh Hải|Lush|Huy Thanh|Swarovski".split("|"))
-OBSERVED_DIR = set("ABC-MART|Adidas|ALDO|An Phước|ANTA|ASICS|Bala Bala|Bảo Tín Mạnh Hải|Bath & Body Works|Beauty Box|Belluni|Boat Noodle|Bonchon|BreadTalk|Calvin Klein|Canifa".split("|"))
+KIOSK_NAMES=["KOI Thé","Shuyi","Garden Gelato","Verdant Tea Bar","The Alley","Ding Tea",
+             "Casio","Garmin","Anker","Gallery Gifts","Art Paper Club"]
+PREFERENCES={
+    "A":["FASHION_SPORTS","JEWELRY_ACCESSORIES","BEAUTY_WELLNESS"],
+    "B":["FASHION_SPORTS","ENTERTAINMENT","SERVICES_SPECIALTY","HOME_LIFESTYLE"],
+    "C":["BEAUTY_WELLNESS","JEWELRY_ACCESSORIES","FASHION_SPORTS","SERVICES_SPECIALTY"],
+    "D":["TECHNOLOGY","HOME_LIFESTYLE","FASHION_SPORTS","ENTERTAINMENT"],
+    "E":["HOME_LIFESTYLE","SERVICES_SPECIALTY","ENTERTAINMENT","FASHION_SPORTS"],
+    "F":["FOOD_BEVERAGE","FOOD_BEVERAGE","BEAUTY_WELLNESS"],
+}
 
 
-def varied_widths(total, count, phase=0):
-    weights = [0.85, 1.15, 0.95, 1.3, 0.8, 1.05]
-    values = [weights[(i + phase) % len(weights)] for i in range(count)]
-    result = [round(total * w / sum(values), 3) for w in values]
-    result[-1] = round(total - sum(result[:-1]), 3)
-    return result
-
-
-def footprint(x, y, w, h, style, facing):
-    if style == "rectangle":
-        return rectangle(x, y, w, h)
-    c = min(w * 0.18, h * 0.14, 38)
-    if style == "octagon":
-        points = [[x+c,y],[x+w-c,y],[x+w,y+c],[x+w,y+h-c],
-                  [x+w-c,y+h],[x+c,y+h],[x,y+h-c],[x,y+c]]
-    elif facing == "south":
-        # Chamfer the back edge, leaving a complete storefront on the corridor.
-        points = [[x+c,y],[x+w-c,y],[x+w,y+c],[x+w,y+h],[x,y+h],[x,y+c]]
-    elif facing == "north":
-        points = [[x,y],[x+w,y],[x+w,y+h-c],[x+w-c,y+h],[x+c,y+h],[x,y+h-c]]
-    elif facing == "east":
-        points = [[x+c,y],[x+w,y],[x+w,y+h],[x+c,y+h],[x,y+h-c],[x,y+c]]
-    else:
-        points = [[x,y],[x+w-c,y],[x+w,y+c],[x+w,y+h-c],[x+w-c,y+h],[x,y+h]]
-    if style == "trapezoid":
-        if facing == "south":
-            points = [[x+c,y],[x+w-c,y],[x+w,y+h],[x,y+h]]
-        elif facing == "north":
-            points = [[x,y],[x+w,y],[x+w-c,y+h],[x+c,y+h]]
-    return dict(type="polygon", vertices=[[round(a,3), round(b,3)] for a,b in points])
+def frontage(polygon,public,walkways,obstacles):
+    points=list(polygon.exterior.coords)
+    edges=sorted(zip(points,points[1:]),key=lambda pair:-math.dist(*pair))
+    for a,b in edges:
+        length=math.dist(a,b)
+        if length<12:continue
+        cx,cy=(a[0]+b[0])/2,(a[1]+b[1])/2
+        if public.distance(Point(cx,cy))>0.001:continue
+        dx,dy=(b[0]-a[0])/length,(b[1]-a[1])/length
+        for sign in (1,-1):
+            access=Point(cx-dy*5*sign,cy+dx*5*sign)
+            if not public.covers(access) or polygon.covers(access):continue
+            if any(p.covers(access) for p in obstacles):continue
+            walkway_id=next((i for i,w in walkways if w.covers(access) or w.distance(access)<0.0001),None)
+            if walkway_id is None:continue
+            half=min(12,length/4)
+            return dict(segment=[[cx-dx*half,cy-dy*half],[cx+dx*half,cy+dy*half]],
+                        accessPoint=list(access.coords[0]),walkwayId=walkway_id)
+    raise ValueError("No public frontage for parcel "+str(polygon.bounds))
 
 
 def generate():
-    cats = [dict(id=i, name=n, expectedCount=c, color=color, description=d)
-            for i,n,c,color,d in CATEGORIES]
-    fashion, food, beauty, jewelry, home, tech, play, services = [c[0] for c in CATEGORIES]
-    pools = {}
-    for category, names in zip(cats, NAMES):
-        names = names.split("|")
-        assert len(names) == category["expectedCount"], (category["id"], len(names))
-        pools[category["id"]] = deque(names)
-    slots = []
-    counts = Counter()
+    floor,public,garden,blocks,lots=build_geometry()
+    catalog=json.loads((ROOT/"tools/tenant_catalog.json").read_text(encoding="utf-8"))["stores"]
+    pool={s["name"]:dict(s) for s in catalog}
+    assigned=[]
+    # Anchors have deliberate destinations around the loop; other large-format
+    # tenants receive larger parcels instead of arbitrary narrow slivers.
+    for lot in lots:
+        if lot["anchor"]:
+            assigned.append((lot,pool.pop(lot["anchor"])))
+    kiosks=[lot for lot in lots if lot["kind"]=="KIOSK"]
+    for lot,name in zip(kiosks,KIOSK_NAMES):
+        assigned.append((lot,pool.pop(name)))
+    regular=sorted([lot for lot in lots if lot["kind"]=="SHOP"],key=lambda l:-l["polygon"].area)
+    large=["Timezone","tiNiWorld","Decathlon","MINISO","JYSK","Nitori","Index Living Mall",
+           "BAYA","MyKingdom","LEGO","Watsons","Guardian","GoGi House","Haidilao","Manwah"]
+    for name in large:
+        tenant=pool[name]
+        candidates=[i for i,lot in enumerate(regular) if tenant["category"] in PREFERENCES[lot["zoneId"]]]
+        i=candidates[0] if candidates else 0
+        assigned.append((regular.pop(i),pool.pop(name)))
+    # Dining terraces get food operators before the remaining mixed galleries.
+    ordered=sorted(regular,key=lambda lot:(lot["zoneId"]!="F",lot["polygon"].centroid.y,lot["polygon"].centroid.x))
+    for index,lot in enumerate(ordered):
+        prefs=PREFERENCES[lot["zoneId"]]
+        if lot["zoneId"]!="F":
+            offset=index%len(prefs);prefs=prefs[offset:]+prefs[:offset]
+        category=next((c for c in prefs if any(s["category"]==c for s in pool.values())),None)
+        tenant=next((s for s in pool.values() if s["category"]==category),next(iter(pool.values())))
+        assigned.append((lot,pool.pop(tenant["name"])))
+    assert not pool and len(assigned)==180
 
-    def add(x,y,w,h,zone,facing,walkway,prefs,kind="SHOP",anchor=None,style=None):
-        counts[zone] += 1
-        sid = f"{zone}-{counts[zone]:03d}"
-        style = style or ("chamfer" if len(slots)%4 == 0 else
-                          "trapezoid" if len(slots)%7 == 0 and facing in ("north","south") else "rectangle")
-        geometry = footprint(x,y,w,h,style,facing)
-        cx,cy = round(x+w/2,3),round(y+h/2,3)
-        half = min(12,w/4,h/4)
-        if facing in ("north","south"):
-            edge = y if facing == "north" else y+h
-            segment = [[cx-half,edge],[cx+half,edge]]
-            access = [cx,edge+(-5 if facing == "north" else 5)]
-        else:
-            edge = x if facing == "west" else x+w
-            segment = [[edge,cy-half],[edge,cy+half]]
-            access = [edge+(-5 if facing == "west" else 5),cy]
-        slots.append(dict(id=sid,zoneId=zone,floorId="G",kind=kind,
-                          geometry=geometry,shapeStyle=style,labelPoint=[cx,cy],
-                          frontage=dict(segment=segment,accessPoint=access,walkwayId=walkway),
-                          _preferences=prefs,_anchor=anchor))
-
-    def row(x,y,total,h,count,zone,facing,walkway,prefs,phase=0):
-        for w in varied_widths(total,count,phase):
-            add(x,y,w,h,zone,facing,walkway,prefs)
-            x = round(x+w,3)
-
-    # Larger anchors terminate the north and south shopping arcades.
-    add(260,80,340,260,"A","south","N",[fashion],"ANCHOR","UNIQLO","chamfer")
-    row(600,100,1200,240,24,"A","south","N",[fashion,fashion,jewelry,beauty,home])
-    add(1800,80,340,260,"A","south","N",[fashion],"ANCHOR","H&M","trapezoid")
-    add(260,1420,340,260,"E","north","S",[home],"ANCHOR","MUJI","chamfer")
-    row(600,1420,1200,240,22,"E","north","S",[home,home,services,fashion,tech],2)
-    add(1800,1420,340,260,"E","north","S",[home],"ANCHOR","KOHNAN","chamfer")
-    # Side galleries: alternating frontage depths retain a coherent outer wall.
-    y = 440
-    for h in varied_widths(880,12):
-        add(40,y,120,h,"B","east","W",[beauty,jewelry,services,food])
-        add(2240,y,120,h,"D","west","E",[tech,beauty,services,food])
-        y = round(y+h,3)
-    row(260,440,640,160,12,"A","north","N",[fashion,jewelry,beauty],1)
-    row(260,600,640,160,12,"F","south","X",[food,food,fashion],4)
-    row(1500,440,640,160,12,"D","north","N",[fashion,tech,jewelry],2)
-    row(1500,600,640,160,12,"D","south","X",[beauty,jewelry,fashion],3)
-    add(260,860,640,230,"B","north","X",[play],"ANCHOR","CGV","chamfer")
-    row(260,1090,640,230,10,"B","south","S",[play,home,services,fashion],2)
-    row(1500,860,640,230,10,"E","north","X",[home,play,fashion,tech],5)
-    row(1500,1090,640,230,10,"E","south","S",[home,play,services,fashion],1)
-    row(1000,440,400,100,8,"F","south","FC-N",[food])
-    row(1000,1220,400,100,8,"C","north","FC-S",[food])
-    # Small occupied footprints leave passing lanes on both sides of the loop.
-    for x in (520,850,1510,1840):
-        add(x,374,46,32,"A","south","N",[food,jewelry,tech],"KIOSK",style="octagon")
-        add(x,1354,46,32,"E","north","S",[food,jewelry,tech],"KIOSK",style="octagon")
-    for x in (1060,1180,1300):
-        add(x,792,42,32,"C","south","X",[food,jewelry,tech],"KIOSK",style="octagon")
-    assert len(slots) == 180
-
-    # Reserve exact anchors and food stalls before choosing the mixed galleries.
-    def assign(slot, name=None):
-        choices = slot["_preferences"]
-        category = next((c for c in choices if pools[c]),None)
-        if name:
-            category = next(c for c in pools if name in pools[c])
-            pools[category].remove(name)
-        else:
-            # Vary repeated preferences within a band without changing geometry IDs.
-            offset = int(slot["id"].split("-")[1]) % len(choices)
-            rotated = choices[offset:]+choices[:offset]
-            category = next((c for c in rotated if pools[c]),None)
-            category = category or next(c for c in pools if pools[c])
-            name = pools[category].popleft()
-        slot.update(name=name,category=category,
-                    nameOrigin="FICTIONAL" if name in FICTIONAL else "REAL_BRAND",
-                    referenceIds=[source for source,names in
-                                  (("aeon-bt",OBSERVED_BT),("aeon-tp",OBSERVED_TP),("aeon-directory",OBSERVED_DIR))
-                                  if name in names],
-                    openingHours="10:00 - 22:00",
-                    description=next(c[4] for c in CATEGORIES if c[0]==category),status="OPEN")
-
-    for s in slots:
-        if s["_anchor"]:
-            assign(s,s["_anchor"])
-    for s in slots:
-        if "name" not in s and len(s["_preferences"]) == 1:
-            assign(s)
-    for s in sorted(slots,key=lambda s:s["kind"] != "KIOSK"):
-        if "name" not in s:
-            assign(s)
-    others = [s for s in slots if s["kind"] != "ANCHOR"]
-    unavailable = others[::15][:12]
-    closed = [s for s in others if s not in unavailable][::7][:24]
-    for s in unavailable:
-        s["status"] = "UNAVAILABLE"
-    for s in closed:
-        s["status"] = "CLOSED"
-    for s in slots:
-        del s["_preferences"],s["_anchor"]
-
-    walkways = [("N",160,340,2080,100),("S",160,1320,2080,100),
-                ("W",160,340,100,1080),("E",2140,340,100,1080),
-                ("X",260,760,1880,100),("G-W",900,440,100,880),
-                ("G-E",1400,440,100,880),("FC-N",1000,540,400,60),
-                ("FC-S",1000,1160,400,60),
-                ("LOBBY-NW",180,40,60,300),("LOBBY-NE",2160,40,60,300),
-                ("LOBBY-SW",180,1420,60,300),("LOBBY-SE",2160,1420,60,300)]
-    layout = dict(schemaVersion=1,floorId="G",name="Floréa — Shopping Gallery",
-                  disclaimer="Fictional mall. All locations, hours and operating states are mock data.",
-                  worldBounds=rectangle(0,0,2400,1760),
-                  outline=dict(type="polygon",vertices=[[160,40],[2240,40],[2240,340],[2400,340],
-                      [2400,1420],[2240,1420],[2240,1720],[160,1720],[160,1420],[0,1420],[0,340],[160,340]]),
-                  categories=cats,
-                  walkways=[dict(id=i,geometry=rectangle(x,y,w,h)) for i,x,y,w,h in walkways],
-                  gardens=[dict(id="GARDEN-N",name="Dining Garden",geometry=rectangle(1000,600,400,160)),
-                           dict(id="GARDEN-S",name="Botanical Court",geometry=rectangle(1000,860,400,300))],
-                  decorations=[dict(type="FOUNTAIN",position=[1200,1035],radius=46),
-                               dict(type="SEATING",position=[1100,575]),
-                               dict(type="SEATING",position=[1300,575]),
-                               dict(type="SEATING",position=[1100,1190]),
-                               dict(type="SEATING",position=[1300,1190])])
-    zones = [("A","North Arcade",[1200,395]),("B","West Gallery",[580,818]),
-             ("C","Garden Court",[1200,940]),("D","East Gallery",[1820,818]),
-             ("E","South Gallery",[1200,1380]),("F","Dining Terrace",[1200,685])]
-    facilities = [dict(id=i,type=t,name=n,position=p,**({"accessPoint":p} if t=="ENTRANCE" else {}))
-                  for i,t,n,p in [("ENTRY-N","ENTRANCE","North entrance",[210,45]),
-                                  ("ENTRY-S","ENTRANCE","South entrance",[2190,1715]),
-                                  ("ENTRY-W","ENTRANCE","West entrance",[175,810]),
-                                  ("ENTRY-E","ENTRANCE","East entrance",[2225,810]),
-                                  ("WC-N","RESTROOM","North restrooms",[215,200]),
-                                  ("WC-S","RESTROOM","South restrooms",[2185,1570]),
-                                  ("INFO","INFORMATION","Information desk",[950,810]),
-                                  ("ATM-N","ATM","North ATM",[2190,200]),
-                                  ("ATM-S","ATM","South ATM",[210,1560]),
-                                  ("REST","REST_AREA","Garden seating",[1450,1035])]]
+    # Dining furniture is allocated space too, and excluded from traversable area.
+    table_centres=[(2120,620),(2250,620),(2120,740),(2250,740),(2180,840)]
+    decorations=[dict(type="FOUNTAIN",position=[1530,1170],radius=22),
+                 dict(type="TREE",position=[1505,1220],radius=12),
+                 dict(type="TREE",position=[1560,1220],radius=12)]
+    furniture=[]
+    for x,y in table_centres:
+        g=Polygon([(x-22,y-22),(x+22,y-22),(x+22,y+22),(x-22,y+22)])
+        assert public.covers(g),g.bounds
+        assert not any(l["polygon"].intersects(g) for l in kiosks)
+        furniture.append(g)
+        decorations.append(dict(type="DINING_TABLE",position=[x,y],geometry=shape(g)))
+    for x,y in [(750,350),(2720,1605)]:
+        g=Polygon([(x-20,y-6),(x+20,y-6),(x+20,y+6),(x-20,y+6)])
+        assert public.covers(g)
+        furniture.append(g)
+        decorations.append(dict(type="SEATING",position=[x,y],geometry=shape(g)))
+    public=public.difference(unary_union(furniture)).simplify(0,preserve_topology=True)
+    # Hole-free convex pieces: plain Canvas Paths, with no GIS operations in app.
+    triangles=list(constrained_delaunay_triangles(public).geoms)
+    triangles=sorted(triangles,key=lambda g:(round(g.centroid.y,5),round(g.centroid.x,5)))
+    walkways=[(f"PUBLIC-{i:03d}",g) for i,g in enumerate(triangles) if g.area>0.001]
+    store_polys=[];stores=[]
+    for lot,tenant in assigned:
+        geometry=shape(lot["polygon"])
+        from mall_geometry import vertices
+        polygon=Polygon(vertices(geometry))
+        store_polys.append((lot,tenant,geometry,polygon))
+    obstacles=[p for _,_,_,p in store_polys]
+    for lot,tenant,geometry,polygon in store_polys:
+        label=polylabel(polygon,tolerance=0.5)
+        radius=label.distance(polygon.boundary)
+        tenant.update(zoneId=lot["zoneId"],kind=lot["kind"],blockId=lot["blockId"],geometry=geometry,
+                      labelPoint=list(label.coords[0]),labelRadius=radius,
+                      shapeStyle="rectangle" if geometry["type"]=="rectangle" else
+                                 "fitted-corner" if polygon.convex_hull.area-polygon.area>0.1 else "frontage-polygon",
+                      frontage=frontage(polygon,public,walkways,obstacles))
+        cx,cy=tenant["labelPoint"]
+        offset=min(radius*.65,26)
+        tenant["statusPoint"]=[cx+offset,cy-offset]
+        if tenant["kind"]=="KIOSK":
+            tenant["statusPoint"]=[cx,polygon.bounds[1]+6]
+        stores.append(tenant)
+    stores.sort(key=lambda s:s["id"])
+    zones=[("A","North Arcade",[1600,380]),("B","West Mews",[800,740]),
+           ("C","Garden Court",[1530,1275]),("D","East Gallery",[2550,990]),
+           ("E","South Gallery",[1710,1550]),("F","Dining Terrace",[2200,905])]
+    facilities=[]
+    for i,t,name,p in [("ENTRY-N","ENTRANCE","North entrance",[1250,90]),
+                       ("ENTRY-S","ENTRANCE","South entrance",[1900,1910]),
+                       ("ENTRY-W","ENTRANCE","West entrance",[90,740]),
+                       ("ENTRY-E","ENTRANCE","East entrance",[2910,990]),
+                       ("ENTRY-SW","ENTRANCE","Southwest entrance",[450,1910]),
+                       ("ENTRY-NE","ENTRANCE","Northeast entrance",[2150,90]),
+                       ("WC-W","RESTROOM","West restrooms",[450,1170]),
+                       ("WC-E","RESTROOM","East restrooms",[2550,680]),
+                       ("INFO","INFORMATION","Information desk",[1360,1000]),
+                       ("ATM-N","ATM","North ATM",[1250,240]),
+                       ("ATM-S","ATM","South ATM",[1900,1810]),
+                       ("REST","REST_AREA","Garden seating",[1440,1080]),
+                       ("LOBBY-NW","REST_AREA","Northwest anchor foyer",[715,325]),
+                       ("LOBBY-SE","REST_AREA","Southeast anchor foyer",[2680,1570])]:
+        assert public.covers(Point(p)),(i,p)
+        assert not any(poly.covers(Point(p)) for poly in obstacles),(i,"inside a store")
+        facilities.append(dict(id=i,type=t,name=name,position=p,**({"accessPoint":p} if t=="ENTRANCE" else {})))
+    layout=dict(schemaVersion=1,layoutRevision=3,floorId="G",name="Floréa — Shopping Gallery",
+                disclaimer="Fictional mall. All locations, hours and operating states are mock data.",
+                worldBounds=rectangle(0,0,3000,2000),outline=shape(floor),
+                categories=[dict(id=i,name=n,expectedCount=c,color=color) for i,n,c,color in CATEGORIES],
+                walkways=[dict(id=i,geometry=shape(g)) for i,g in walkways],
+                gardens=[dict(id="GARDEN",name="Garden Court",geometry=shape(garden))],
+                decorations=decorations,
+                circulation=dict(mainLoop=[list(p) for p in LOOP],
+                                 mainWidth=120,secondaryWidthRange=[70,100]),
+                blocks=[dict(id=f"BLOCK-{i:02d}",geometry=shape(g)) for i,g in enumerate(blocks)])
     DATA.mkdir(parents=True,exist_ok=True)
-    for name,value in {"mall_layout":layout,"stores":dict(schemaVersion=1,stores=slots),
-                       "zones":dict(schemaVersion=1,zones=[dict(id=i,name=n,labelPoint=p) for i,n,p in zones]),
-                       "facilities":dict(schemaVersion=1,facilities=facilities)}.items():
-        (DATA/f"{name}.json").write_text(json.dumps(value,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    for filename,value in {"mall_layout":layout,"stores":dict(schemaVersion=1,stores=stores),
+                           "zones":dict(schemaVersion=1,zones=[dict(id=i,name=n,labelPoint=p) for i,n,p in zones]),
+                           "facilities":dict(schemaVersion=1,facilities=facilities)}.items():
+        (DATA/f"{filename}.json").write_text(json.dumps(value,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     from preview_mall import render
     render()
-    print(f"Generated {len(slots)} stores; categories: {dict(Counter(s['category'] for s in slots))}")
+    print("Generated revision 3:",len(stores),"stores,",len(blocks),"authored retail blocks,",len(walkways),"public path pieces")
+    print("Category counts:",dict(Counter(s["category"] for s in stores)))
 
 
-if __name__ == "__main__":
+if __name__=="__main__":
     generate()

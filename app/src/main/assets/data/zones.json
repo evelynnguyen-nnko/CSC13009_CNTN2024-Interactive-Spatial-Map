@@ -5,48 +5,48 @@
       "id": "A",
       "name": "North Arcade",
       "labelPoint": [
-        1200,
-        395
+        1600,
+        380
       ]
     },
     {
       "id": "B",
-      "name": "West Gallery",
+      "name": "West Mews",
       "labelPoint": [
-        580,
-        818
+        800,
+        740
       ]
     },
     {
       "id": "C",
       "name": "Garden Court",
       "labelPoint": [
-        1200,
-        940
+        1530,
+        1275
       ]
     },
     {
       "id": "D",
       "name": "East Gallery",
       "labelPoint": [
-        1820,
-        818
+        2550,
+        990
       ]
     },
     {
       "id": "E",
       "name": "South Gallery",
       "labelPoint": [
-        1200,
-        1380
+        1710,
+        1550
       ]
     },
     {
       "id": "F",
       "name": "Dining Terrace",
       "labelPoint": [
-        1200,
-        685
+        2200,
+        905
       ]
     }
   ]

@@ -27,7 +27,8 @@ $env:GRADLE_USER_HOME = "$env:USERPROFILE\.gradle"
 
 [Kiến trúc ngắn](docs/technical-architecture.md): model/data JSON → ViewModel shared state → MapView/Bottom Sheet/UI. Các lớp chức năng sẽ thêm ở Phase 2–3; chưa được triển khai ở scaffold.
 180 stores: Fashion 45, F&B 42, Beauty 20, Jewelry/Accessories 18, Home 25, Technology 12, Entertainment 8, Services 10. Geometry rectangle/polygon dùng cùng tọa độ cho renderer và hit-test.
-`app/src/main/assets/data/` có `mall_layout.json`, `stores.json`, `zones.json`, `facilities.json`: 5 anchors, 164 shops, 11 kiosks; 107 rectangles, 46 chamfers, 16 trapezoids và 11 octagons. Tenant mix gồm 154 tên thương hiệu thật và 26 tên hư cấu; chỉ các `referenceIds` đã ghi mới là tên quan sát trong nguồn directory. 144 OPEN / 24 CLOSED / 12 UNAVAILABLE; selected/favorite là overlay riêng ở phase sau.
+`app/src/main/assets/data/` có `mall_layout.json`, `stores.json`, `zones.json`, `facilities.json`: 5 anchors, 164 shops, 11 kiosks. **Revision 3** dùng các khối retail vuông góc với kích thước mặt tiền/depth chỉ định rõ: 178 rectangle và hai anchor chữ L ôm sảnh vào có ghế nghỉ, tối đa 6 đỉnh. Không dùng Voronoi/seed/quota hay chia polygon thành các gian méo. Vòng chính có hai bậc đổi hướng, gallery phụ, Garden Court nhỏ và Dining Terrace có bàn chung.
+Tenant mix giữ nguyên 180 ID/tên/category/trạng thái từ bản đầu: 154 tên thương hiệu thật và 26 tên hư cấu; chỉ các `referenceIds` đã ghi mới là tên quan sát trong directory. 144 OPEN / 24 CLOSED / 12 UNAVAILABLE; selected/favorite là overlay riêng ở phase sau. ID là mã ổn định, zoneId là vị trí hiện tại, không suy ra zone từ tiền tố ID.
 
 ## Tọa độ, hit-testing và trạng thái (thiết kế đã chốt)
 
@@ -38,15 +39,19 @@ Selection nullable ID và favorites Set riêng với operating state. ViewModel 
 
 [Checklist và tình trạng](docs/testing-checklist.md) · [Nguồn/ảnh tham khảo](docs/references/sources.md). Không có font/icon/artwork bên thứ ba mới được đóng gói ở Phase 0–1. Preview là artifact review, không thay thế Android Canvas.
 
-Tạo lại dữ liệu và kiểm tra (Python 3, stdlib; Pillow chỉ cần cho PNG tùy chọn):
+Tạo lại dữ liệu và kiểm tra (Python 3.13 đã dùng tại máy hiện tại; Shapely chỉ cho công cụ offline, Pillow tùy chọn cho PNG):
 
 ```powershell
+python -m pip install -r tools/requirements.txt
 python tools/generate_mall.py
 python tools/validate_mall.py
 python -m unittest discover -s tools -p 'test_*.py' -v
 ```
 
-Kết quả 29/11/2026: validator PASS; 7 tests PASS (bao gồm thiếu store, ID trùng, chồng lấn, polygon tự cắt, sai frontage, walkway cô lập); 7 artifacts JSON/preview byte-identical sau generate lại; `:app:assembleDebug` với assets PASS. Corridor flood-fill trừ kiosk nối 10.380/10.380 ô, grid 10 world units; chưa phải xác minh kiến trúc hoặc kiểm tra hit-test/gesture Android. Agent đã xem PNG và chỉnh ký hiệu Legend bị thiếu glyph; sinh viên chưa duyệt bố cục. Không cần Python/Pillow để build hoặc chạy APK.
+Revision 3, 29/11/2026: validator PASS; 10 tests PASS, gồm giữ nguyên catalog, bắt khoảng bỏ trống và kiểm tra regular shops chữ nhật/biên ngoài vuông góc. Corridor sau khi trừ garden/bàn ghế/kiosk nối 19.809/19.809 ô (grid 10 world units); mọi storefront có đoạn nối công cộng tới vùng đã flood-fill. Không có diện tích chưa phân bổ. Số SHOP có tỷ lệ dài/ngắn >3 giảm từ 95 xuống 3/164; diện tích SHOP 4.900–55.800 world units². Garden từ 184.000 còn 16.800 world units². Chưa phải xác minh kiến trúc hoặc test hit-test/gesture Android; sinh viên chưa duyệt revision 3. Không cần Python/Shapely/Pillow để build hoặc chạy APK.
+
+Input geometry nằm trong `tools/floor_plan.py`, tenant input ở `tools/tenant_catalog.json`; assets và preview được generate lại từ hai input này. Xem [lý do đổi bố cục](docs/floor-plan-review-notes.md) và [kết quả kiểm tra](docs/data-validation.md).
+Revision 3 đã build `:app:assembleDebug` thành công. Regenerate 7 artifacts cho kết quả ổn định; SVG hợp lệ đủ 180 IDs. Agent đã xem PNG và điều chỉnh nhãn nhỏ để ID còn đọc được khi zoom; tên đầy đủ ở directory/tooltip.
 
 ## Demo video
 
@@ -59,3 +64,5 @@ Kết quả 29/11/2026: validator PASS; 7 tests PASS (bao gồm thiếu store, I
 | 29/11/2026 — review | OpenAI Codex: đối chiếu đề/brief/references, inspect scaffold | Chưa sửa app | Build trong sandbox lần đầu không truy cập được distribution/cache | Agent đọc đề/brief, xem 8 ảnh, thử build; sinh viên yêu cầu đơn giản hóa quy trình và đa dạng geometry |
 | 29/11/2026 — p0 | OpenAI Codex: xác minh build, chốt mobile scope/schema/state, Git | AGENTS.md, .gitignore, README và planning docs | Chưa test emulator, chưa có tương tác; Git ownership khác giữa sandbox/user, dùng safe.directory chỉ trong lệnh | Agent chạy assembleDebug offline thành công với cache thật; đọc nguồn AEON; chưa có xác nhận sinh viên test app |
 | 29/11/2026 — p1 | OpenAI Codex: tạo 180 tenant và floor plan đa dạng, preview/validator | 4 JSON assets; tools/generate_mall.py, mall_geometry.py, preview_mall.py, validate_mall.py, test_mall_validation.py; preview SVG/PNG/HTML và docs | Legend PNG ban đầu thiếu glyph Closed, đã đổi sang vẽ ký hiệu; connectivity chỉ grid; app chưa có renderer/gesture | Agent chạy validator, 7 tests, kiểm tra deterministic outputs, xem PNG, build APK có assets thành công; chờ sinh viên duyệt preview trước Phase 2 |
+| 29/11/2026 — p1 revision 2 (đã loại) | OpenAI Codex: tham khảo Dolphin, Vaughan Mills, AEON; làm vòng chuyển hướng và thu vườn | JSON, floor_plan.py, tenant_catalog.json, generator/validator/preview/tests | Sinh viên nhận xét polygon subdivision vẫn méo/cắt xéo và luồng đi bộ không hợp lý; kết quả pass hình học chưa chứng minh chất lượng bố cục | Agent đã đối chiếu PDF/web/ảnh và chạy 9 tests; sinh viên không duyệt, yêu cầu dựng lại |
+| 29/11/2026 — p1 revision 3 | OpenAI Codex: bỏ Voronoi, chỉ định khối và mặt tiền retail vuông vắn, giữ 180 tenant; sửa Git decorations | Geometry/preview/validator/tests và docs; safe.directory giới hạn đúng repo dưới tài khoản Admin | Bản trước quá nhiều góc méo; sửa bằng 178 rectangle + 2 anchor chữ L có sảnh; UI mobile chưa làm | Validator, 10 tests và deterministic outputs PASS; assembleDebug PASS; agent xem PNG, chờ sinh viên duyệt revision 3. Git status dưới Admin đã đọc được repo |

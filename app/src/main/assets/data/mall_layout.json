@@ -1,5 +1,6 @@
 {
   "schemaVersion": 1,
+  "layoutRevision": 3,
   "floorId": "G",
   "name": "Floréa — Shopping Gallery",
   "disclaimer": "Fictional mall. All locations, hours and operating states are mock data.",
@@ -7,273 +8,3598 @@
     "type": "rectangle",
     "x": 0,
     "y": 0,
-    "width": 2400,
-    "height": 1760
+    "width": 3000,
+    "height": 2000
   },
   "outline": {
-    "type": "polygon",
-    "vertices": [
-      [
-        160,
-        40
-      ],
-      [
-        2240,
-        40
-      ],
-      [
-        2240,
-        340
-      ],
-      [
-        2400,
-        340
-      ],
-      [
-        2400,
-        1420
-      ],
-      [
-        2240,
-        1420
-      ],
-      [
-        2240,
-        1720
-      ],
-      [
-        160,
-        1720
-      ],
-      [
-        160,
-        1420
-      ],
-      [
-        0,
-        1420
-      ],
-      [
-        0,
-        340
-      ],
-      [
-        160,
-        340
-      ]
-    ]
+    "type": "rectangle",
+    "x": 60.0,
+    "y": 60.0,
+    "width": 2880.0,
+    "height": 1880.0
   },
   "categories": [
     {
       "id": "FASHION_SPORTS",
       "name": "Fashion & Sports",
       "expectedCount": 45,
-      "color": "#CBBDD6",
-      "description": "Apparel, footwear and sports essentials."
+      "color": "#CBBDD6"
     },
     {
       "id": "FOOD_BEVERAGE",
       "name": "Food & Beverage",
       "expectedCount": 42,
-      "color": "#DFC5A6",
-      "description": "Food, refreshments and a place to take a break."
+      "color": "#DFC5A6"
     },
     {
       "id": "BEAUTY_WELLNESS",
       "name": "Beauty & Wellness",
       "expectedCount": 20,
-      "color": "#DEC0CD",
-      "description": "Beauty, personal care and everyday wellbeing."
+      "color": "#DEC0CD"
     },
     {
       "id": "JEWELRY_ACCESSORIES",
       "name": "Jewelry & Accessories",
       "expectedCount": 18,
-      "color": "#DDCEA1",
-      "description": "Jewelry, bags, eyewear and finishing touches."
+      "color": "#DDCEA1"
     },
     {
       "id": "HOME_LIFESTYLE",
       "name": "Home & Lifestyle",
       "expectedCount": 25,
-      "color": "#BFCEB0",
-      "description": "Useful objects and thoughtful details for daily living."
+      "color": "#BFCEB0"
     },
     {
       "id": "TECHNOLOGY",
       "name": "Technology",
       "expectedCount": 12,
-      "color": "#B8CDD6",
-      "description": "Devices, audio and connected accessories."
+      "color": "#B8CDD6"
     },
     {
       "id": "ENTERTAINMENT",
       "name": "Entertainment",
       "expectedCount": 8,
-      "color": "#B6ACC7",
-      "description": "Play, hobbies and experiences for all ages."
+      "color": "#B6ACC7"
     },
     {
       "id": "SERVICES_SPECIALTY",
       "name": "Services & Specialty",
       "expectedCount": 10,
-      "color": "#C1C5BD",
-      "description": "Books, practical services and specialty finds."
+      "color": "#C1C5BD"
     }
   ],
   "walkways": [
     {
-      "id": "N",
+      "id": "PUBLIC-000",
       "geometry": {
-        "type": "rectangle",
-        "x": 160,
-        "y": 340,
-        "width": 2080,
-        "height": 100
+        "type": "polygon",
+        "vertices": [
+          [
+            1310.0,
+            320.0
+          ],
+          [
+            1310.0,
+            60.0
+          ],
+          [
+            1190.0,
+            60.0
+          ]
+        ]
       }
     },
     {
-      "id": "S",
+      "id": "PUBLIC-001",
       "geometry": {
-        "type": "rectangle",
-        "x": 160,
-        "y": 1320,
-        "width": 2080,
-        "height": 100
+        "type": "polygon",
+        "vertices": [
+          [
+            2200.0,
+            320.0
+          ],
+          [
+            2200.0,
+            60.0
+          ],
+          [
+            2100.0,
+            60.0
+          ]
+        ]
       }
     },
     {
-      "id": "W",
+      "id": "PUBLIC-002",
       "geometry": {
-        "type": "rectangle",
-        "x": 160,
-        "y": 340,
-        "width": 100,
-        "height": 1080
+        "type": "polygon",
+        "vertices": [
+          [
+            2200.0,
+            320.0
+          ],
+          [
+            2100.0,
+            60.0
+          ],
+          [
+            2100.0,
+            320.0
+          ]
+        ]
       }
     },
     {
-      "id": "E",
+      "id": "PUBLIC-003",
       "geometry": {
-        "type": "rectangle",
-        "x": 2140,
-        "y": 340,
-        "width": 100,
-        "height": 1080
+        "type": "polygon",
+        "vertices": [
+          [
+            1310.0,
+            320.0
+          ],
+          [
+            1190.0,
+            60.0
+          ],
+          [
+            1190.0,
+            390.0
+          ]
+        ]
       }
     },
     {
-      "id": "X",
+      "id": "PUBLIC-004",
       "geometry": {
-        "type": "rectangle",
-        "x": 260,
-        "y": 760,
-        "width": 1880,
-        "height": 100
+        "type": "polygon",
+        "vertices": [
+          [
+            650.0,
+            260.0
+          ],
+          [
+            730.0,
+            344.0
+          ],
+          [
+            780.0,
+            260.0
+          ]
+        ]
       }
     },
     {
-      "id": "G-W",
+      "id": "PUBLIC-005",
       "geometry": {
-        "type": "rectangle",
-        "x": 900,
-        "y": 440,
-        "width": 100,
-        "height": 880
+        "type": "polygon",
+        "vertices": [
+          [
+            780.0,
+            260.0
+          ],
+          [
+            730.0,
+            344.0
+          ],
+          [
+            770.0,
+            344.0
+          ]
+        ]
       }
     },
     {
-      "id": "G-E",
+      "id": "PUBLIC-006",
       "geometry": {
-        "type": "rectangle",
-        "x": 1400,
-        "y": 440,
-        "width": 100,
-        "height": 880
+        "type": "polygon",
+        "vertices": [
+          [
+            730.0,
+            344.0
+          ],
+          [
+            650.0,
+            260.0
+          ],
+          [
+            650.0,
+            390.0
+          ]
+        ]
       }
     },
     {
-      "id": "FC-N",
+      "id": "PUBLIC-007",
       "geometry": {
-        "type": "rectangle",
-        "x": 1000,
-        "y": 540,
-        "width": 400,
-        "height": 60
+        "type": "polygon",
+        "vertices": [
+          [
+            780.0,
+            390.0
+          ],
+          [
+            780.0,
+            260.0
+          ],
+          [
+            770.0,
+            344.0
+          ]
+        ]
       }
     },
     {
-      "id": "FC-S",
+      "id": "PUBLIC-008",
       "geometry": {
-        "type": "rectangle",
-        "x": 1000,
-        "y": 1160,
-        "width": 400,
-        "height": 60
+        "type": "polygon",
+        "vertices": [
+          [
+            1310.0,
+            320.0
+          ],
+          [
+            1410.0,
+            440.0
+          ],
+          [
+            2100.0,
+            320.0
+          ]
+        ]
       }
     },
     {
-      "id": "LOBBY-NW",
+      "id": "PUBLIC-009",
       "geometry": {
-        "type": "rectangle",
-        "x": 180,
-        "y": 40,
-        "width": 60,
-        "height": 300
+        "type": "polygon",
+        "vertices": [
+          [
+            2100.0,
+            320.0
+          ],
+          [
+            2490.0,
+            440.0
+          ],
+          [
+            2200.0,
+            320.0
+          ]
+        ]
       }
     },
     {
-      "id": "LOBBY-NE",
+      "id": "PUBLIC-010",
       "geometry": {
-        "type": "rectangle",
-        "x": 2160,
-        "y": 40,
-        "width": 60,
-        "height": 300
+        "type": "polygon",
+        "vertices": [
+          [
+            2200.0,
+            320.0
+          ],
+          [
+            2490.0,
+            440.0
+          ],
+          [
+            2610.0,
+            320.0
+          ]
+        ]
       }
     },
     {
-      "id": "LOBBY-SW",
+      "id": "PUBLIC-011",
       "geometry": {
-        "type": "rectangle",
-        "x": 180,
-        "y": 1420,
-        "width": 60,
-        "height": 300
+        "type": "polygon",
+        "vertices": [
+          [
+            730.0,
+            356.0
+          ],
+          [
+            730.0,
+            344.0
+          ],
+          [
+            650.0,
+            390.0
+          ]
+        ]
       }
     },
     {
-      "id": "LOBBY-SE",
+      "id": "PUBLIC-012",
       "geometry": {
-        "type": "rectangle",
-        "x": 2160,
-        "y": 1420,
-        "width": 60,
-        "height": 300
+        "type": "polygon",
+        "vertices": [
+          [
+            780.0,
+            390.0
+          ],
+          [
+            770.0,
+            344.0
+          ],
+          [
+            770.0,
+            356.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-013",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            730.0,
+            356.0
+          ],
+          [
+            780.0,
+            390.0
+          ],
+          [
+            770.0,
+            356.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-014",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            780.0,
+            390.0
+          ],
+          [
+            730.0,
+            356.0
+          ],
+          [
+            650.0,
+            390.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-015",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            2490.0,
+            440.0
+          ],
+          [
+            2100.0,
+            320.0
+          ],
+          [
+            1410.0,
+            440.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-016",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            1310.0,
+            510.0
+          ],
+          [
+            1310.0,
+            320.0
+          ],
+          [
+            1190.0,
+            390.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-017",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            1310.0,
+            320.0
+          ],
+          [
+            1310.0,
+            510.0
+          ],
+          [
+            1410.0,
+            440.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-018",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            650.0,
+            390.0
+          ],
+          [
+            390.0,
+            390.0
+          ],
+          [
+            510.0,
+            510.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-019",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            650.0,
+            390.0
+          ],
+          [
+            890.0,
+            510.0
+          ],
+          [
+            780.0,
+            390.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-020",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            780.0,
+            390.0
+          ],
+          [
+            970.0,
+            510.0
+          ],
+          [
+            1190.0,
+            390.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-021",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            2490.0,
+            540.0
+          ],
+          [
+            2610.0,
+            320.0
+          ],
+          [
+            2490.0,
+            440.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-022",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            890.0,
+            510.0
+          ],
+          [
+            650.0,
+            390.0
+          ],
+          [
+            510.0,
+            510.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-023",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            970.0,
+            510.0
+          ],
+          [
+            780.0,
+            390.0
+          ],
+          [
+            890.0,
+            510.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-024",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            1310.0,
+            510.0
+          ],
+          [
+            1190.0,
+            390.0
+          ],
+          [
+            970.0,
+            510.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-025",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            2490.0,
+            610.0
+          ],
+          [
+            2610.0,
+            320.0
+          ],
+          [
+            2490.0,
+            540.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-026",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            390.0,
+            390.0
+          ],
+          [
+            390.0,
+            700.0
+          ],
+          [
+            510.0,
+            510.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-027",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            1310.0,
+            510.0
+          ],
+          [
+            1410.0,
+            670.0
+          ],
+          [
+            1410.0,
+            440.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-028",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            2050.0,
+            540.0
+          ],
+          [
+            2272.0,
+            598.0
+          ],
+          [
+            2490.0,
+            540.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-029",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            890.0,
+            510.0
+          ],
+          [
+            890.0,
+            700.0
+          ],
+          [
+            970.0,
+            510.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-030",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            2142.0,
+            598.0
+          ],
+          [
+            2050.0,
+            540.0
+          ],
+          [
+            2098.0,
+            598.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-031",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            2228.0,
+            598.0
+          ],
+          [
+            2050.0,
+            540.0
+          ],
+          [
+            2142.0,
+            598.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-032",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            2272.0,
+            598.0
+          ],
+          [
+            2050.0,
+            540.0
+          ],
+          [
+            2228.0,
+            598.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-033",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            2370.0,
+            610.0
+          ],
+          [
+            2490.0,
+            540.0
+          ],
+          [
+            2272.0,
+            598.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-034",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            2490.0,
+            540.0
+          ],
+          [
+            2370.0,
+            610.0
+          ],
+          [
+            2490.0,
+            610.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-035",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            2050.0,
+            540.0
+          ],
+          [
+            2050.0,
+            670.0
+          ],
+          [
+            2098.0,
+            598.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-036",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            2142.0,
+            598.0
+          ],
+          [
+            2228.0,
+            642.0
+          ],
+          [
+            2228.0,
+            598.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-037",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            2272.0,
+            598.0
+          ],
+          [
+            2272.0,
+            642.0
+          ],
+          [
+            2370.0,
+            610.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-038",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            2610.0,
+            320.0
+          ],
+          [
+            2490.0,
+            610.0
+          ],
+          [
+            2610.0,
+            930.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-039",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            1310.0,
+            700.0
+          ],
+          [
+            1410.0,
+            670.0
+          ],
+          [
+            1310.0,
+            510.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-040",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            2142.0,
+            642.0
+          ],
+          [
+            2228.0,
+            642.0
+          ],
+          [
+            2142.0,
+            598.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-041",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            390.0,
+            700.0
+          ],
+          [
+            510.0,
+            700.0
+          ],
+          [
+            510.0,
+            510.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-042",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            890.0,
+            700.0
+          ],
+          [
+            970.0,
+            700.0
+          ],
+          [
+            970.0,
+            510.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-043",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            2050.0,
+            670.0
+          ],
+          [
+            2098.0,
+            642.0
+          ],
+          [
+            2098.0,
+            598.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-044",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            2272.0,
+            642.0
+          ],
+          [
+            2272.0,
+            718.0
+          ],
+          [
+            2370.0,
+            610.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-045",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            2142.0,
+            642.0
+          ],
+          [
+            2098.0,
+            642.0
+          ],
+          [
+            2098.0,
+            718.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-046",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            2228.0,
+            642.0
+          ],
+          [
+            2142.0,
+            642.0
+          ],
+          [
+            2228.0,
+            718.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-047",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            2272.0,
+            642.0
+          ],
+          [
+            2228.0,
+            642.0
+          ],
+          [
+            2228.0,
+            718.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-048",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            2050.0,
+            670.0
+          ],
+          [
+            2098.0,
+            718.0
+          ],
+          [
+            2098.0,
+            642.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-049",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            2142.0,
+            642.0
+          ],
+          [
+            2098.0,
+            718.0
+          ],
+          [
+            2142.0,
+            718.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-050",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            2142.0,
+            718.0
+          ],
+          [
+            2228.0,
+            718.0
+          ],
+          [
+            2142.0,
+            642.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-051",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            2272.0,
+            642.0
+          ],
+          [
+            2228.0,
+            718.0
+          ],
+          [
+            2272.0,
+            718.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-052",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            2050.0,
+            670.0
+          ],
+          [
+            1410.0,
+            670.0
+          ],
+          [
+            1410.0,
+            750.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-053",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            1410.0,
+            670.0
+          ],
+          [
+            1310.0,
+            700.0
+          ],
+          [
+            1410.0,
+            750.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-054",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            2098.0,
+            718.0
+          ],
+          [
+            2050.0,
+            670.0
+          ],
+          [
+            2050.0,
+            750.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-055",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            2050.0,
+            670.0
+          ],
+          [
+            1410.0,
+            750.0
+          ],
+          [
+            2050.0,
+            750.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-056",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            390.0,
+            700.0
+          ],
+          [
+            60.0,
+            700.0
+          ],
+          [
+            60.0,
+            780.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-057",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            510.0,
+            700.0
+          ],
+          [
+            390.0,
+            700.0
+          ],
+          [
+            390.0,
+            780.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-058",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            890.0,
+            700.0
+          ],
+          [
+            510.0,
+            700.0
+          ],
+          [
+            510.0,
+            780.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-059",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            970.0,
+            700.0
+          ],
+          [
+            890.0,
+            700.0
+          ],
+          [
+            890.0,
+            780.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-060",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            1310.0,
+            700.0
+          ],
+          [
+            970.0,
+            700.0
+          ],
+          [
+            970.0,
+            780.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-061",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            2272.0,
+            718.0
+          ],
+          [
+            2370.0,
+            860.0
+          ],
+          [
+            2370.0,
+            610.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-062",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            2142.0,
+            718.0
+          ],
+          [
+            2228.0,
+            762.0
+          ],
+          [
+            2228.0,
+            718.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-063",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            1310.0,
+            780.0
+          ],
+          [
+            1410.0,
+            750.0
+          ],
+          [
+            1310.0,
+            700.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-064",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            2050.0,
+            750.0
+          ],
+          [
+            2098.0,
+            762.0
+          ],
+          [
+            2098.0,
+            718.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-065",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            2142.0,
+            762.0
+          ],
+          [
+            2228.0,
+            762.0
+          ],
+          [
+            2142.0,
+            718.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-066",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            390.0,
+            700.0
+          ],
+          [
+            60.0,
+            780.0
+          ],
+          [
+            390.0,
+            780.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-067",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            390.0,
+            780.0
+          ],
+          [
+            510.0,
+            780.0
+          ],
+          [
+            510.0,
+            700.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-068",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            890.0,
+            700.0
+          ],
+          [
+            510.0,
+            780.0
+          ],
+          [
+            890.0,
+            780.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-069",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            890.0,
+            780.0
+          ],
+          [
+            970.0,
+            780.0
+          ],
+          [
+            970.0,
+            700.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-070",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            1310.0,
+            700.0
+          ],
+          [
+            970.0,
+            780.0
+          ],
+          [
+            1310.0,
+            780.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-071",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            2370.0,
+            860.0
+          ],
+          [
+            2272.0,
+            718.0
+          ],
+          [
+            2272.0,
+            762.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-072",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            2098.0,
+            762.0
+          ],
+          [
+            2158.0,
+            818.0
+          ],
+          [
+            2142.0,
+            762.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-073",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            2228.0,
+            762.0
+          ],
+          [
+            2142.0,
+            762.0
+          ],
+          [
+            2202.0,
+            818.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-074",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            2202.0,
+            818.0
+          ],
+          [
+            2272.0,
+            762.0
+          ],
+          [
+            2228.0,
+            762.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-075",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            2202.0,
+            818.0
+          ],
+          [
+            2142.0,
+            762.0
+          ],
+          [
+            2158.0,
+            818.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-076",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            2490.0,
+            860.0
+          ],
+          [
+            2610.0,
+            930.0
+          ],
+          [
+            2490.0,
+            610.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-077",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            2098.0,
+            762.0
+          ],
+          [
+            2050.0,
+            750.0
+          ],
+          [
+            2050.0,
+            930.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-078",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            2158.0,
+            818.0
+          ],
+          [
+            2098.0,
+            762.0
+          ],
+          [
+            2158.0,
+            862.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-079",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            2272.0,
+            762.0
+          ],
+          [
+            2202.0,
+            818.0
+          ],
+          [
+            2202.0,
+            862.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-080",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            1410.0,
+            750.0
+          ],
+          [
+            1310.0,
+            780.0
+          ],
+          [
+            1410.0,
+            930.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-081",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            2272.0,
+            762.0
+          ],
+          [
+            2202.0,
+            862.0
+          ],
+          [
+            2370.0,
+            860.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-082",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            390.0,
+            780.0
+          ],
+          [
+            510.0,
+            930.0
+          ],
+          [
+            510.0,
+            780.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-083",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            970.0,
+            780.0
+          ],
+          [
+            890.0,
+            780.0
+          ],
+          [
+            890.0,
+            930.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-084",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            2158.0,
+            862.0
+          ],
+          [
+            2098.0,
+            762.0
+          ],
+          [
+            2050.0,
+            930.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-085",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            970.0,
+            930.0
+          ],
+          [
+            970.0,
+            780.0
+          ],
+          [
+            890.0,
+            930.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-086",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            1310.0,
+            930.0
+          ],
+          [
+            1410.0,
+            930.0
+          ],
+          [
+            1310.0,
+            780.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-087",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            2202.0,
+            862.0
+          ],
+          [
+            2158.0,
+            862.0
+          ],
+          [
+            2050.0,
+            930.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-088",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            2370.0,
+            860.0
+          ],
+          [
+            2490.0,
+            1050.0
+          ],
+          [
+            2490.0,
+            860.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-089",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            2202.0,
+            862.0
+          ],
+          [
+            2490.0,
+            1050.0
+          ],
+          [
+            2370.0,
+            860.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-090",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            510.0,
+            930.0
+          ],
+          [
+            390.0,
+            780.0
+          ],
+          [
+            390.0,
+            1130.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-091",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            2490.0,
+            1050.0
+          ],
+          [
+            2610.0,
+            930.0
+          ],
+          [
+            2490.0,
+            860.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-092",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            2490.0,
+            1050.0
+          ],
+          [
+            2202.0,
+            862.0
+          ],
+          [
+            2050.0,
+            930.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-093",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            890.0,
+            930.0
+          ],
+          [
+            510.0,
+            930.0
+          ],
+          [
+            510.0,
+            1050.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-094",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            970.0,
+            930.0
+          ],
+          [
+            890.0,
+            930.0
+          ],
+          [
+            1310.0,
+            1050.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-095",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            1310.0,
+            930.0
+          ],
+          [
+            970.0,
+            930.0
+          ],
+          [
+            1310.0,
+            1050.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-096",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            1310.0,
+            1050.0
+          ],
+          [
+            1410.0,
+            930.0
+          ],
+          [
+            1310.0,
+            930.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-097",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            2050.0,
+            930.0
+          ],
+          [
+            1410.0,
+            930.0
+          ],
+          [
+            1650.0,
+            1050.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-098",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            2610.0,
+            1050.0
+          ],
+          [
+            2940.0,
+            930.0
+          ],
+          [
+            2610.0,
+            930.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-099",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            890.0,
+            930.0
+          ],
+          [
+            510.0,
+            1050.0
+          ],
+          [
+            1310.0,
+            1050.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-100",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            2050.0,
+            930.0
+          ],
+          [
+            1650.0,
+            1050.0
+          ],
+          [
+            2490.0,
+            1050.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-101",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            2610.0,
+            930.0
+          ],
+          [
+            2490.0,
+            1050.0
+          ],
+          [
+            2610.0,
+            1050.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-102",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            2610.0,
+            1050.0
+          ],
+          [
+            2940.0,
+            1050.0
+          ],
+          [
+            2940.0,
+            930.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-103",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            1410.0,
+            930.0
+          ],
+          [
+            1310.0,
+            1050.0
+          ],
+          [
+            1470.0,
+            1110.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-104",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            1410.0,
+            930.0
+          ],
+          [
+            1590.0,
+            1110.0
+          ],
+          [
+            1650.0,
+            1050.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-105",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            390.0,
+            1130.0
+          ],
+          [
+            510.0,
+            1050.0
+          ],
+          [
+            510.0,
+            930.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-106",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            1410.0,
+            930.0
+          ],
+          [
+            1470.0,
+            1110.0
+          ],
+          [
+            1590.0,
+            1110.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-107",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            2490.0,
+            1050.0
+          ],
+          [
+            2490.0,
+            1200.0
+          ],
+          [
+            2610.0,
+            1050.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-108",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            1590.0,
+            1110.0
+          ],
+          [
+            1650.0,
+            1200.0
+          ],
+          [
+            1650.0,
+            1050.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-109",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            510.0,
+            1050.0
+          ],
+          [
+            390.0,
+            1130.0
+          ],
+          [
+            390.0,
+            1210.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-110",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            1310.0,
+            1240.0
+          ],
+          [
+            1470.0,
+            1110.0
+          ],
+          [
+            1310.0,
+            1050.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-111",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            390.0,
+            1130.0
+          ],
+          [
+            60.0,
+            1130.0
+          ],
+          [
+            60.0,
+            1210.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-112",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            2490.0,
+            1200.0
+          ],
+          [
+            2490.0,
+            1270.0
+          ],
+          [
+            2610.0,
+            1050.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-113",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            390.0,
+            1130.0
+          ],
+          [
+            60.0,
+            1210.0
+          ],
+          [
+            390.0,
+            1210.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-114",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            1650.0,
+            1200.0
+          ],
+          [
+            1590.0,
+            1110.0
+          ],
+          [
+            1590.0,
+            1250.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-115",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            1470.0,
+            1110.0
+          ],
+          [
+            1310.0,
+            1240.0
+          ],
+          [
+            1470.0,
+            1250.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-116",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            1650.0,
+            1200.0
+          ],
+          [
+            1650.0,
+            1270.0
+          ],
+          [
+            2490.0,
+            1200.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-117",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            1650.0,
+            1270.0
+          ],
+          [
+            1650.0,
+            1200.0
+          ],
+          [
+            1590.0,
+            1250.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-118",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            2490.0,
+            1200.0
+          ],
+          [
+            1650.0,
+            1270.0
+          ],
+          [
+            2490.0,
+            1270.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-119",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            390.0,
+            1210.0
+          ],
+          [
+            510.0,
+            1490.0
+          ],
+          [
+            510.0,
+            1050.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-120",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            1310.0,
+            1240.0
+          ],
+          [
+            930.0,
+            1240.0
+          ],
+          [
+            930.0,
+            1310.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-121",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            1470.0,
+            1250.0
+          ],
+          [
+            1310.0,
+            1240.0
+          ],
+          [
+            1410.0,
+            1310.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-122",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            1590.0,
+            1250.0
+          ],
+          [
+            1470.0,
+            1250.0
+          ],
+          [
+            1410.0,
+            1310.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-123",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            1590.0,
+            1250.0
+          ],
+          [
+            1650.0,
+            1310.0
+          ],
+          [
+            1650.0,
+            1270.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-124",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            2490.0,
+            1270.0
+          ],
+          [
+            2610.0,
+            1510.0
+          ],
+          [
+            2610.0,
+            1050.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-125",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            1310.0,
+            1240.0
+          ],
+          [
+            930.0,
+            1310.0
+          ],
+          [
+            1310.0,
+            1310.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-126",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            1310.0,
+            1310.0
+          ],
+          [
+            1410.0,
+            1310.0
+          ],
+          [
+            1310.0,
+            1240.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-127",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            1650.0,
+            1310.0
+          ],
+          [
+            1590.0,
+            1250.0
+          ],
+          [
+            1410.0,
+            1310.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-128",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            1410.0,
+            1310.0
+          ],
+          [
+            1310.0,
+            1310.0
+          ],
+          [
+            1410.0,
+            1490.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-129",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            2610.0,
+            1510.0
+          ],
+          [
+            2490.0,
+            1270.0
+          ],
+          [
+            2490.0,
+            1390.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-130",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            1310.0,
+            1490.0
+          ],
+          [
+            1410.0,
+            1490.0
+          ],
+          [
+            1310.0,
+            1310.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-131",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            1840.0,
+            1390.0
+          ],
+          [
+            1960.0,
+            1510.0
+          ],
+          [
+            2490.0,
+            1390.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-132",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            1960.0,
+            1510.0
+          ],
+          [
+            1840.0,
+            1390.0
+          ],
+          [
+            1840.0,
+            1490.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-133",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            2490.0,
+            1390.0
+          ],
+          [
+            1960.0,
+            1510.0
+          ],
+          [
+            2490.0,
+            1510.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-134",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            2610.0,
+            1510.0
+          ],
+          [
+            2490.0,
+            1390.0
+          ],
+          [
+            2490.0,
+            1510.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-135",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            510.0,
+            1490.0
+          ],
+          [
+            390.0,
+            1210.0
+          ],
+          [
+            390.0,
+            1720.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-136",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            510.0,
+            1490.0
+          ],
+          [
+            1200.0,
+            1610.0
+          ],
+          [
+            1310.0,
+            1490.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-137",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            1410.0,
+            1490.0
+          ],
+          [
+            1310.0,
+            1490.0
+          ],
+          [
+            1320.0,
+            1610.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-138",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            1410.0,
+            1490.0
+          ],
+          [
+            1840.0,
+            1610.0
+          ],
+          [
+            1840.0,
+            1490.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-139",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            1840.0,
+            1490.0
+          ],
+          [
+            1840.0,
+            1610.0
+          ],
+          [
+            1960.0,
+            1510.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-140",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            2700.0,
+            1599.0
+          ],
+          [
+            2750.0,
+            1510.0
+          ],
+          [
+            2610.0,
+            1510.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-141",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            2610.0,
+            1630.0
+          ],
+          [
+            2610.0,
+            1510.0
+          ],
+          [
+            2490.0,
+            1510.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-142",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            2700.0,
+            1599.0
+          ],
+          [
+            2740.0,
+            1599.0
+          ],
+          [
+            2750.0,
+            1510.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-143",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            1200.0,
+            1610.0
+          ],
+          [
+            510.0,
+            1490.0
+          ],
+          [
+            510.0,
+            1610.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-144",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            1200.0,
+            1610.0
+          ],
+          [
+            1320.0,
+            1610.0
+          ],
+          [
+            1310.0,
+            1490.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-145",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            1840.0,
+            1610.0
+          ],
+          [
+            1410.0,
+            1490.0
+          ],
+          [
+            1320.0,
+            1610.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-146",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            2610.0,
+            1510.0
+          ],
+          [
+            2610.0,
+            1630.0
+          ],
+          [
+            2700.0,
+            1599.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-147",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            2740.0,
+            1599.0
+          ],
+          [
+            2750.0,
+            1630.0
+          ],
+          [
+            2750.0,
+            1510.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-148",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            390.0,
+            1720.0
+          ],
+          [
+            510.0,
+            1610.0
+          ],
+          [
+            510.0,
+            1490.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-149",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            1840.0,
+            1610.0
+          ],
+          [
+            1960.0,
+            1700.0
+          ],
+          [
+            1960.0,
+            1510.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-150",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            2490.0,
+            1510.0
+          ],
+          [
+            2490.0,
+            1700.0
+          ],
+          [
+            2610.0,
+            1630.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-151",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            2700.0,
+            1611.0
+          ],
+          [
+            2700.0,
+            1599.0
+          ],
+          [
+            2610.0,
+            1630.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-152",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            2740.0,
+            1599.0
+          ],
+          [
+            2740.0,
+            1611.0
+          ],
+          [
+            2750.0,
+            1630.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-153",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            2700.0,
+            1611.0
+          ],
+          [
+            2750.0,
+            1630.0
+          ],
+          [
+            2740.0,
+            1611.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-154",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            2750.0,
+            1630.0
+          ],
+          [
+            2700.0,
+            1611.0
+          ],
+          [
+            2610.0,
+            1630.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-155",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            1320.0,
+            1610.0
+          ],
+          [
+            1200.0,
+            1610.0
+          ],
+          [
+            1200.0,
+            1740.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-156",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            390.0,
+            1720.0
+          ],
+          [
+            510.0,
+            1740.0
+          ],
+          [
+            510.0,
+            1610.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-157",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            1840.0,
+            1610.0
+          ],
+          [
+            1960.0,
+            1780.0
+          ],
+          [
+            1960.0,
+            1700.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-158",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            2490.0,
+            1700.0
+          ],
+          [
+            2490.0,
+            1780.0
+          ],
+          [
+            2610.0,
+            1630.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-159",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            2490.0,
+            1700.0
+          ],
+          [
+            1960.0,
+            1700.0
+          ],
+          [
+            1960.0,
+            1780.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-160",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            390.0,
+            1720.0
+          ],
+          [
+            60.0,
+            1720.0
+          ],
+          [
+            60.0,
+            1800.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-161",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            510.0,
+            1740.0
+          ],
+          [
+            390.0,
+            1720.0
+          ],
+          [
+            390.0,
+            1800.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-162",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            2490.0,
+            1700.0
+          ],
+          [
+            1960.0,
+            1780.0
+          ],
+          [
+            2490.0,
+            1780.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-163",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            1200.0,
+            1740.0
+          ],
+          [
+            1320.0,
+            1940.0
+          ],
+          [
+            1320.0,
+            1610.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-164",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            1200.0,
+            1740.0
+          ],
+          [
+            510.0,
+            1740.0
+          ],
+          [
+            510.0,
+            1820.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-165",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            390.0,
+            1720.0
+          ],
+          [
+            60.0,
+            1800.0
+          ],
+          [
+            390.0,
+            1800.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-166",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            1960.0,
+            1780.0
+          ],
+          [
+            1840.0,
+            1610.0
+          ],
+          [
+            1840.0,
+            1940.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-167",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            2490.0,
+            1780.0
+          ],
+          [
+            2610.0,
+            1940.0
+          ],
+          [
+            2610.0,
+            1630.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-168",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            390.0,
+            1800.0
+          ],
+          [
+            510.0,
+            1820.0
+          ],
+          [
+            510.0,
+            1740.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-169",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            1200.0,
+            1740.0
+          ],
+          [
+            510.0,
+            1820.0
+          ],
+          [
+            1200.0,
+            1820.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-170",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            1320.0,
+            1940.0
+          ],
+          [
+            1200.0,
+            1740.0
+          ],
+          [
+            1200.0,
+            1820.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-171",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            510.0,
+            1820.0
+          ],
+          [
+            390.0,
+            1800.0
+          ],
+          [
+            390.0,
+            1940.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-172",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            1840.0,
+            1940.0
+          ],
+          [
+            1960.0,
+            1940.0
+          ],
+          [
+            1960.0,
+            1780.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-173",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            2490.0,
+            1780.0
+          ],
+          [
+            2490.0,
+            1940.0
+          ],
+          [
+            2610.0,
+            1940.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-174",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            390.0,
+            1940.0
+          ],
+          [
+            510.0,
+            1940.0
+          ],
+          [
+            510.0,
+            1820.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "PUBLIC-175",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            1200.0,
+            1820.0
+          ],
+          [
+            1200.0,
+            1940.0
+          ],
+          [
+            1320.0,
+            1940.0
+          ]
+        ]
       }
     }
   ],
   "gardens": [
     {
-      "id": "GARDEN-N",
-      "name": "Dining Garden",
+      "id": "GARDEN",
+      "name": "Garden Court",
       "geometry": {
         "type": "rectangle",
-        "x": 1000,
-        "y": 600,
-        "width": 400,
-        "height": 160
-      }
-    },
-    {
-      "id": "GARDEN-S",
-      "name": "Botanical Court",
-      "geometry": {
-        "type": "rectangle",
-        "x": 1000,
-        "y": 860,
-        "width": 400,
-        "height": 300
+        "x": 1470.0,
+        "y": 1110.0,
+        "width": 120.0,
+        "height": 140.0
       }
     }
   ],
@@ -281,38 +3607,555 @@
     {
       "type": "FOUNTAIN",
       "position": [
-        1200,
-        1035
+        1530,
+        1170
       ],
-      "radius": 46
+      "radius": 22
+    },
+    {
+      "type": "TREE",
+      "position": [
+        1505,
+        1220
+      ],
+      "radius": 12
+    },
+    {
+      "type": "TREE",
+      "position": [
+        1560,
+        1220
+      ],
+      "radius": 12
+    },
+    {
+      "type": "DINING_TABLE",
+      "position": [
+        2120,
+        620
+      ],
+      "geometry": {
+        "type": "rectangle",
+        "x": 2098.0,
+        "y": 598.0,
+        "width": 44.0,
+        "height": 44.0
+      }
+    },
+    {
+      "type": "DINING_TABLE",
+      "position": [
+        2250,
+        620
+      ],
+      "geometry": {
+        "type": "rectangle",
+        "x": 2228.0,
+        "y": 598.0,
+        "width": 44.0,
+        "height": 44.0
+      }
+    },
+    {
+      "type": "DINING_TABLE",
+      "position": [
+        2120,
+        740
+      ],
+      "geometry": {
+        "type": "rectangle",
+        "x": 2098.0,
+        "y": 718.0,
+        "width": 44.0,
+        "height": 44.0
+      }
+    },
+    {
+      "type": "DINING_TABLE",
+      "position": [
+        2250,
+        740
+      ],
+      "geometry": {
+        "type": "rectangle",
+        "x": 2228.0,
+        "y": 718.0,
+        "width": 44.0,
+        "height": 44.0
+      }
+    },
+    {
+      "type": "DINING_TABLE",
+      "position": [
+        2180,
+        840
+      ],
+      "geometry": {
+        "type": "rectangle",
+        "x": 2158.0,
+        "y": 818.0,
+        "width": 44.0,
+        "height": 44.0
+      }
     },
     {
       "type": "SEATING",
       "position": [
-        1100,
-        575
-      ]
+        750,
+        350
+      ],
+      "geometry": {
+        "type": "rectangle",
+        "x": 730.0,
+        "y": 344.0,
+        "width": 40.0,
+        "height": 12.0
+      }
     },
     {
       "type": "SEATING",
       "position": [
-        1300,
-        575
+        2720,
+        1605
+      ],
+      "geometry": {
+        "type": "rectangle",
+        "x": 2700.0,
+        "y": 1599.0,
+        "width": 40.0,
+        "height": 12.0
+      }
+    }
+  ],
+  "circulation": {
+    "mainLoop": [
+      [
+        450,
+        450
+      ],
+      [
+        1250,
+        450
+      ],
+      [
+        1250,
+        380
+      ],
+      [
+        2550,
+        380
+      ],
+      [
+        2550,
+        1450
+      ],
+      [
+        1900,
+        1450
+      ],
+      [
+        1900,
+        1550
+      ],
+      [
+        450,
+        1550
+      ],
+      [
+        450,
+        450
       ]
+    ],
+    "mainWidth": 120,
+    "secondaryWidthRange": [
+      70,
+      100
+    ]
+  },
+  "blocks": [
+    {
+      "id": "BLOCK-00",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            60.0,
+            60.0
+          ],
+          [
+            780.0,
+            60.0
+          ],
+          [
+            780.0,
+            260.0
+          ],
+          [
+            650.0,
+            260.0
+          ],
+          [
+            650.0,
+            390.0
+          ],
+          [
+            60.0,
+            390.0
+          ]
+        ]
+      }
     },
     {
-      "type": "SEATING",
-      "position": [
-        1100,
-        1190
-      ]
+      "id": "BLOCK-01",
+      "geometry": {
+        "type": "rectangle",
+        "x": 2610.0,
+        "y": 60.0,
+        "width": 330.0,
+        "height": 530.0
+      }
     },
     {
-      "type": "SEATING",
-      "position": [
-        1300,
-        1190
-      ]
+      "id": "BLOCK-02",
+      "geometry": {
+        "type": "rectangle",
+        "x": 510.0,
+        "y": 1050.0,
+        "width": 420.0,
+        "height": 440.0
+      }
+    },
+    {
+      "id": "BLOCK-03",
+      "geometry": {
+        "type": "rectangle",
+        "x": 1320.0,
+        "y": 1610.0,
+        "width": 520.0,
+        "height": 330.0
+      }
+    },
+    {
+      "id": "BLOCK-04",
+      "geometry": {
+        "type": "polygon",
+        "vertices": [
+          [
+            2750.0,
+            1510.0
+          ],
+          [
+            2940.0,
+            1510.0
+          ],
+          [
+            2940.0,
+            1940.0
+          ],
+          [
+            2610.0,
+            1940.0
+          ],
+          [
+            2610.0,
+            1630.0
+          ],
+          [
+            2750.0,
+            1630.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "BLOCK-05",
+      "geometry": {
+        "type": "rectangle",
+        "x": 780.0,
+        "y": 60.0,
+        "width": 410.0,
+        "height": 330.0
+      }
+    },
+    {
+      "id": "BLOCK-06",
+      "geometry": {
+        "type": "rectangle",
+        "x": 1310.0,
+        "y": 60.0,
+        "width": 790.0,
+        "height": 260.0
+      }
+    },
+    {
+      "id": "BLOCK-07",
+      "geometry": {
+        "type": "rectangle",
+        "x": 2200.0,
+        "y": 60.0,
+        "width": 410.0,
+        "height": 260.0
+      }
+    },
+    {
+      "id": "BLOCK-08",
+      "geometry": {
+        "type": "rectangle",
+        "x": 60.0,
+        "y": 390.0,
+        "width": 180.0,
+        "height": 310.0
+      }
+    },
+    {
+      "id": "BLOCK-09",
+      "geometry": {
+        "type": "rectangle",
+        "x": 240.0,
+        "y": 390.0,
+        "width": 150.0,
+        "height": 310.0
+      }
+    },
+    {
+      "id": "BLOCK-10",
+      "geometry": {
+        "type": "rectangle",
+        "x": 60.0,
+        "y": 780.0,
+        "width": 330.0,
+        "height": 350.0
+      }
+    },
+    {
+      "id": "BLOCK-11",
+      "geometry": {
+        "type": "rectangle",
+        "x": 60.0,
+        "y": 1210.0,
+        "width": 330.0,
+        "height": 300.0
+      }
+    },
+    {
+      "id": "BLOCK-12",
+      "geometry": {
+        "type": "rectangle",
+        "x": 2610.0,
+        "y": 590.0,
+        "width": 330.0,
+        "height": 340.0
+      }
+    },
+    {
+      "id": "BLOCK-13",
+      "geometry": {
+        "type": "rectangle",
+        "x": 2610.0,
+        "y": 1050.0,
+        "width": 330.0,
+        "height": 460.0
+      }
+    },
+    {
+      "id": "BLOCK-14",
+      "geometry": {
+        "type": "rectangle",
+        "x": 510.0,
+        "y": 510.0,
+        "width": 380.0,
+        "height": 190.0
+      }
+    },
+    {
+      "id": "BLOCK-15",
+      "geometry": {
+        "type": "rectangle",
+        "x": 970.0,
+        "y": 510.0,
+        "width": 340.0,
+        "height": 190.0
+      }
+    },
+    {
+      "id": "BLOCK-16",
+      "geometry": {
+        "type": "rectangle",
+        "x": 510.0,
+        "y": 780.0,
+        "width": 380.0,
+        "height": 150.0
+      }
+    },
+    {
+      "id": "BLOCK-17",
+      "geometry": {
+        "type": "rectangle",
+        "x": 970.0,
+        "y": 780.0,
+        "width": 340.0,
+        "height": 150.0
+      }
+    },
+    {
+      "id": "BLOCK-18",
+      "geometry": {
+        "type": "rectangle",
+        "x": 1410.0,
+        "y": 440.0,
+        "width": 640.0,
+        "height": 230.0
+      }
+    },
+    {
+      "id": "BLOCK-19",
+      "geometry": {
+        "type": "rectangle",
+        "x": 1410.0,
+        "y": 750.0,
+        "width": 640.0,
+        "height": 180.0
+      }
+    },
+    {
+      "id": "BLOCK-20",
+      "geometry": {
+        "type": "rectangle",
+        "x": 2050.0,
+        "y": 440.0,
+        "width": 440.0,
+        "height": 100.0
+      }
+    },
+    {
+      "id": "BLOCK-21",
+      "geometry": {
+        "type": "rectangle",
+        "x": 2370.0,
+        "y": 610.0,
+        "width": 120.0,
+        "height": 250.0
+      }
+    },
+    {
+      "id": "BLOCK-22",
+      "geometry": {
+        "type": "rectangle",
+        "x": 930.0,
+        "y": 1050.0,
+        "width": 380.0,
+        "height": 190.0
+      }
+    },
+    {
+      "id": "BLOCK-23",
+      "geometry": {
+        "type": "rectangle",
+        "x": 930.0,
+        "y": 1310.0,
+        "width": 380.0,
+        "height": 180.0
+      }
+    },
+    {
+      "id": "BLOCK-24",
+      "geometry": {
+        "type": "rectangle",
+        "x": 1650.0,
+        "y": 1050.0,
+        "width": 840.0,
+        "height": 150.0
+      }
+    },
+    {
+      "id": "BLOCK-25",
+      "geometry": {
+        "type": "rectangle",
+        "x": 1650.0,
+        "y": 1270.0,
+        "width": 840.0,
+        "height": 120.0
+      }
+    },
+    {
+      "id": "BLOCK-26",
+      "geometry": {
+        "type": "rectangle",
+        "x": 1410.0,
+        "y": 1310.0,
+        "width": 240.0,
+        "height": 80.0
+      }
+    },
+    {
+      "id": "BLOCK-27",
+      "geometry": {
+        "type": "rectangle",
+        "x": 1410.0,
+        "y": 1390.0,
+        "width": 430.0,
+        "height": 100.0
+      }
+    },
+    {
+      "id": "BLOCK-28",
+      "geometry": {
+        "type": "rectangle",
+        "x": 60.0,
+        "y": 1510.0,
+        "width": 330.0,
+        "height": 210.0
+      }
+    },
+    {
+      "id": "BLOCK-29",
+      "geometry": {
+        "type": "rectangle",
+        "x": 60.0,
+        "y": 1800.0,
+        "width": 330.0,
+        "height": 140.0
+      }
+    },
+    {
+      "id": "BLOCK-30",
+      "geometry": {
+        "type": "rectangle",
+        "x": 510.0,
+        "y": 1610.0,
+        "width": 690.0,
+        "height": 130.0
+      }
+    },
+    {
+      "id": "BLOCK-31",
+      "geometry": {
+        "type": "rectangle",
+        "x": 510.0,
+        "y": 1820.0,
+        "width": 690.0,
+        "height": 120.0
+      }
+    },
+    {
+      "id": "BLOCK-32",
+      "geometry": {
+        "type": "rectangle",
+        "x": 1960.0,
+        "y": 1510.0,
+        "width": 530.0,
+        "height": 190.0
+      }
+    },
+    {
+      "id": "BLOCK-33",
+      "geometry": {
+        "type": "rectangle",
+        "x": 1960.0,
+        "y": 1780.0,
+        "width": 530.0,
+        "height": 160.0
+      }
     }
   ]
 }

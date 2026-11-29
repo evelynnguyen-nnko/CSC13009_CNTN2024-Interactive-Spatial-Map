@@ -1,6 +1,8 @@
 """Review artifacts read the JSON assets, never an independent floor-plan model."""
 import html
 import json
+import math
+import textwrap
 from pathlib import Path
 
 from mall_geometry import bounds, vertices
@@ -8,6 +10,25 @@ from mall_geometry import bounds, vertices
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "app/src/main/assets/data"
 DOCS = ROOT / "docs"
+
+
+def store_labels(store,width):
+    if store["kind"]=="ANCHOR":
+        return [(store["name"],-8,30),(store["id"],23,15)]
+    if store["kind"]=="KIOSK":
+        return [(store["id"],5,8)]
+    radius=store.get("labelRadius",width/2)
+    if radius<28:
+        chars=max(4,int(radius*1.5/5.4))
+        name=store["name"] if len(store["name"])<=chars else store["name"][:chars-1]+"…"
+        return [(name,-6,9),(store["id"],7,min(8,max(6,int(radius*.5))))]
+    safe_width=min(width,radius*1.5)
+    chars=max(6,min(23,int(safe_width/6.5)))
+    wrapped=textwrap.wrap(store["name"],width=chars)
+    lines=wrapped[:2]
+    if len(wrapped)>2:lines[-1]=lines[-1][:-1]+"…"
+    first=-7 if len(lines)==1 else -12
+    return [(value,first+i*13,11) for i,value in enumerate(lines)]+[(store["id"],19,9)]
 
 
 def load():
@@ -19,8 +40,8 @@ def render():
     layout, stores_doc, zones_doc, facilities_doc = load()
     stores, zones, facilities = stores_doc["stores"],zones_doc["zones"],facilities_doc["facilities"]
     colors = {c["id"]:c["color"] for c in layout["categories"]}
-    svg = ['<svg xmlns="http://www.w3.org/2000/svg" width="2580" height="2210" viewBox="0 0 2580 2210">',
-           '<rect width="2580" height="2210" fill="#F5F1E6"/>',
+    svg = ['<svg xmlns="http://www.w3.org/2000/svg" width="3180" height="2450" viewBox="0 0 3180 2450">',
+           '<rect width="3180" height="2450" fill="#F5F1E6"/>',
            '<style>text{fill:#294536;font-family:Arial,sans-serif}.brand{font-family:Georgia,serif}.small{font-size:18px}</style>']
 
     def text(x,y,value,size=16,extra="",anchor="middle"):
@@ -32,21 +53,25 @@ def render():
 
     text(90,88,"Floréa",70,'class="brand"',"start")
     text(94,126,"S H O P P I N G   G A L L E R Y",17,anchor="start")
-    text(2490,80,"GROUND FLOOR  /  180 STORES",22,anchor="end")
-    text(2490,116,"Loop promenade · Botanical court · Six neighbourhoods",18,anchor="end")
+    text(3090,80,"GROUND FLOOR  /  180 STORES",22,anchor="end")
+    text(3090,116,"Loop promenade · Botanical court · Six neighbourhoods",18,anchor="end")
     svg.append('<g transform="translate(90 170)">')
     polygon(layout["outline"],"#E9E5D9","#B6BAAA",3)
     for w in layout["walkways"]:
         polygon(w["geometry"],"#FFFCF5","none",0)
     for garden in layout["gardens"]:
         polygon(garden["geometry"],"#D5DFC8","#9BAC8D",2)
-        x,y,r,b = bounds(garden["geometry"])
-        for tx,ty in ((x+30,y+30),(r-30,y+30),(x+30,b-30),(r-30,b-30)):
-            svg.append(f'<circle cx="{tx}" cy="{ty}" r="23" fill="#A4B58F"/><circle cx="{tx-5}" cy="{ty-5}" r="13" fill="#BAC7A6"/>')
     for d in layout["decorations"]:
         x,y=d["position"]
         if d["type"]=="FOUNTAIN":
-            svg.append(f'<circle cx="{x}" cy="{y}" r="46" fill="#B8CDD0" stroke="#8AA7A7" stroke-width="3"/><circle cx="{x}" cy="{y}" r="27" fill="#D7E3DD"/><circle cx="{x}" cy="{y}" r="8" fill="#8AA7A7"/>')
+            radius=d["radius"]
+            svg.append(f'<circle cx="{x}" cy="{y}" r="{radius}" fill="#B8CDD0" stroke="#8AA7A7" stroke-width="2"/><circle cx="{x}" cy="{y}" r="{radius*0.6}" fill="#D7E3DD"/>')
+        elif d["type"]=="TREE":
+            svg.append(f'<circle cx="{x}" cy="{y}" r="{d["radius"]}" fill="#91A47E"/>')
+        elif d["type"]=="DINING_TABLE":
+            svg.append(f'<rect x="{x-22}" y="{y-22}" width="44" height="44" rx="6" fill="#F1E9D8"/><circle cx="{x}" cy="{y}" r="12" fill="#B49A73"/>')
+            for dx,dy in ((-18,0),(18,0),(0,-18),(0,18)):
+                svg.append(f'<circle cx="{x+dx}" cy="{y+dy}" r="4" fill="#778768"/>')
         else:
             svg.append(f'<rect x="{x-20}" y="{y-6}" width="40" height="12" rx="4" fill="#B49A73"/>')
     for s in stores:
@@ -56,21 +81,13 @@ def render():
         x,y,r,b=bounds(s["geometry"])
         w,h=r-x,b-y
         cx,cy=s["labelPoint"]
-        if s["kind"]=="ANCHOR":
-            text(cx,cy-8,name,30,'font-weight="bold"')
-            text(cx,cy+23,sid,15)
-        elif s["kind"]=="KIOSK":
-            text(cx,cy+3,sid,8)
-        elif w < 100 and h > 110:
-            text(cx,cy-5,name,min(14,h/max(len(name)*0.6,1)),f'transform="rotate(-90 {cx} {cy})"')
-            text(cx,cy+11,sid,10,f'transform="rotate(-90 {cx} {cy})"')
-        else:
-            text(cx,cy-4,name,min(12,w/max(len(name)*0.58,1)))
-            text(cx,cy+12,sid,9)
-        # Status is independent of category. The same symbols are shown in legend.
-        sx,sy = cx,y+10
-        if s["kind"] == "KIOSK":
-            sx,sy=cx,y+5
+        coords=" ".join(f"{px},{py}" for px,py in vertices(s["geometry"]))
+        svg.append(f'<clipPath id="label-{sid}"><polygon points="{coords}"/></clipPath><g clip-path="url(#label-{sid})">')
+        for value,offset,size in store_labels(s,w):
+            text(cx,cy+offset,value,size,'font-weight="bold"' if s["kind"]=="ANCHOR" else "")
+        svg.append('</g>')
+        # Status is independent of category; its point is inside the real polygon.
+        sx,sy = s.get("statusPoint",[cx,y+10])
         if s["status"]=="OPEN":
             svg.append(f'<circle cx="{sx}" cy="{sy}" r="2.5" fill="#294536"/>')
         elif s["status"]=="CLOSED":
@@ -92,15 +109,15 @@ def render():
         svg.append(f'<text x="{x}" y="{y+5}" text-anchor="middle" font-family="Arial" font-size="12" style="fill:#FFFCF5">{symbols[f["type"]]}</text>')
     svg.append('</g>')
     for i,c in enumerate(layout["categories"]):
-        x,y=90+(i%4)*620,1980+(i//4)*45
+        x,y=90+(i%4)*800,2220+(i//4)*45
         svg.append(f'<rect x="{x}" y="{y-18}" width="24" height="24" rx="3" fill="{c["color"]}" stroke="#88907F"/>')
         text(x+38,y,c["name"]+f'  /  {c["expectedCount"]}',18,anchor="start")
-    svg.append('<circle cx="94" cy="2074" r="3" fill="#294536"/><circle cx="204" cy="2074" r="7" fill="none" stroke="#52684B"/><path d="M 200 2074 h 8 M 320 2069 l 10 10 M 330 2069 l -10 10" stroke="#52684B" stroke-width="2"/>')
-    text(107,2080,"Open",18,anchor="start")
-    text(220,2080,"Closed",18,anchor="start")
-    text(344,2080,"Unavailable   |   IN Entrance · WC Restroom · i Information · ATM · R Rest area",18,anchor="start")
-    text(90,2120,"Original fictional floor plan · All hours and states are mock data · Zoom SVG or use directory to inspect every unit.",17,anchor="start")
-    text(90,2160,"PHASE 1 REVIEW  /  Canvas, touch gestures, favorites and filters follow in Phases 2–3.",16,anchor="start")
+    svg.append('<circle cx="94" cy="2314" r="3" fill="#294536"/><circle cx="204" cy="2314" r="7" fill="none" stroke="#52684B"/><path d="M 200 2314 h 8 M 320 2309 l 10 10 M 330 2309 l -10 10" stroke="#52684B" stroke-width="2"/>')
+    text(107,2320,"Open",18,anchor="start")
+    text(220,2320,"Closed",18,anchor="start")
+    text(344,2320,"Unavailable   |   IN Entrance · WC Restroom · i Information · ATM · R Rest area",18,anchor="start")
+    text(90,2360,"Original fictional floor plan · All hours and states are mock data · Zoom SVG or use directory to inspect every unit.",17,anchor="start")
+    text(90,2400,"PHASE 1 REVIEW  /  Canvas, touch gestures, favorites and filters follow in Phases 2–3.",16,anchor="start")
     svg.append('</svg>')
     (DOCS/"floor-plan-preview.svg").write_text("\n".join(svg)+"\n",encoding="utf-8")
     rows=[]
@@ -113,7 +130,7 @@ body{margin:0;background:#F5F1E6;color:#294536;font:15px Arial,sans-serif}main{m
 h1{font:48px Georgia,serif;margin:0 0 8px}p{line-height:1.5}a{color:inherit}section{background:#fffcf5;border:1px solid #c9cebe;padding:20px;margin:24px 0}
 img{display:block;width:100%;height:auto}table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;padding:10px;border-bottom:1px solid #ddd}
 thead{background:#dce3d2}input{padding:12px;width:min(90%,450px);border:1px solid #8b9d7c;background:#fffdf8;font:inherit}.scroll{overflow:auto}
-</style><main><h1>Floréa</h1><p>Phase 1 · 180 stores · One floor · 5 anchors · Botanical loop</p>
+</style><main><h1>Floréa</h1><p>Phase 1 · 180 stores · One floor · 5 anchors · Winding promenade</p>
 <p>This is a review artifact generated from Android JSON assets, not the submitted app. <a href="floor-plan-preview.svg">Open full SVG to zoom into labels</a>.</p>
 <section><img src="floor-plan-preview.svg" alt="Floréa floor plan with category colors, unit labels, walkways and gardens"></section>
 <h2>Store directory</h2><p>All unit IDs and full names. Search this table to review a tenant, category, zone or shape.</p>
@@ -131,7 +148,7 @@ def render_png(layout,stores,zones,facilities,colors):
     except ImportError:
         print("Pillow unavailable; SVG/HTML generated, PNG skipped.")
         return
-    image=Image.new("RGB",(2580,2210),"#F5F1E6")
+    image=Image.new("RGB",(3180,2450),"#F5F1E6")
     draw=ImageDraw.Draw(image)
     def font(size,serif=False):
         path=Path("C:/Windows/Fonts")/("georgia.ttf" if serif else "arial.ttf")
@@ -143,44 +160,43 @@ def render_png(layout,stores,zones,facilities,colors):
         draw.polygon(points,fill=fill,outline=stroke,width=width)
     text(90,80,"Floréa",70,True,"lm")
     text(94,122,"S H O P P I N G   G A L L E R Y",17,anchor="lm")
-    text(2490,80,"GROUND FLOOR  /  180 STORES",22,anchor="rm")
-    text(2490,116,"Loop promenade · Botanical court · Six neighbourhoods",18,anchor="rm")
+    text(3090,80,"GROUND FLOOR  /  180 STORES",22,anchor="rm")
+    text(3090,116,"Loop promenade · Botanical court · Six neighbourhoods",18,anchor="rm")
     poly(layout["outline"],"#E9E5D9","#B6BAAA",3)
     for w in layout["walkways"]:
         poly(w["geometry"],"#FFFCF5","#FFFCF5")
     for g in layout["gardens"]:
         poly(g["geometry"],"#D5DFC8","#9BAC8D")
-        x,y,r,b=bounds(g["geometry"])
-        for tx,ty in ((x+30,y+30),(r-30,y+30),(x+30,b-30),(r-30,b-30)):
-            draw.ellipse((tx+67,ty+147,tx+113,ty+193),fill="#A4B58F")
     for d in layout["decorations"]:
         x,y=d["position"];x+=90;y+=170
         if d["type"]=="FOUNTAIN":
-            draw.ellipse((x-46,y-46,x+46,y+46),fill="#B8CDD0",outline="#8AA7A7",width=3)
-            draw.ellipse((x-27,y-27,x+27,y+27),fill="#D7E3DD")
+            r=d["radius"]
+            draw.ellipse((x-r,y-r,x+r,y+r),fill="#B8CDD0",outline="#8AA7A7",width=2)
+            draw.ellipse((x-r*.6,y-r*.6,x+r*.6,y+r*.6),fill="#D7E3DD")
+        elif d["type"]=="TREE":
+            r=d["radius"]
+            draw.ellipse((x-r,y-r,x+r,y+r),fill="#91A47E")
+        elif d["type"]=="DINING_TABLE":
+            draw.rounded_rectangle((x-22,y-22,x+22,y+22),radius=6,fill="#F1E9D8")
+            draw.ellipse((x-12,y-12,x+12,y+12),fill="#B49A73")
+            for dx,dy in ((-18,0),(18,0),(0,-18),(0,18)):
+                draw.ellipse((x+dx-4,y+dy-4,x+dx+4,y+dy+4),fill="#778768")
         else:
             draw.rounded_rectangle((x-20,y-6,x+20,y+6),radius=4,fill="#B49A73")
     for s in stores:
         poly(s["geometry"],colors[s["category"]])
         x,y,r,b=bounds(s["geometry"]);w,h=r-x,b-y
         cx,cy=s["labelPoint"];cx+=90;cy+=170
-        if s["kind"]=="ANCHOR":
-            text(cx,cy-10,s["name"],30)
-            text(cx,cy+23,s["id"],15)
-        elif s["kind"]=="KIOSK":
-            text(cx,cy+2,s["id"],8)
-        elif w<100 and h>110:
-            label=Image.new("RGBA",(int(h-8),38),(0,0,0,0))
-            ld=ImageDraw.Draw(label)
-            size=min(14,int((h-8)/max(len(s["name"])*0.6,1)))
-            ld.text((label.width/2,9),s["name"],font=font(max(8,size)),anchor="mm",fill="#294536")
-            ld.text((label.width/2,26),s["id"],font=font(10),anchor="mm",fill="#294536")
-            label=label.rotate(90,expand=True)
-            image.paste(label,(int(cx-label.width/2),int(cy-label.height/2)),label)
-        else:
-            text(cx,cy-5,s["name"],max(8,min(12,int(w/max(len(s["name"])*0.58,1)))))
-            text(cx,cy+11,s["id"],9)
-        sx,sy=cx,y+180
+        left,top=math.floor(x+90),math.floor(y+170)
+        label=Image.new("RGBA",(math.ceil(w)+2,math.ceil(h)+2))
+        ld=ImageDraw.Draw(label)
+        for value,offset,size in store_labels(s,w):
+            ld.text((cx-left,cy-top+offset),value,font=font(size),anchor="mm",fill="#294536")
+        mask=Image.new("L",label.size)
+        ImageDraw.Draw(mask).polygon([(px+90-left,py+170-top) for px,py in vertices(s["geometry"])],fill=255)
+        label=Image.composite(label,Image.new("RGBA",label.size),mask)
+        image.paste(label,(left,top),label)
+        sx,sy=s.get("statusPoint",s["labelPoint"]);sx+=90;sy+=170
         if s["status"]=="OPEN":
             draw.ellipse((sx-2,sy-2,sx+2,sy+2),fill="#294536")
         elif s["status"]=="CLOSED":
@@ -201,19 +217,19 @@ def render_png(layout,stores,zones,facilities,colors):
         draw.rounded_rectangle((x-19,y-16,x+19,y+16),radius=8,fill="#294536")
         draw.text((x,y),symbols[f["type"]],font=font(12),anchor="mm",fill="#FFFCF5")
     for i,c in enumerate(layout["categories"]):
-        x,y=90+(i%4)*620,1980+(i//4)*45
+        x,y=90+(i%4)*800,2220+(i//4)*45
         draw.rounded_rectangle((x,y-17,x+24,y+7),radius=3,fill=c["color"],outline="#88907F")
         text(x+38,y-4,c["name"]+f'  /  {c["expectedCount"]}',18,anchor="lm")
-    draw.ellipse((91,2077,97,2083),fill="#294536")
-    draw.ellipse((197,2073,211,2087),outline="#52684B",width=2)
-    draw.line((200,2080,208,2080),fill="#52684B",width=2)
-    draw.line((320,2075,330,2085),fill="#52684B",width=2)
-    draw.line((330,2075,320,2085),fill="#52684B",width=2)
-    text(107,2080,"Open",18,anchor="lm")
-    text(220,2080,"Closed",18,anchor="lm")
-    text(344,2080,"Unavailable   |   IN Entrance · WC Restroom · i Information · ATM · R Rest area",18,anchor="lm")
-    text(90,2120,"Original fictional floor plan · All hours and states are mock data · Full names in SVG and review directory.",17,anchor="lm")
-    text(90,2160,"PHASE 1 REVIEW  /  Canvas and interaction follow in Phases 2–3.",16,anchor="lm")
+    draw.ellipse((91,2317,97,2323),fill="#294536")
+    draw.ellipse((197,2313,211,2327),outline="#52684B",width=2)
+    draw.line((200,2320,208,2320),fill="#52684B",width=2)
+    draw.line((320,2315,330,2325),fill="#52684B",width=2)
+    draw.line((330,2315,320,2325),fill="#52684B",width=2)
+    text(107,2320,"Open",18,anchor="lm")
+    text(220,2320,"Closed",18,anchor="lm")
+    text(344,2320,"Unavailable   |   IN Entrance · WC Restroom · i Information · ATM · R Rest area",18,anchor="lm")
+    text(90,2360,"Original fictional floor plan · All hours and states are mock data · Full names in SVG and review directory.",17,anchor="lm")
+    text(90,2400,"PHASE 1 REVIEW  /  Canvas and interaction follow in Phases 2–3.",16,anchor="lm")
     image.save(DOCS/"floor-plan-preview.png",optimize=True)
 
 

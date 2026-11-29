@@ -1,0 +1,2 @@
+# Offline construction and validation only. No Android runtime dependency.
+shapely==2.2.0

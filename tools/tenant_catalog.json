@@ -1,0 +1,2125 @@
+{
+  "schemaVersion": 1,
+  "stores": [
+    {
+      "id": "A-001",
+      "name": "UNIQLO",
+      "category": "FASHION_SPORTS",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Apparel, footwear and sports essentials.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [
+        "aeon-bt"
+      ]
+    },
+    {
+      "id": "A-002",
+      "name": "PEDRO",
+      "category": "JEWELRY_ACCESSORIES",
+      "floorId": "G",
+      "status": "UNAVAILABLE",
+      "openingHours": "10:00 - 22:00",
+      "description": "Jewelry, bags, eyewear and finishing touches.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [
+        "aeon-bt",
+        "aeon-tp"
+      ]
+    },
+    {
+      "id": "A-003",
+      "name": "Watsons",
+      "category": "BEAUTY_WELLNESS",
+      "floorId": "G",
+      "status": "CLOSED",
+      "openingHours": "10:00 - 22:00",
+      "description": "Beauty, personal care and everyday wellbeing.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [
+        "aeon-bt"
+      ]
+    },
+    {
+      "id": "A-004",
+      "name": "MINISO",
+      "category": "HOME_LIFESTYLE",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Useful objects and thoughtful details for daily living.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": []
+    },
+    {
+      "id": "A-005",
+      "name": "Mango",
+      "category": "FASHION_SPORTS",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Apparel, footwear and sports essentials.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": []
+    },
+    {
+      "id": "A-006",
+      "name": "Levi's",
+      "category": "FASHION_SPORTS",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Apparel, footwear and sports essentials.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [
+        "aeon-bt"
+      ]
+    },
+    {
+      "id": "A-007",
+      "name": "Charles & Keith",
+      "category": "JEWELRY_ACCESSORIES",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Jewelry, bags, eyewear and finishing touches.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [
+        "aeon-bt",
+        "aeon-tp"
+      ]
+    },
+    {
+      "id": "A-008",
+      "name": "Guardian",
+      "category": "BEAUTY_WELLNESS",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Beauty, personal care and everyday wellbeing.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": []
+    },
+    {
+      "id": "A-009",
+      "name": "Daiso",
+      "category": "HOME_LIFESTYLE",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Useful objects and thoughtful details for daily living.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": []
+    },
+    {
+      "id": "A-010",
+      "name": "Routine",
+      "category": "FASHION_SPORTS",
+      "floorId": "G",
+      "status": "CLOSED",
+      "openingHours": "10:00 - 22:00",
+      "description": "Apparel, footwear and sports essentials.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [
+        "aeon-bt"
+      ]
+    },
+    {
+      "id": "A-011",
+      "name": "Nike",
+      "category": "FASHION_SPORTS",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Apparel, footwear and sports essentials.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [
+        "aeon-bt",
+        "aeon-tp"
+      ]
+    },
+    {
+      "id": "A-012",
+      "name": "LYN",
+      "category": "JEWELRY_ACCESSORIES",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Jewelry, bags, eyewear and finishing touches.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [
+        "aeon-bt",
+        "aeon-tp"
+      ]
+    },
+    {
+      "id": "A-013",
+      "name": "Innisfree",
+      "category": "BEAUTY_WELLNESS",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Beauty, personal care and everyday wellbeing.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": []
+    },
+    {
+      "id": "A-014",
+      "name": "JYSK",
+      "category": "HOME_LIFESTYLE",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Useful objects and thoughtful details for daily living.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": []
+    },
+    {
+      "id": "A-015",
+      "name": "Adidas",
+      "category": "FASHION_SPORTS",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Apparel, footwear and sports essentials.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [
+        "aeon-bt",
+        "aeon-directory"
+      ]
+    },
+    {
+      "id": "A-016",
+      "name": "New Balance",
+      "category": "FASHION_SPORTS",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Apparel, footwear and sports essentials.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": []
+    },
+    {
+      "id": "A-017",
+      "name": "Swarovski",
+      "category": "JEWELRY_ACCESSORIES",
+      "floorId": "G",
+      "status": "UNAVAILABLE",
+      "openingHours": "10:00 - 22:00",
+      "description": "Jewelry, bags, eyewear and finishing touches.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [
+        "aeon-bt",
+        "aeon-tp"
+      ]
+    },
+    {
+      "id": "A-018",
+      "name": "Shiseido",
+      "category": "BEAUTY_WELLNESS",
+      "floorId": "G",
+      "status": "CLOSED",
+      "openingHours": "10:00 - 22:00",
+      "description": "Beauty, personal care and everyday wellbeing.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": []
+    },
+    {
+      "id": "A-019",
+      "name": "Lock&Lock",
+      "category": "HOME_LIFESTYLE",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Useful objects and thoughtful details for daily living.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": []
+    },
+    {
+      "id": "A-020",
+      "name": "Skechers",
+      "category": "FASHION_SPORTS",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Apparel, footwear and sports essentials.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": []
+    },
+    {
+      "id": "A-021",
+      "name": "ASICS",
+      "category": "FASHION_SPORTS",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Apparel, footwear and sports essentials.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [
+        "aeon-directory"
+      ]
+    },
+    {
+      "id": "A-022",
+      "name": "IJC",
+      "category": "JEWELRY_ACCESSORIES",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Jewelry, bags, eyewear and finishing touches.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [
+        "aeon-bt"
+      ]
+    },
+    {
+      "id": "A-023",
+      "name": "The Face Shop",
+      "category": "BEAUTY_WELLNESS",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Beauty, personal care and everyday wellbeing.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": []
+    },
+    {
+      "id": "A-024",
+      "name": "Nitori",
+      "category": "HOME_LIFESTYLE",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Useful objects and thoughtful details for daily living.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": []
+    },
+    {
+      "id": "A-025",
+      "name": "An Phước",
+      "category": "FASHION_SPORTS",
+      "floorId": "G",
+      "status": "CLOSED",
+      "openingHours": "10:00 - 22:00",
+      "description": "Apparel, footwear and sports essentials.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [
+        "aeon-directory"
+      ]
+    },
+    {
+      "id": "A-026",
+      "name": "H&M",
+      "category": "FASHION_SPORTS",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Apparel, footwear and sports essentials.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": []
+    },
+    {
+      "id": "E-001",
+      "name": "MUJI",
+      "category": "HOME_LIFESTYLE",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Useful objects and thoughtful details for daily living.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": []
+    },
+    {
+      "id": "E-002",
+      "name": "FAHASA",
+      "category": "SERVICES_SPECIALTY",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Books, practical services and specialty finds.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": []
+    },
+    {
+      "id": "E-003",
+      "name": "ANTA",
+      "category": "FASHION_SPORTS",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Apparel, footwear and sports essentials.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [
+        "aeon-directory"
+      ]
+    },
+    {
+      "id": "E-004",
+      "name": "JBL",
+      "category": "TECHNOLOGY",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Devices, audio and connected accessories.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": []
+    },
+    {
+      "id": "E-005",
+      "name": "Index Living Mall",
+      "category": "HOME_LIFESTYLE",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Useful objects and thoughtful details for daily living.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": []
+    },
+    {
+      "id": "E-006",
+      "name": "Tupperware",
+      "category": "HOME_LIFESTYLE",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Useful objects and thoughtful details for daily living.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": []
+    },
+    {
+      "id": "E-007",
+      "name": "Phương Nam Bookstore",
+      "category": "SERVICES_SPECIALTY",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Books, practical services and specialty finds.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": []
+    },
+    {
+      "id": "E-008",
+      "name": "Calvin Klein",
+      "category": "FASHION_SPORTS",
+      "floorId": "G",
+      "status": "UNAVAILABLE",
+      "openingHours": "10:00 - 22:00",
+      "description": "Apparel, footwear and sports essentials.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [
+        "aeon-bt",
+        "aeon-directory"
+      ]
+    },
+    {
+      "id": "E-009",
+      "name": "Garmin",
+      "category": "TECHNOLOGY",
+      "floorId": "G",
+      "status": "CLOSED",
+      "openingHours": "10:00 - 22:00",
+      "description": "Devices, audio and connected accessories.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": []
+    },
+    {
+      "id": "E-010",
+      "name": "Elmich",
+      "category": "HOME_LIFESTYLE",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Useful objects and thoughtful details for daily living.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": []
+    },
+    {
+      "id": "E-011",
+      "name": "Sunhouse",
+      "category": "HOME_LIFESTYLE",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Useful objects and thoughtful details for daily living.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": []
+    },
+    {
+      "id": "E-012",
+      "name": "Pharmacity",
+      "category": "SERVICES_SPECIALTY",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Books, practical services and specialty finds.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": []
+    },
+    {
+      "id": "E-013",
+      "name": "Canifa",
+      "category": "FASHION_SPORTS",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Apparel, footwear and sports essentials.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [
+        "aeon-directory"
+      ]
+    },
+    {
+      "id": "E-014",
+      "name": "Dyson",
+      "category": "TECHNOLOGY",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Devices, audio and connected accessories.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [
+        "aeon-bt"
+      ]
+    },
+    {
+      "id": "E-015",
+      "name": "Inochi",
+      "category": "HOME_LIFESTYLE",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Useful objects and thoughtful details for daily living.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": []
+    },
+    {
+      "id": "E-016",
+      "name": "Hanoia",
+      "category": "HOME_LIFESTYLE",
+      "floorId": "G",
+      "status": "CLOSED",
+      "openingHours": "10:00 - 22:00",
+      "description": "Useful objects and thoughtful details for daily living.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": []
+    },
+    {
+      "id": "E-017",
+      "name": "Long Châu",
+      "category": "SERVICES_SPECIALTY",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Books, practical services and specialty finds.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": []
+    },
+    {
+      "id": "E-018",
+      "name": "Couple TX",
+      "category": "FASHION_SPORTS",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Apparel, footwear and sports essentials.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [
+        "aeon-bt"
+      ]
+    },
+    {
+      "id": "E-019",
+      "name": "Anker",
+      "category": "TECHNOLOGY",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Devices, audio and connected accessories.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": []
+    },
+    {
+      "id": "E-020",
+      "name": "BAYA",
+      "category": "HOME_LIFESTYLE",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Useful objects and thoughtful details for daily living.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": []
+    },
+    {
+      "id": "E-021",
+      "name": "JAJU",
+      "category": "HOME_LIFESTYLE",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Useful objects and thoughtful details for daily living.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": []
+    },
+    {
+      "id": "E-022",
+      "name": "Photo Booth Studio",
+      "category": "SERVICES_SPECIALTY",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Books, practical services and specialty finds.",
+      "nameOrigin": "FICTIONAL",
+      "referenceIds": []
+    },
+    {
+      "id": "E-023",
+      "name": "Ninomaxx",
+      "category": "FASHION_SPORTS",
+      "floorId": "G",
+      "status": "UNAVAILABLE",
+      "openingHours": "10:00 - 22:00",
+      "description": "Apparel, footwear and sports essentials.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [
+        "aeon-bt"
+      ]
+    },
+    {
+      "id": "E-024",
+      "name": "KOHNAN",
+      "category": "HOME_LIFESTYLE",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Useful objects and thoughtful details for daily living.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [
+        "aeon-bt"
+      ]
+    },
+    {
+      "id": "B-001",
+      "name": "JINS",
+      "category": "JEWELRY_ACCESSORIES",
+      "floorId": "G",
+      "status": "CLOSED",
+      "openingHours": "10:00 - 22:00",
+      "description": "Jewelry, bags, eyewear and finishing touches.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [
+        "aeon-tp"
+      ]
+    },
+    {
+      "id": "D-001",
+      "name": "Beauty Box",
+      "category": "BEAUTY_WELLNESS",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Beauty, personal care and everyday wellbeing.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [
+        "aeon-bt",
+        "aeon-tp",
+        "aeon-directory"
+      ]
+    },
+    {
+      "id": "B-002",
+      "name": "Stitch & Care",
+      "category": "SERVICES_SPECIALTY",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Books, practical services and specialty finds.",
+      "nameOrigin": "FICTIONAL",
+      "referenceIds": []
+    },
+    {
+      "id": "D-002",
+      "name": "Key & Craft",
+      "category": "SERVICES_SPECIALTY",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Books, practical services and specialty finds.",
+      "nameOrigin": "FICTIONAL",
+      "referenceIds": []
+    },
+    {
+      "id": "B-003",
+      "name": "Baskin-Robbins",
+      "category": "FOOD_BEVERAGE",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Food, refreshments and a place to take a break.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": []
+    },
+    {
+      "id": "D-003",
+      "name": "Häagen-Dazs",
+      "category": "FOOD_BEVERAGE",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Food, refreshments and a place to take a break.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": []
+    },
+    {
+      "id": "B-004",
+      "name": "Bath & Body Works",
+      "category": "BEAUTY_WELLNESS",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Beauty, personal care and everyday wellbeing.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [
+        "aeon-bt",
+        "aeon-directory"
+      ]
+    },
+    {
+      "id": "D-004",
+      "name": "Huawei",
+      "category": "TECHNOLOGY",
+      "floorId": "G",
+      "status": "CLOSED",
+      "openingHours": "10:00 - 22:00",
+      "description": "Devices, audio and connected accessories.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": []
+    },
+    {
+      "id": "B-005",
+      "name": "OWNDAYS",
+      "category": "JEWELRY_ACCESSORIES",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Jewelry, bags, eyewear and finishing touches.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [
+        "aeon-tp"
+      ]
+    },
+    {
+      "id": "D-005",
+      "name": "Lush",
+      "category": "BEAUTY_WELLNESS",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Beauty, personal care and everyday wellbeing.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [
+        "aeon-tp"
+      ]
+    },
+    {
+      "id": "B-006",
+      "name": "Gallery Gifts",
+      "category": "SERVICES_SPECIALTY",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Books, practical services and specialty finds.",
+      "nameOrigin": "FICTIONAL",
+      "referenceIds": []
+    },
+    {
+      "id": "D-006",
+      "name": "Art Paper Club",
+      "category": "SERVICES_SPECIALTY",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Books, practical services and specialty finds.",
+      "nameOrigin": "FICTIONAL",
+      "referenceIds": []
+    },
+    {
+      "id": "B-007",
+      "name": "Marukame Udon",
+      "category": "FOOD_BEVERAGE",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Food, refreshments and a place to take a break.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": []
+    },
+    {
+      "id": "D-007",
+      "name": "Sukiya",
+      "category": "FOOD_BEVERAGE",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Food, refreshments and a place to take a break.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": []
+    },
+    {
+      "id": "B-008",
+      "name": "Laneige",
+      "category": "BEAUTY_WELLNESS",
+      "floorId": "G",
+      "status": "UNAVAILABLE",
+      "openingHours": "10:00 - 22:00",
+      "description": "Beauty, personal care and everyday wellbeing.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": []
+    },
+    {
+      "id": "D-008",
+      "name": "Oppo",
+      "category": "TECHNOLOGY",
+      "floorId": "G",
+      "status": "CLOSED",
+      "openingHours": "10:00 - 22:00",
+      "description": "Devices, audio and connected accessories.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": []
+    },
+    {
+      "id": "B-009",
+      "name": "Megane Prince",
+      "category": "JEWELRY_ACCESSORIES",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Jewelry, bags, eyewear and finishing touches.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [
+        "aeon-bt"
+      ]
+    },
+    {
+      "id": "D-009",
+      "name": "Kiehl's",
+      "category": "BEAUTY_WELLNESS",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Beauty, personal care and everyday wellbeing.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": []
+    },
+    {
+      "id": "B-010",
+      "name": "Green Parcel",
+      "category": "SERVICES_SPECIALTY",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Books, practical services and specialty finds.",
+      "nameOrigin": "FICTIONAL",
+      "referenceIds": []
+    },
+    {
+      "id": "D-010",
+      "name": "GoGi House",
+      "category": "FOOD_BEVERAGE",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Food, refreshments and a place to take a break.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": []
+    },
+    {
+      "id": "B-011",
+      "name": "Manwah",
+      "category": "FOOD_BEVERAGE",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Food, refreshments and a place to take a break.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": []
+    },
+    {
+      "id": "D-011",
+      "name": "Haidilao",
+      "category": "FOOD_BEVERAGE",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Food, refreshments and a place to take a break.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": []
+    },
+    {
+      "id": "B-012",
+      "name": "The Body Shop",
+      "category": "BEAUTY_WELLNESS",
+      "floorId": "G",
+      "status": "CLOSED",
+      "openingHours": "10:00 - 22:00",
+      "description": "Beauty, personal care and everyday wellbeing.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": []
+    },
+    {
+      "id": "D-012",
+      "name": "Vivo",
+      "category": "TECHNOLOGY",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Devices, audio and connected accessories.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": []
+    },
+    {
+      "id": "A-027",
+      "name": "iBasic",
+      "category": "FASHION_SPORTS",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Apparel, footwear and sports essentials.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [
+        "aeon-bt"
+      ]
+    },
+    {
+      "id": "A-028",
+      "name": "Fossil",
+      "category": "JEWELRY_ACCESSORIES",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Jewelry, bags, eyewear and finishing touches.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [
+        "aeon-tp"
+      ]
+    },
+    {
+      "id": "A-029",
+      "name": "L'Occitane",
+      "category": "BEAUTY_WELLNESS",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Beauty, personal care and everyday wellbeing.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": []
+    },
+    {
+      "id": "A-030",
+      "name": "Giordano",
+      "category": "FASHION_SPORTS",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Apparel, footwear and sports essentials.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [
+        "aeon-bt"
+      ]
+    },
+    {
+      "id": "A-031",
+      "name": "Daniel Wellington",
+      "category": "JEWELRY_ACCESSORIES",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Jewelry, bags, eyewear and finishing touches.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [
+        "aeon-tp"
+      ]
+    },
+    {
+      "id": "A-032",
+      "name": "Yves Rocher",
+      "category": "BEAUTY_WELLNESS",
+      "floorId": "G",
+      "status": "UNAVAILABLE",
+      "openingHours": "10:00 - 22:00",
+      "description": "Beauty, personal care and everyday wellbeing.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": []
+    },
+    {
+      "id": "A-033",
+      "name": "Tommy Hilfiger",
+      "category": "FASHION_SPORTS",
+      "floorId": "G",
+      "status": "CLOSED",
+      "openingHours": "10:00 - 22:00",
+      "description": "Apparel, footwear and sports essentials.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [
+        "aeon-bt"
+      ]
+    },
+    {
+      "id": "A-034",
+      "name": "Casio",
+      "category": "JEWELRY_ACCESSORIES",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Jewelry, bags, eyewear and finishing touches.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": []
+    },
+    {
+      "id": "A-035",
+      "name": "Nature Republic",
+      "category": "BEAUTY_WELLNESS",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Beauty, personal care and everyday wellbeing.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": []
+    },
+    {
+      "id": "A-036",
+      "name": "MLB",
+      "category": "FASHION_SPORTS",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Apparel, footwear and sports essentials.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [
+        "aeon-bt"
+      ]
+    },
+    {
+      "id": "A-037",
+      "name": "Samsonite",
+      "category": "JEWELRY_ACCESSORIES",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Jewelry, bags, eyewear and finishing touches.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [
+        "aeon-bt"
+      ]
+    },
+    {
+      "id": "A-038",
+      "name": "SkinFood",
+      "category": "BEAUTY_WELLNESS",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Beauty, personal care and everyday wellbeing.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": []
+    },
+    {
+      "id": "F-001",
+      "name": "Kichi-Kichi",
+      "category": "FOOD_BEVERAGE",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Food, refreshments and a place to take a break.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": []
+    },
+    {
+      "id": "F-002",
+      "name": "GUESS",
+      "category": "FASHION_SPORTS",
+      "floorId": "G",
+      "status": "CLOSED",
+      "openingHours": "10:00 - 22:00",
+      "description": "Apparel, footwear and sports essentials.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [
+        "aeon-bt"
+      ]
+    },
+    {
+      "id": "F-003",
+      "name": "Sumo Yakiniku",
+      "category": "FOOD_BEVERAGE",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Food, refreshments and a place to take a break.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": []
+    },
+    {
+      "id": "F-004",
+      "name": "Pizza 4P's",
+      "category": "FOOD_BEVERAGE",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Food, refreshments and a place to take a break.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": []
+    },
+    {
+      "id": "F-005",
+      "name": "Lacoste",
+      "category": "FASHION_SPORTS",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Apparel, footwear and sports essentials.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": []
+    },
+    {
+      "id": "F-006",
+      "name": "Pizza Hut",
+      "category": "FOOD_BEVERAGE",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Food, refreshments and a place to take a break.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": []
+    },
+    {
+      "id": "F-007",
+      "name": "Pepper Lunch",
+      "category": "FOOD_BEVERAGE",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Food, refreshments and a place to take a break.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": []
+    },
+    {
+      "id": "F-008",
+      "name": "Converse",
+      "category": "FASHION_SPORTS",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Apparel, footwear and sports essentials.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": []
+    },
+    {
+      "id": "F-009",
+      "name": "Bonchon",
+      "category": "FOOD_BEVERAGE",
+      "floorId": "G",
+      "status": "UNAVAILABLE",
+      "openingHours": "10:00 - 22:00",
+      "description": "Food, refreshments and a place to take a break.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [
+        "aeon-directory"
+      ]
+    },
+    {
+      "id": "F-010",
+      "name": "Boat Noodle",
+      "category": "FOOD_BEVERAGE",
+      "floorId": "G",
+      "status": "CLOSED",
+      "openingHours": "10:00 - 22:00",
+      "description": "Food, refreshments and a place to take a break.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [
+        "aeon-directory"
+      ]
+    },
+    {
+      "id": "F-011",
+      "name": "Vans",
+      "category": "FASHION_SPORTS",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Apparel, footwear and sports essentials.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": []
+    },
+    {
+      "id": "F-012",
+      "name": "ThaiExpress",
+      "category": "FOOD_BEVERAGE",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Food, refreshments and a place to take a break.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": []
+    },
+    {
+      "id": "D-013",
+      "name": "Belkin",
+      "category": "TECHNOLOGY",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Devices, audio and connected accessories.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": []
+    },
+    {
+      "id": "D-014",
+      "name": "Bảo Tín Mạnh Hải",
+      "category": "JEWELRY_ACCESSORIES",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Jewelry, bags, eyewear and finishing touches.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [
+        "aeon-tp",
+        "aeon-directory"
+      ]
+    },
+    {
+      "id": "D-015",
+      "name": "Puma",
+      "category": "FASHION_SPORTS",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Apparel, footwear and sports essentials.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": []
+    },
+    {
+      "id": "D-016",
+      "name": "Ugreen",
+      "category": "TECHNOLOGY",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Devices, audio and connected accessories.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": []
+    },
+    {
+      "id": "D-017",
+      "name": "Coach",
+      "category": "JEWELRY_ACCESSORIES",
+      "floorId": "G",
+      "status": "CLOSED",
+      "openingHours": "10:00 - 22:00",
+      "description": "Jewelry, bags, eyewear and finishing touches.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [
+        "aeon-tp"
+      ]
+    },
+    {
+      "id": "D-018",
+      "name": "Reebok",
+      "category": "FASHION_SPORTS",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Apparel, footwear and sports essentials.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": []
+    },
+    {
+      "id": "D-019",
+      "name": "Huy Thanh",
+      "category": "JEWELRY_ACCESSORIES",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Jewelry, bags, eyewear and finishing touches.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [
+        "aeon-tp"
+      ]
+    },
+    {
+      "id": "D-020",
+      "name": "Under Armour",
+      "category": "FASHION_SPORTS",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Apparel, footwear and sports essentials.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": []
+    },
+    {
+      "id": "D-021",
+      "name": "Decathlon",
+      "category": "FASHION_SPORTS",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Apparel, footwear and sports essentials.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": []
+    },
+    {
+      "id": "D-022",
+      "name": "Onitsuka Tiger",
+      "category": "FASHION_SPORTS",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Apparel, footwear and sports essentials.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": []
+    },
+    {
+      "id": "D-023",
+      "name": "Li-Ning",
+      "category": "FASHION_SPORTS",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Apparel, footwear and sports essentials.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": []
+    },
+    {
+      "id": "D-024",
+      "name": "361°",
+      "category": "FASHION_SPORTS",
+      "floorId": "G",
+      "status": "UNAVAILABLE",
+      "openingHours": "10:00 - 22:00",
+      "description": "Apparel, footwear and sports essentials.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": []
+    },
+    {
+      "id": "D-025",
+      "name": "ABC-MART",
+      "category": "FASHION_SPORTS",
+      "floorId": "G",
+      "status": "CLOSED",
+      "openingHours": "10:00 - 22:00",
+      "description": "Apparel, footwear and sports essentials.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [
+        "aeon-directory"
+      ]
+    },
+    {
+      "id": "D-026",
+      "name": "Aristino",
+      "category": "FASHION_SPORTS",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Apparel, footwear and sports essentials.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": []
+    },
+    {
+      "id": "D-027",
+      "name": "Ohui",
+      "category": "BEAUTY_WELLNESS",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Beauty, personal care and everyday wellbeing.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": []
+    },
+    {
+      "id": "D-028",
+      "name": "Belluni",
+      "category": "FASHION_SPORTS",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Apparel, footwear and sports essentials.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [
+        "aeon-directory"
+      ]
+    },
+    {
+      "id": "D-029",
+      "name": "Bala Bala",
+      "category": "FASHION_SPORTS",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Apparel, footwear and sports essentials.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [
+        "aeon-directory"
+      ]
+    },
+    {
+      "id": "D-030",
+      "name": "Sulwhasoo",
+      "category": "BEAUTY_WELLNESS",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Beauty, personal care and everyday wellbeing.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": []
+    },
+    {
+      "id": "D-031",
+      "name": "GAP",
+      "category": "FASHION_SPORTS",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Apparel, footwear and sports essentials.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": []
+    },
+    {
+      "id": "D-032",
+      "name": "Urban Revivo",
+      "category": "FASHION_SPORTS",
+      "floorId": "G",
+      "status": "CLOSED",
+      "openingHours": "10:00 - 22:00",
+      "description": "Apparel, footwear and sports essentials.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": []
+    },
+    {
+      "id": "D-033",
+      "name": "Face Wash Fox",
+      "category": "BEAUTY_WELLNESS",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Beauty, personal care and everyday wellbeing.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [
+        "aeon-bt"
+      ]
+    },
+    {
+      "id": "D-034",
+      "name": "Olive Atelier",
+      "category": "FASHION_SPORTS",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Apparel, footwear and sports essentials.",
+      "nameOrigin": "FICTIONAL",
+      "referenceIds": []
+    },
+    {
+      "id": "D-035",
+      "name": "Linen House",
+      "category": "FASHION_SPORTS",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Apparel, footwear and sports essentials.",
+      "nameOrigin": "FICTIONAL",
+      "referenceIds": []
+    },
+    {
+      "id": "D-036",
+      "name": "Olive Nail Atelier",
+      "category": "BEAUTY_WELLNESS",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Beauty, personal care and everyday wellbeing.",
+      "nameOrigin": "FICTIONAL",
+      "referenceIds": []
+    },
+    {
+      "id": "B-013",
+      "name": "CGV",
+      "category": "ENTERTAINMENT",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Play, hobbies and experiences for all ages.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": []
+    },
+    {
+      "id": "B-014",
+      "name": "Willow Studio",
+      "category": "FASHION_SPORTS",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Apparel, footwear and sports essentials.",
+      "nameOrigin": "FICTIONAL",
+      "referenceIds": []
+    },
+    {
+      "id": "B-015",
+      "name": "North Court Denim",
+      "category": "FASHION_SPORTS",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Apparel, footwear and sports essentials.",
+      "nameOrigin": "FICTIONAL",
+      "referenceIds": []
+    },
+    {
+      "id": "B-016",
+      "name": "Timezone",
+      "category": "ENTERTAINMENT",
+      "floorId": "G",
+      "status": "UNAVAILABLE",
+      "openingHours": "10:00 - 22:00",
+      "description": "Play, hobbies and experiences for all ages.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": []
+    },
+    {
+      "id": "B-017",
+      "name": "Komonoya",
+      "category": "HOME_LIFESTYLE",
+      "floorId": "G",
+      "status": "CLOSED",
+      "openingHours": "10:00 - 22:00",
+      "description": "Useful objects and thoughtful details for daily living.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": []
+    },
+    {
+      "id": "B-018",
+      "name": "Forme Active",
+      "category": "FASHION_SPORTS",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Apparel, footwear and sports essentials.",
+      "nameOrigin": "FICTIONAL",
+      "referenceIds": []
+    },
+    {
+      "id": "B-019",
+      "name": "Little Fern Kids",
+      "category": "FASHION_SPORTS",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Apparel, footwear and sports essentials.",
+      "nameOrigin": "FICTIONAL",
+      "referenceIds": []
+    },
+    {
+      "id": "B-020",
+      "name": "tiNiWorld",
+      "category": "ENTERTAINMENT",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Play, hobbies and experiences for all ages.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": []
+    },
+    {
+      "id": "B-021",
+      "name": "Home's Harmony",
+      "category": "HOME_LIFESTYLE",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Useful objects and thoughtful details for daily living.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": []
+    },
+    {
+      "id": "B-022",
+      "name": "Atelier Nâu",
+      "category": "FASHION_SPORTS",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Apparel, footwear and sports essentials.",
+      "nameOrigin": "FICTIONAL",
+      "referenceIds": []
+    },
+    {
+      "id": "B-023",
+      "name": "Everyday Cotton",
+      "category": "FASHION_SPORTS",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Apparel, footwear and sports essentials.",
+      "nameOrigin": "FICTIONAL",
+      "referenceIds": []
+    },
+    {
+      "id": "E-025",
+      "name": "MyKingdom",
+      "category": "ENTERTAINMENT",
+      "floorId": "G",
+      "status": "CLOSED",
+      "openingHours": "10:00 - 22:00",
+      "description": "Play, hobbies and experiences for all ages.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": []
+    },
+    {
+      "id": "E-026",
+      "name": "Petemo",
+      "category": "HOME_LIFESTYLE",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Useful objects and thoughtful details for daily living.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [
+        "aeon-bt"
+      ]
+    },
+    {
+      "id": "E-027",
+      "name": "AEON Bicycle",
+      "category": "HOME_LIFESTYLE",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Useful objects and thoughtful details for daily living.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [
+        "aeon-bt"
+      ]
+    },
+    {
+      "id": "E-028",
+      "name": "Zakka Living",
+      "category": "HOME_LIFESTYLE",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Useful objects and thoughtful details for daily living.",
+      "nameOrigin": "FICTIONAL",
+      "referenceIds": []
+    },
+    {
+      "id": "E-029",
+      "name": "LEGO",
+      "category": "ENTERTAINMENT",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Play, hobbies and experiences for all ages.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": []
+    },
+    {
+      "id": "E-030",
+      "name": "Fern & Form",
+      "category": "HOME_LIFESTYLE",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Useful objects and thoughtful details for daily living.",
+      "nameOrigin": "FICTIONAL",
+      "referenceIds": []
+    },
+    {
+      "id": "E-031",
+      "name": "Ivory Table",
+      "category": "HOME_LIFESTYLE",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Useful objects and thoughtful details for daily living.",
+      "nameOrigin": "FICTIONAL",
+      "referenceIds": []
+    },
+    {
+      "id": "E-032",
+      "name": "The Woven Room",
+      "category": "HOME_LIFESTYLE",
+      "floorId": "G",
+      "status": "UNAVAILABLE",
+      "openingHours": "10:00 - 22:00",
+      "description": "Useful objects and thoughtful details for daily living.",
+      "nameOrigin": "FICTIONAL",
+      "referenceIds": []
+    },
+    {
+      "id": "E-033",
+      "name": "Playtime",
+      "category": "ENTERTAINMENT",
+      "floorId": "G",
+      "status": "CLOSED",
+      "openingHours": "10:00 - 22:00",
+      "description": "Play, hobbies and experiences for all ages.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": []
+    },
+    {
+      "id": "E-034",
+      "name": "Moss Home",
+      "category": "HOME_LIFESTYLE",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Useful objects and thoughtful details for daily living.",
+      "nameOrigin": "FICTIONAL",
+      "referenceIds": []
+    },
+    {
+      "id": "E-035",
+      "name": "Paper Garden",
+      "category": "HOME_LIFESTYLE",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Useful objects and thoughtful details for daily living.",
+      "nameOrigin": "FICTIONAL",
+      "referenceIds": []
+    },
+    {
+      "id": "E-036",
+      "name": "Dream Games",
+      "category": "ENTERTAINMENT",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Play, hobbies and experiences for all ages.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": []
+    },
+    {
+      "id": "E-037",
+      "name": "Botanical Arcade",
+      "category": "ENTERTAINMENT",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Play, hobbies and experiences for all ages.",
+      "nameOrigin": "FICTIONAL",
+      "referenceIds": []
+    },
+    {
+      "id": "E-038",
+      "name": "Ippudo",
+      "category": "FOOD_BEVERAGE",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Food, refreshments and a place to take a break.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": []
+    },
+    {
+      "id": "E-039",
+      "name": "Chang Kang Kung",
+      "category": "FOOD_BEVERAGE",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Food, refreshments and a place to take a break.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": []
+    },
+    {
+      "id": "E-040",
+      "name": "Hotpot Story",
+      "category": "FOOD_BEVERAGE",
+      "floorId": "G",
+      "status": "CLOSED",
+      "openingHours": "10:00 - 22:00",
+      "description": "Food, refreshments and a place to take a break.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": []
+    },
+    {
+      "id": "E-041",
+      "name": "Verdant Tea Bar",
+      "category": "FOOD_BEVERAGE",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Food, refreshments and a place to take a break.",
+      "nameOrigin": "FICTIONAL",
+      "referenceIds": []
+    },
+    {
+      "id": "E-042",
+      "name": "Garden Gelato",
+      "category": "FOOD_BEVERAGE",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Food, refreshments and a place to take a break.",
+      "nameOrigin": "FICTIONAL",
+      "referenceIds": []
+    },
+    {
+      "id": "E-043",
+      "name": "Lotus Bowl",
+      "category": "FOOD_BEVERAGE",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Food, refreshments and a place to take a break.",
+      "nameOrigin": "FICTIONAL",
+      "referenceIds": []
+    },
+    {
+      "id": "E-044",
+      "name": "Sage Wellness",
+      "category": "BEAUTY_WELLNESS",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Beauty, personal care and everyday wellbeing.",
+      "nameOrigin": "FICTIONAL",
+      "referenceIds": []
+    },
+    {
+      "id": "F-013",
+      "name": "Starbucks",
+      "category": "FOOD_BEVERAGE",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Food, refreshments and a place to take a break.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [
+        "aeon-bt",
+        "aeon-tp"
+      ]
+    },
+    {
+      "id": "F-014",
+      "name": "Highlands Coffee",
+      "category": "FOOD_BEVERAGE",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Food, refreshments and a place to take a break.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [
+        "aeon-bt"
+      ]
+    },
+    {
+      "id": "F-015",
+      "name": "Phúc Long",
+      "category": "FOOD_BEVERAGE",
+      "floorId": "G",
+      "status": "UNAVAILABLE",
+      "openingHours": "10:00 - 22:00",
+      "description": "Food, refreshments and a place to take a break.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [
+        "aeon-bt"
+      ]
+    },
+    {
+      "id": "F-016",
+      "name": "McDonald's",
+      "category": "FOOD_BEVERAGE",
+      "floorId": "G",
+      "status": "CLOSED",
+      "openingHours": "10:00 - 22:00",
+      "description": "Food, refreshments and a place to take a break.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [
+        "aeon-bt",
+        "aeon-tp"
+      ]
+    },
+    {
+      "id": "F-017",
+      "name": "KFC",
+      "category": "FOOD_BEVERAGE",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Food, refreshments and a place to take a break.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [
+        "aeon-bt",
+        "aeon-tp"
+      ]
+    },
+    {
+      "id": "F-018",
+      "name": "Texas Chicken",
+      "category": "FOOD_BEVERAGE",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Food, refreshments and a place to take a break.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [
+        "aeon-tp"
+      ]
+    },
+    {
+      "id": "F-019",
+      "name": "BreadTalk",
+      "category": "FOOD_BEVERAGE",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Food, refreshments and a place to take a break.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [
+        "aeon-bt",
+        "aeon-tp",
+        "aeon-directory"
+      ]
+    },
+    {
+      "id": "F-020",
+      "name": "KOI Thé",
+      "category": "FOOD_BEVERAGE",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Food, refreshments and a place to take a break.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [
+        "aeon-tp"
+      ]
+    },
+    {
+      "id": "C-001",
+      "name": "Shuyi",
+      "category": "FOOD_BEVERAGE",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Food, refreshments and a place to take a break.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [
+        "aeon-tp"
+      ]
+    },
+    {
+      "id": "C-002",
+      "name": "Yamazaki",
+      "category": "FOOD_BEVERAGE",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Food, refreshments and a place to take a break.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [
+        "aeon-tp"
+      ]
+    },
+    {
+      "id": "C-003",
+      "name": "Chateraise",
+      "category": "FOOD_BEVERAGE",
+      "floorId": "G",
+      "status": "CLOSED",
+      "openingHours": "10:00 - 22:00",
+      "description": "Food, refreshments and a place to take a break.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [
+        "aeon-bt"
+      ]
+    },
+    {
+      "id": "C-004",
+      "name": "The Coffee House",
+      "category": "FOOD_BEVERAGE",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Food, refreshments and a place to take a break.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": []
+    },
+    {
+      "id": "C-005",
+      "name": "Trung Nguyên Legend",
+      "category": "FOOD_BEVERAGE",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Food, refreshments and a place to take a break.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": []
+    },
+    {
+      "id": "C-006",
+      "name": "Gong Cha",
+      "category": "FOOD_BEVERAGE",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Food, refreshments and a place to take a break.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": []
+    },
+    {
+      "id": "C-007",
+      "name": "Tocotoco",
+      "category": "FOOD_BEVERAGE",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Food, refreshments and a place to take a break.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": []
+    },
+    {
+      "id": "C-008",
+      "name": "Ding Tea",
+      "category": "FOOD_BEVERAGE",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Food, refreshments and a place to take a break.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": []
+    },
+    {
+      "id": "A-039",
+      "name": "The Alley",
+      "category": "FOOD_BEVERAGE",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Food, refreshments and a place to take a break.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": []
+    },
+    {
+      "id": "E-045",
+      "name": "Cheese Coffee",
+      "category": "FOOD_BEVERAGE",
+      "floorId": "G",
+      "status": "UNAVAILABLE",
+      "openingHours": "10:00 - 22:00",
+      "description": "Food, refreshments and a place to take a break.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": []
+    },
+    {
+      "id": "A-040",
+      "name": "PNJ",
+      "category": "JEWELRY_ACCESSORIES",
+      "floorId": "G",
+      "status": "CLOSED",
+      "openingHours": "10:00 - 22:00",
+      "description": "Jewelry, bags, eyewear and finishing touches.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [
+        "aeon-bt",
+        "aeon-tp"
+      ]
+    },
+    {
+      "id": "E-046",
+      "name": "Pandora",
+      "category": "JEWELRY_ACCESSORIES",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Jewelry, bags, eyewear and finishing touches.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [
+        "aeon-bt",
+        "aeon-tp"
+      ]
+    },
+    {
+      "id": "A-041",
+      "name": "Samsung",
+      "category": "TECHNOLOGY",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Devices, audio and connected accessories.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": []
+    },
+    {
+      "id": "E-047",
+      "name": "Xiaomi",
+      "category": "TECHNOLOGY",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Devices, audio and connected accessories.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [
+        "aeon-bt"
+      ]
+    },
+    {
+      "id": "A-042",
+      "name": "Paris Baguette",
+      "category": "FOOD_BEVERAGE",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Food, refreshments and a place to take a break.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": []
+    },
+    {
+      "id": "E-048",
+      "name": "TOUS les JOURS",
+      "category": "FOOD_BEVERAGE",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Food, refreshments and a place to take a break.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": []
+    },
+    {
+      "id": "C-009",
+      "name": "Dairy Queen",
+      "category": "FOOD_BEVERAGE",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Food, refreshments and a place to take a break.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": []
+    },
+    {
+      "id": "C-010",
+      "name": "ALDO",
+      "category": "JEWELRY_ACCESSORIES",
+      "floorId": "G",
+      "status": "CLOSED",
+      "openingHours": "10:00 - 22:00",
+      "description": "Jewelry, bags, eyewear and finishing touches.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": [
+        "aeon-bt",
+        "aeon-tp",
+        "aeon-directory"
+      ]
+    },
+    {
+      "id": "C-011",
+      "name": "Sony",
+      "category": "TECHNOLOGY",
+      "floorId": "G",
+      "status": "OPEN",
+      "openingHours": "10:00 - 22:00",
+      "description": "Devices, audio and connected accessories.",
+      "nameOrigin": "REAL_BRAND",
+      "referenceIds": []
+    }
+  ]
+}

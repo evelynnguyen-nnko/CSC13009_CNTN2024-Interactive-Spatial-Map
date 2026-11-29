@@ -18,6 +18,10 @@ Giữ project native hiện tại, một MainActivity; không thêm framework ho
 
 Geometry rectangle có x/y/width/height; polygon có vertices [[x,y],...], không lặp điểm cuối. Chỉ một geometry gốc; bounds được suy ra. Đơn vị world trừu tượng, gốc trên trái, X sang phải/Y xuống dưới. Frontage có segment hai điểm trên biên và accessPoint ngay ngoài cửa trong walkway. Kiosk nằm trên corridor nhưng không chắn phần đường còn lại.
 
+Revision 3: world 3000×2000; 178 rectangle và hai anchor chữ L (6 đỉnh) ôm sảnh vào. Hit-test dùng bounds cho rectangle, point-in-polygon cho anchor chữ L; không dùng bounding box thay shape lõm. `labelPoint/labelRadius/statusPoint` tính trước offline. Store ID giữ nguyên; zoneId là thuộc tính vị trí riêng, không suy ra từ tiền tố ID.
+
+`tools/tenant_catalog.json` là input tenant giữ nguyên ID/tên/category/trạng thái; `tools/floor_plan.py` chỉ định từng block và chiều rộng/depth của từng hàng gian. Không dùng Voronoi, random seed hoặc quota diện tích. Shapely chỉ ghép/kiểm tra các hình đã định và xuất vertices cố định. Android không chạy boolean/GIS. Public polygon được phân rã không có hole; ghép các subpath vào một Path cache để vẽ nền lối đi, không tạo các Views riêng.
+
 ## Tọa độ và gesture (Phase 2)
 
 `screen = world * scale + translation`; `world = (screen - translation) / scale`, dùng tọa độ local của MapView.
@@ -33,4 +37,4 @@ Resize tính lại fit, giữ tâm world và hệ số zoom tương đối nếu
 
 ## Kiểm tra dữ liệu (Phase 1)
 
-Offline Python kiểm tra schema/count/reference/bounds/simple polygon/overlap/frontage. Flood-fill corridor trừ kiosk theo ô 10 world units chứng minh kết nối ở độ phân giải đó; không phải chứng nhận kiến trúc/tiếp cận xe lăn. Xem preview thủ công để đánh giá độ rộng lối đi và bố cục. Không xây graph routing trong app.
+Offline Python/Shapely kiểm tra schema/count/reference/bounds/simple polygon/overlap/frontage và phủ kín mặt bằng, bắt khoảng vát bỏ trống. Public Paths đã trừ garden/bàn ghế; flood-fill tiếp tục trừ kiosk theo ô 10 world units. Với cửa ở cạnh chéo, kiểm tra đoạn nối nhìn thấy trong public space tới ô grid gần nhất. Đây không phải chứng nhận kiến trúc/tiếp cận xe lăn. Không xây graph routing trong app.
