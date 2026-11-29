@@ -38,7 +38,7 @@ Reset và Locate dùng ValueAnimator 300ms, hủy khi gesture mới bắt đầu
 - `model/MapShape`, `Store`, `MallData`: dữ liệu immutable; rectangle bounds và ray casting có kiểm tra cạnh cho polygon lõm.
 - `map/Viewport`, `HitTester`: pure Java, không phụ thuộc Android; phép biến đổi, clamp và tìm store theo shape.
 - `map/MallMapView`: một Canvas, GestureDetector + ScaleGestureDetector, animation Reset; không tạo View riêng cho gian hàng.
-- `map/MapRenderer`: cache Paths, Paints, RectF, FontMetrics, màu và dòng nhãn; cull gian ngoài viewport, tăng chi tiết nhãn theo mức zoom. Rectangle dùng clipRect; các polygon của mẫu dùng clipPath theo shape thật.
+- `map/MapRenderer`: cache Paths, Paints, RectF, FontMetrics, màu và dòng nhãn; cull gian ngoài viewport, tăng chi tiết nhãn theo mức zoom. Nhãn/logo dùng clipRect theo bounds và được đặt trong hình tròn nội tiếp của shape; không dùng clipPath cho text vì gây native crash libhwui trên emulator API 35 (Phase 4).
 - `state/MapState`, `MapViewModel`: selection/favorites là overlay ID, không ghi đè OPEN/CLOSED/UNAVAILABLE. Activity mới nối lại scene/UI snapshot/viewport khi xoay; không giữ View/Activity trong ViewModel.
 
 Biên chung được giải quyết bằng thứ tự ID ổn định. Tolerance chỉ 1e-6 world unit cho sai số số học, không mở rộng vùng chạm sang gian lân cận. Pinch có bước clamp nên focal có thể dịch ở biên hoặc khi một trục nhỏ hơn viewport; đây là ràng buộc giữ bản đồ trong màn hình.

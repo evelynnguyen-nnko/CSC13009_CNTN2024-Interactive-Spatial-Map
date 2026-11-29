@@ -26,6 +26,8 @@ Phase 2 có test Java cho phép biến đổi/hit-test/clamp và test Android; P
 
 ## Kết quả đã chạy 29/11/2026
 
+- **Phase 5 (cuối):** build sạch + 28 Java unit tests + 15 Android tests PASS (thêm CLOSED/UNAVAILABLE select và chu trình lặp pan/pinch/tap/filter/reset); validators PASS. [Audit đối chiếu đề](final-audit.md), [log](testing/phase-5-android.txt). Video và một phần nhật ký AI do sinh viên hoàn thiện.
+
 - **Phase 3 hiện tại:** build + 24 Java unit tests + 11 Android tests PASS; lint 0 errors/7 warnings. Search/filter/empty/clear, native Legend, saved Locate/Remove, sheet và rotate/IME đã kiểm tra. [Biên bản và giới hạn](phase-3-verification.md), [log](testing/phase-3-android.txt). Dừng review trước Phase 4; chưa có video/điện thoại thật/FPS.
 - **Checkpoint revision 4 Katy Mills:** validator + 10 Python tests + build + 14 Java unit tests + 6 Android tests PASS. Giữ catalog/palette; 180/180 label points hit đúng, các cửa cùng mạng public. [Review](floor-plan-review-notes.md), [log Android](testing/katy-layout-android.txt). Phase 3 không sửa geometry/assets.
 - Preview/ảnh và các bản nháp nằm trong `artifacts/` được Git bỏ qua. Phần dưới ghi lại các mốc trước khi đổi layout.

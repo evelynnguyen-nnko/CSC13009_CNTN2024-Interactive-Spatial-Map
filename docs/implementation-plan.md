@@ -9,7 +9,7 @@
 | 2 | Một Canvas; fit/pan/pinch/tap/Reset; test coordinate/hit-test | Hoàn thành; đã kiểm tra lại với revision 4 |
 | 3 | Shared state, sheet, favorites, search/filter/Legend, rotation | Hoàn thành; build + 24 unit tests + 11 Android tests PASS, dừng review |
 | 4 | Typography, Lucide icon, logo local, nhãn theo zoom, landscape, selection/hover; regression | Hoàn thành; build + 28 unit + 13 Android tests PASS, dừng review |
-| 5 | Audit đề, build/test, README/AI log; sinh viên làm video | Chưa làm |
+| 5 | Audit đề, build/test, README/AI log; sinh viên làm video | Hoàn thành phần agent; 15 Android + 28 unit PASS, xem [final audit](final-audit.md). Còn video và nhật ký AI từ cuộc trò chuyện khác |
 
 Sau Phase 3, sinh viên yêu cầu gom tenant thành cụm chức năng trên đúng 180 ranh gian cũ. Đã sửa cách gán trong `tools/retail_clusters.py`, giữ geometry và A–F; điều chỉnh này được commit cùng Phase 4. Xem [Phase 4 verification](phase-4-verification.md).
 

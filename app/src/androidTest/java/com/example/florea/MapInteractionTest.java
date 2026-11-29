@@ -169,6 +169,36 @@ public class MapInteractionTest {
         awaitFit(); assertSelected("A-033");
     }
 
+    @Test public void unavailableAndClosedStoresCanBeSelectedAndDeselectedWithoutChangingStatus() {
+        String[] ids = {"A-002", "A-003"};
+        Store.Status[] expected = {Store.Status.UNAVAILABLE, Store.Status.CLOSED};
+        for (int i = 0; i < ids.length; i++) {
+            tapStore(ids[i]); assertSelected(ids[i]);
+            scenario.onActivity(a -> assertNotNull(ui(a).selectedId));
+            tapStore(ids[i]); assertSelected(null);
+            int index = i;
+            scenario.onActivity(a -> assertEquals(expected[index], map(a).getMapData().storesById.get(ids[index]).status));
+        }
+    }
+
+    @Test public void repeatedPanPinchTapFilterResetCyclesStayConsistent() {
+        for (int cycle = 0; cycle < 4; cycle++) {
+            pinch(false); drag(-60, -30);
+            tapStore("A-033");
+            category("FOOD_BEVERAGE");
+            clickView(R.id.clear_filters);
+            drag(60, 30);
+            clickView(R.id.reset_view); awaitFit();
+            scenario.onActivity(a -> {
+                assertEquals(180, map(a).getMapData().stores.size());
+                assertEquals(180, ui(a).results.size());
+                assertEquals(ui(a).selectedId, map(a).getSelectedId());
+                assertTrue(map(a).getViewport().isAtFit());
+            });
+        }
+        scenario.onActivity(a -> assertTrue(ui(a).favoriteIds.isEmpty()));
+    }
+
     @Test public void pointerTransitionPansWithoutJumpAndNewGestureCancelsReset() {
         pinch(true);
         assertSelected(null);
