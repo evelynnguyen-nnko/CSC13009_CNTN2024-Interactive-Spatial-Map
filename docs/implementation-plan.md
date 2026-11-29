@@ -8,8 +8,10 @@
 | 1 | 180 stores, floor plan, validator, preview từ cùng JSON | Hoàn thành; sinh viên chốt revision 4 và phân khu địa lý, yêu cầu commit |
 | 2 | Một Canvas; fit/pan/pinch/tap/Reset; test coordinate/hit-test | Hoàn thành; đã kiểm tra lại với revision 4 |
 | 3 | Shared state, sheet, favorites, search/filter/Legend, rotation | Hoàn thành; build + 24 unit tests + 11 Android tests PASS, dừng review |
-| 4 | Botanical styling, nhãn/icon, landscape; regression | Chưa làm |
+| 4 | Typography, Lucide icon, logo local, nhãn theo zoom, landscape, selection/hover; regression | Hoàn thành; build + 28 unit + 13 Android tests PASS, dừng review |
 | 5 | Audit đề, build/test, README/AI log; sinh viên làm video | Chưa làm |
+
+Sau Phase 3, sinh viên yêu cầu gom tenant thành cụm chức năng trên đúng 180 ranh gian cũ. Đã sửa cách gán trong `tools/retail_clusters.py`, giữ geometry và A–F; điều chỉnh này được commit cùng Phase 4. Xem [Phase 4 verification](phase-4-verification.md).
 
 ## Những lựa chọn đang áp dụng
 

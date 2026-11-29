@@ -10,10 +10,12 @@ import android.view.ViewGroup;
 import android.view.inputmethod.EditorInfo;
 import android.widget.EditText;
 import android.widget.ImageButton;
+import android.widget.ImageView;
 import android.widget.TextView;
 import androidx.activity.EdgeToEdge;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.coordinatorlayout.widget.CoordinatorLayout;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
@@ -66,7 +68,8 @@ public class MainActivity extends AppCompatActivity {
         state = new ViewModelProvider(this).get(MapViewModel.class);
         setupInsets(); setupSheet(); setupActions();
         state.getData().observe(this, scene -> {
-            data = scene; map.setScene(scene, state.getViewport(scene)); adapter.setData(scene); buildCategories();
+            data = scene; map.setScene(scene, state.getViewport(scene), state.getBrandAssets());
+            adapter.setData(scene, state.getBrandAssets()); buildCategories();
             for (int id : new int[]{R.id.search_input, R.id.saved_button, R.id.reset_view, R.id.legend_button})
                 findViewById(id).setEnabled(true);
         });
@@ -124,17 +127,30 @@ public class MainActivity extends AppCompatActivity {
             @Override public void onSlide(@NonNull View bottomSheet, float offset) { syncMapHeight(); }
         });
         body.post(this::resizeSheet);
+        // After all Coordinator/IME layout offsets, give a queued camera action
+        // one final opportunity. This does not schedule continuous redraws.
+        body.getViewTreeObserver().addOnPreDrawListener(() -> {
+            MapState.Snapshot snapshot = state.getUi().getValue();
+            if (snapshot != null && snapshot.locateTargetId != null) {
+                if (imeVisible) hideKeyboard();
+                performPendingLocate();
+            }
+            return true;
+        });
     }
 
     private void resizeSheet() {
         if (isDestroyed()) return;
         int height = body.getHeight(); if (height <= 0) return;
         sheetReady = false; requestedExpanded = null;
-        boolean landscape = getResources().getConfiguration().orientation == Configuration.ORIENTATION_LANDSCAPE;
+        boolean landscape = isLandscape();
         int peek = Math.max(1, Math.min(dp(landscape ? 88 : 96), Math.round(height * .4f)));
-        int expandedHeight = Math.max(peek, Math.round(height * .58f));
+        int expandedHeight = Math.max(peek, Math.round(height * (landscape ? .96f : .55f)));
         ViewGroup.LayoutParams params = sheet.getLayoutParams();
-        if (params.height != expandedHeight) { params.height = expandedHeight; sheet.setLayoutParams(params); }
+        int panelWidth = landscape ? Math.min(dp(304), Math.round(body.getWidth() * .4f)) : body.getWidth();
+        if (params.height != expandedHeight || params.width != panelWidth) {
+            params.height = expandedHeight; params.width = panelWidth; sheet.setLayoutParams(params);
+        }
         behavior.setPeekHeight(peek);
         sheet.post(() -> {
             if (isDestroyed()) return;
@@ -144,10 +160,17 @@ public class MainActivity extends AppCompatActivity {
 
     private void syncMapHeight() {
         if (isDestroyed()) return;
-        int height = Math.max(1, Math.min(body.getHeight(), sheet.getTop()));
+        int height = expectedMapHeight(), width = expectedMapWidth();
         ViewGroup.LayoutParams params = map.getLayoutParams();
-        if (params.height != height) { params.height = height; map.setLayoutParams(params); }
+        if (params.height != height || params.width != width) {
+            params.height = height; params.width = width; map.setLayoutParams(params);
+        }
     }
+
+    private boolean isLandscape() { return getResources().getConfiguration().orientation == Configuration.ORIENTATION_LANDSCAPE; }
+    private int expectedMapHeight() { return Math.max(1, isLandscape() ? body.getHeight() : Math.min(body.getHeight(), sheet.getTop())); }
+    private int expectedMapWidth() { return Math.max(1, isLandscape() ? body.getWidth() - sheet.getLayoutParams().width - dp(12) : body.getWidth()); }
+    private boolean mapBoundsReady() { return map.getHeight() == expectedMapHeight() && map.getWidth() == expectedMapWidth(); }
 
     private void applySheetState(MapState.Snapshot snapshot) {
         if (!sheetReady || snapshot == null) return;
@@ -196,6 +219,7 @@ public class MainActivity extends AppCompatActivity {
     private void addChip(ChipGroup group, String id, String label) {
         Chip chip = new Chip(this); chip.setId(View.generateViewId()); chip.setTag(id); chip.setText(label);
         chip.setCheckable(true); chip.setCheckedIconVisible(false); chip.setEnsureMinTouchTargetSize(true);
+        chip.setChipCornerRadius(dp(10)); chip.setChipStrokeWidth(dp(.5f));
         chip.setTextSize(12);
         int forest = getColor(R.color.forest_green), paper = getColor(R.color.ivory_paper);
         chip.setChipBackgroundColor(new ColorStateList(new int[][]{new int[]{android.R.attr.state_checked}, new int[]{}},
@@ -233,12 +257,15 @@ public class MainActivity extends AppCompatActivity {
         map.setPresentation(snapshot.selectedId, snapshot.favoriteIds, snapshot.matchingIds);
         Store selected = data.storesById.get(snapshot.selectedId);
         boolean details = snapshot.mode == MapState.SheetMode.DETAILS && selected != null;
+        ImageView logo = findViewById(R.id.sheet_logo);
+        android.graphics.Bitmap bitmap = details ? state.getBrandAssets().get(selected.id) : null;
+        logo.setImageBitmap(bitmap); logo.setVisibility(bitmap == null ? View.GONE : View.VISIBLE);
         favorite.setVisibility(details ? View.VISIBLE : View.GONE);
-        findViewById(R.id.close_sheet).setVisibility(details || snapshot.mode == MapState.SheetMode.SAVED ? View.VISIBLE : View.GONE);
+        findViewById(R.id.close_sheet).setVisibility((details && snapshot.expanded) || snapshot.mode == MapState.SheetMode.SAVED ? View.VISIBLE : View.GONE);
         if (details) {
             summary.setText(selected.name);
-            subtitle.setText(getString(R.string.row_meta, data.categories.get(selected.categoryId).name,
-                    selected.id, SheetAdapter.statusText(this, selected)));
+            subtitle.setText(getString(R.string.row_meta, selected.id, SheetAdapter.statusText(this, selected),
+                    data.categories.get(selected.categoryId).name));
             boolean isSaved = snapshot.favoriteIds.contains(selected.id);
             favorite.setImageResource(isSaved ? R.drawable.ic_heart_filled : R.drawable.ic_heart_outline);
             favorite.setSelected(isSaved);
@@ -248,7 +275,7 @@ public class MainActivity extends AppCompatActivity {
         } else if (snapshot.mode == MapState.SheetMode.RESULTS) {
             summary.setText(getResources().getQuantityString(R.plurals.result_title, snapshot.results.size(), snapshot.results.size())); subtitle.setText(R.string.result_hint);
         } else { summary.setText(R.string.explore_title); subtitle.setText(R.string.explore_subtitle); }
-        expand.setRotation(snapshot.expanded ? 0 : 180);
+        expand.setRotation(snapshot.expanded ? 180 : 0);
         expand.setContentDescription(getString(snapshot.expanded ? R.string.collapse_panel : R.string.expand_panel));
         if (adapter.submit(snapshot)) list.scrollToPosition(0);
         applySheetState(snapshot); performPendingLocate();
@@ -264,12 +291,12 @@ public class MainActivity extends AppCompatActivity {
         MapState.Snapshot snapshot = state.getUi().getValue();
         if (snapshot == null || snapshot.locateTargetId == null || !sheetReady || imeVisible
                 || map.getWidth() <= 0 || map.getHeight() <= 0
-                || behavior.getState() != BottomSheetBehavior.STATE_COLLAPSED || map.getHeight() != sheet.getTop()) return;
+                || behavior.getState() != BottomSheetBehavior.STATE_COLLAPSED || !mapBoundsReady()) return;
         String id = snapshot.locateTargetId;
         map.post(() -> {
             MapState.Snapshot current = state.getUi().getValue();
             if (!isDestroyed() && current != null && Objects.equals(current.locateTargetId, id) && !imeVisible
-                    && behavior.getState() == BottomSheetBehavior.STATE_COLLAPSED && map.getHeight() == sheet.getTop()) {
+                    && behavior.getState() == BottomSheetBehavior.STATE_COLLAPSED && mapBoundsReady()) {
                 map.locateStore(id); state.consumeLocate(id);
             }
         });

@@ -1,3 +1,4 @@
 <resources>
     <dimen name="map_padding">16dp</dimen>
+    <dimen name="sheet_header_height">76dp</dimen>
 </resources>

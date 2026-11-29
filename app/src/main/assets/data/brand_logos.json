@@ -1,0 +1,2099 @@
+{
+  "schemaVersion": 1,
+  "retrievedOn": "2026-11-29",
+  "logos": [
+    {
+      "storeId": "A-001",
+      "name": "UNIQLO",
+      "asset": "brand_logos/a_001.png",
+      "width": 256,
+      "height": 255,
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/9/92/UNIQLO_logo.svg",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:UNIQLO_logo.svg",
+      "license": "Public domain",
+      "sourceSha256": "b9b11c1cea9f9eee79d8a7c815558c4133f2307aef1face5ff9539f85b884611",
+      "sha256": "8a910622a02b929ba76586a6254757b4716f048efb5db03b6e890d7171638f41",
+      "bytes": 9998,
+      "transforms": [
+        "SVG rasterized with alpha; aspect ratio retained"
+      ]
+    },
+    {
+      "storeId": "A-002",
+      "name": "PEDRO",
+      "asset": "brand_logos/a_002.png",
+      "width": 192,
+      "height": 42,
+      "sourceUrl": "https://aeonmall-review-rikkei.cdn.vccloud.vn/public/wp/15/tenants/dI6tmsbEfKkQvz2DOw81GbqzCIYTp1ItntLyUtMn.png",
+      "sourcePage": "https://www.aeonmall-binhtan.com.vn/danh-muc-cua-hang/pedro",
+      "license": "Brand trademark; no open artwork license asserted",
+      "sourceSha256": "152b1aab22304c15f9ad0b959bfce3952c334c697a14178168645234fac30215",
+      "sha256": "f0c6c72db533525ec53dfe047d3a6a1a7b5ed23eb6450521a02c04536ce780f2",
+      "bytes": 4660,
+      "transforms": [
+        "Edge-connected near-white directory matte made transparent; enclosed whites preserved"
+      ]
+    },
+    {
+      "storeId": "A-003",
+      "name": "Watsons",
+      "asset": "brand_logos/a_003.png",
+      "width": 192,
+      "height": 45,
+      "sourceUrl": "https://www.aeonmall-binhtan.com.vn/wp-content/uploads/2021/12/79972e98221ee940b00f.jpg",
+      "sourcePage": "https://www.aeonmall-binhtan.com.vn/danh-muc-cua-hang/watsons",
+      "license": "Brand trademark; no open artwork license asserted",
+      "sourceSha256": "ec4da741b60ccbb6c134030174f68a79af8ff0104f82dcce22b6a3bd9ea5a002",
+      "sha256": "736ed6c3d4a062d0b1389c8f82edddc33db7e6314f0b7b10d5e7939eaf491dcb",
+      "bytes": 8886,
+      "transforms": [
+        "Edge-connected near-white directory matte made transparent; enclosed whites preserved"
+      ]
+    },
+    {
+      "storeId": "A-004",
+      "name": "MINISO",
+      "asset": "brand_logos/a_004.png",
+      "width": 156,
+      "height": 192,
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/4/46/Miniso_logo.svg",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Miniso_logo.svg",
+      "license": "Public domain",
+      "sourceSha256": "58364d08c0a15eaa3ad2a1df9871c0ab0b39b33ea884a0ab9d6a6b3a20b4d75e",
+      "sha256": "17bdab80adaf3e9ed9a35e4ac6589a53794497338a12c2b9add4f9a52974ea7e",
+      "bytes": 16014,
+      "transforms": [
+        "SVG rasterized with alpha; aspect ratio retained"
+      ]
+    },
+    {
+      "storeId": "A-005",
+      "name": "Mango",
+      "asset": "brand_logos/a_005.png",
+      "width": 192,
+      "height": 49,
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/1/10/Mango_Logo.svg",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Mango_Logo.svg",
+      "license": "Public domain",
+      "sourceSha256": "fccaf7d29ee52ae94fcb2257b24a4ceeb796c7f1fae434e36f43e7fd7fa4ca37",
+      "sha256": "376f8f18c8ebe3b72dfec8dcaf954c9484c7027058a116f4fc0164ec542c8931",
+      "bytes": 6917,
+      "transforms": [
+        "SVG rasterized with alpha; aspect ratio retained"
+      ]
+    },
+    {
+      "storeId": "A-006",
+      "name": "Levi's",
+      "asset": "brand_logos/a_006.png",
+      "width": 95,
+      "height": 192,
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/3/34/Levis-logo.svg",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Levis-logo.svg",
+      "license": "Public domain",
+      "sourceSha256": "00ebc35b799c2593e61d3cc424c1c4765b9a27cda583a22445b6c2007d8b03d8",
+      "sha256": "5a29f065c2232549cbd4b82e650b1aec672aefb40632e60c303c48e06827cf24",
+      "bytes": 9872,
+      "transforms": [
+        "SVG rasterized with alpha; aspect ratio retained"
+      ]
+    },
+    {
+      "storeId": "A-007",
+      "name": "Charles & Keith",
+      "asset": "brand_logos/a_007.png",
+      "width": 192,
+      "height": 21,
+      "sourceUrl": "https://www.aeonmall-binhtan.com.vn/wp-content/uploads/2022/05/ck_logo.png",
+      "sourcePage": "https://www.aeonmall-binhtan.com.vn/danh-muc-cua-hang/charles-keith",
+      "license": "Brand trademark; no open artwork license asserted",
+      "sourceSha256": "2c401d41d7f649d2d28d15b6f015e747a911db6298d1f6b74bd3afb95f66b80e",
+      "sha256": "1bfbf62bf4c772fdd8a5f35ba2c8ae808da5ffb86f815fbaf0cd9442480d9ab7",
+      "bytes": 4156,
+      "transforms": [
+        "Edge-connected near-white directory matte made transparent; enclosed whites preserved"
+      ]
+    },
+    {
+      "storeId": "A-008",
+      "name": "Guardian",
+      "asset": "brand_logos/a_008.png",
+      "width": 192,
+      "height": 71,
+      "sourceUrl": "https://aeonmall-review-rikkei.cdn.vccloud.vn/public/wp/16/tenants/hUKjLXanPPDXY50aQoZdRKChAFMyEn16eo8MyAaW.jpg",
+      "sourcePage": "https://aeonmall-tanphuceladon.com.vn/danh-muc-cua-hang/784",
+      "license": "Brand trademark; no open artwork license asserted",
+      "sourceSha256": "1ebe5c49d45b10e446e23ddad9f70fe044d4792feb995610103d447ef6eba6db",
+      "sha256": "8dc21a8838912c9a8729545c0235e5c468a7f0b0e096e170d43a744dcda70b5f",
+      "bytes": 9022,
+      "transforms": [
+        "Edge-connected near-white directory matte made transparent; enclosed whites preserved"
+      ]
+    },
+    {
+      "storeId": "A-009",
+      "name": "Daiso",
+      "asset": null,
+      "reason": "No verified individual logo found in the consulted sources; use brand name"
+    },
+    {
+      "storeId": "A-010",
+      "name": "Routine",
+      "asset": "brand_logos/a_010.png",
+      "width": 192,
+      "height": 55,
+      "sourceUrl": "https://www.aeonmall-binhtan.com.vn/wp-content/uploads/2019/06/logo-routine.png",
+      "sourcePage": "https://www.aeonmall-binhtan.com.vn/danh-muc-cua-hang/routine",
+      "license": "Brand trademark; no open artwork license asserted",
+      "sourceSha256": "a4be32611b0d8d4f05bed60dea92be3f9ded0524899f3b32207c932d5046377b",
+      "sha256": "0feb85608d1cd038074d9c1772691b9d58a90a1858abfab752eb30feb9129f1a",
+      "bytes": 4648,
+      "transforms": [
+        "Edge-connected near-white directory matte made transparent; enclosed whites preserved"
+      ]
+    },
+    {
+      "storeId": "A-011",
+      "name": "Nike",
+      "asset": "brand_logos/a_011.png",
+      "width": 191,
+      "height": 107,
+      "sourceUrl": "https://www.aeonmall-binhtan.com.vn/wp-content/uploads/2018/12/nike.jpg",
+      "sourcePage": "https://www.aeonmall-binhtan.com.vn/danh-muc-cua-hang/nike",
+      "license": "Brand trademark; no open artwork license asserted",
+      "sourceSha256": "0d5e496831e0f8a48a3b3c7b2c010cb38853ef35da62f6de33475ebce708e022",
+      "sha256": "675c0f3bd4bb8ddfaf267efc95ef89eb46f4d28ab70570a9fbee0660d7bdb4be",
+      "bytes": 15868,
+      "transforms": [
+        "Edge-connected near-white directory matte made transparent; enclosed whites preserved"
+      ]
+    },
+    {
+      "storeId": "A-012",
+      "name": "LYN",
+      "asset": "brand_logos/a_012.png",
+      "width": 143,
+      "height": 192,
+      "sourceUrl": "https://www.aeonmall-binhtan.com.vn/wp-content/uploads/2022/11/lyn-logo.png",
+      "sourcePage": "https://www.aeonmall-binhtan.com.vn/danh-muc-cua-hang/lyn",
+      "license": "Brand trademark; no open artwork license asserted",
+      "sourceSha256": "b8257041e2f1ec2f080746afcf68be55034aa2d52130bc07b5831a6716e5273b",
+      "sha256": "15f28e5f073baf17354276169de5405b77abbfe820e9bd03df00deb95ad0ed9d",
+      "bytes": 7280,
+      "transforms": [
+        "Edge-connected near-white directory matte made transparent; enclosed whites preserved"
+      ]
+    },
+    {
+      "storeId": "A-013",
+      "name": "Innisfree",
+      "asset": null,
+      "reason": "No verified individual logo found in the consulted sources; use brand name"
+    },
+    {
+      "storeId": "A-014",
+      "name": "JYSK",
+      "asset": "brand_logos/a_014.png",
+      "width": 192,
+      "height": 108,
+      "sourceUrl": "https://aeonmall-review-rikkei.cdn.vccloud.vn/public/wp/16/tenants/cEIZLaieg9w15Vr95tpsVJ2bVz0puLf3rXvZYbTa.jpg",
+      "sourcePage": "https://aeonmall-tanphuceladon.com.vn/danh-muc-cua-hang/jysk",
+      "license": "Brand trademark; no open artwork license asserted",
+      "sourceSha256": "d398bfe86d2f36ea91400c44fbc1a38039b89ee0e71a61e7ffcaa3c539a4ed7f",
+      "sha256": "ac98e4e5760dc44dc57ffd58e1d7c62b18513023e56366c7d9028a1b3cfb52c3",
+      "bytes": 23169,
+      "transforms": [
+        "Edge-connected near-white directory matte made transparent; enclosed whites preserved"
+      ]
+    },
+    {
+      "storeId": "A-015",
+      "name": "Adidas",
+      "asset": "brand_logos/a_015.png",
+      "width": 192,
+      "height": 132,
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/2/20/Adidas_Logo.svg",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Adidas_Logo.svg",
+      "license": "Public domain",
+      "sourceSha256": "2da5bb0ca737257339ff80be3a42f8fe262f2acf467e6b18d210f794b575d023",
+      "sha256": "4b028337cb2b60933e8bb499c132721d82aaa77e7ab62558c771450e12bc43ae",
+      "bytes": 6584,
+      "transforms": [
+        "SVG rasterized with alpha; aspect ratio retained"
+      ]
+    },
+    {
+      "storeId": "A-016",
+      "name": "New Balance",
+      "asset": "brand_logos/a_016.png",
+      "width": 192,
+      "height": 109,
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/e/ea/New_Balance_logo.svg",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:New_Balance_logo.svg",
+      "license": "Public domain",
+      "sourceSha256": "14b79d066134e5573c8631819869980be1eb09a28a42d0a283d151d1f91f40f4",
+      "sha256": "8379d2c66235e428793ca00d135b4d48463eadb3ee4254dcb62263118c449beb",
+      "bytes": 16536,
+      "transforms": [
+        "SVG rasterized with alpha; aspect ratio retained"
+      ]
+    },
+    {
+      "storeId": "A-017",
+      "name": "Swarovski",
+      "asset": "brand_logos/a_017.png",
+      "width": 192,
+      "height": 33,
+      "sourceUrl": "https://aeonmall-review-rikkei.cdn.vccloud.vn/public/wp/15/tenants/mJ8eG42Aup54X6yrDSEDApFh0hhqaNuXimjJHH4W.png",
+      "sourcePage": "https://www.aeonmall-binhtan.com.vn/danh-muc-cua-hang/swarovski",
+      "license": "Brand trademark; no open artwork license asserted",
+      "sourceSha256": "11c100247fc78b261ba4ca25da429f63200e4b71a8663e5402baed4ee9f7dc36",
+      "sha256": "dbb09ee291db06b1a721602f1af040623c1e87980337f52c25c732573c8005f9",
+      "bytes": 4074,
+      "transforms": []
+    },
+    {
+      "storeId": "A-018",
+      "name": "Shiseido",
+      "asset": null,
+      "reason": "No verified individual logo found in the consulted sources; use brand name"
+    },
+    {
+      "storeId": "A-019",
+      "name": "Lock&Lock",
+      "asset": "brand_logos/a_019.png",
+      "width": 192,
+      "height": 34,
+      "sourceUrl": "https://www.aeonmall-binhtan.com.vn/wp-content/uploads/2018/12/logo-locklock-2020-345x280px.jpg",
+      "sourcePage": "https://www.aeonmall-binhtan.com.vn/danh-muc-cua-hang/lock-lock",
+      "license": "Brand trademark; no open artwork license asserted",
+      "sourceSha256": "34df483194cbe9584d8aa8fbbf93bb1c110c905c8d9f14d71e7102d9781da60c",
+      "sha256": "e870f1326e1f8184f84bc878c27da3b6c24ada13a6ee504e71d698ee497ce9c4",
+      "bytes": 4741,
+      "transforms": [
+        "Edge-connected near-white directory matte made transparent; enclosed whites preserved"
+      ]
+    },
+    {
+      "storeId": "A-020",
+      "name": "Skechers",
+      "asset": "brand_logos/a_020.png",
+      "width": 192,
+      "height": 113,
+      "sourceUrl": "https://www.aeonmall-binhtan.com.vn/wp-content/uploads/2019/09/skechers-logo.png",
+      "sourcePage": "https://www.aeonmall-binhtan.com.vn/danh-muc-cua-hang/sketchers",
+      "license": "Brand trademark; no open artwork license asserted",
+      "sourceSha256": "be7551752836ecdad3def0bb7469e3c25ffa272c6251c6aedb0890f0ae1b60d4",
+      "sha256": "8f068406c219971c005808e1a6f2f64fb25586b2f77c4f644f15aecc337bb2f3",
+      "bytes": 7514,
+      "transforms": []
+    },
+    {
+      "storeId": "A-021",
+      "name": "ASICS",
+      "asset": "brand_logos/a_021.png",
+      "width": 192,
+      "height": 68,
+      "sourceUrl": "https://www.aeonmall-tanphuceladon.com.vn/wp-content/uploads/2019/04/asics.jpg",
+      "sourcePage": "https://aeonmall-tanphuceladon.com.vn/danh-muc-cua-hang/asics",
+      "license": "Brand trademark; no open artwork license asserted",
+      "sourceSha256": "da546bd7c73a27f39c2208b3ce11cddf4517a99b9c7706afdadf9c7411b58ac6",
+      "sha256": "43649256de07614383aaafdb4e562a7f9cfdc2aeabc9fddc73b478b428330862",
+      "bytes": 16760,
+      "transforms": [
+        "Edge-connected near-white directory matte made transparent; enclosed whites preserved"
+      ]
+    },
+    {
+      "storeId": "A-022",
+      "name": "IJC",
+      "asset": "brand_logos/a_022.png",
+      "width": 192,
+      "height": 124,
+      "sourceUrl": "https://aeonmall-review-rikkei.cdn.vccloud.vn/public/wp/15/tenants/Ojrf7RLS3bUVdXdtA2K1nsh8jk3l8A6Plw4feKQU.png",
+      "sourcePage": "https://www.aeonmall-binhtan.com.vn/danh-muc-cua-hang/IJC",
+      "license": "Brand trademark; no open artwork license asserted",
+      "sourceSha256": "c2eb4f0fcc28fc359cd96bd2d02964b30a55b5afd690013214cb7fb5cd33a638",
+      "sha256": "f516dcbdf8642382868315da12ab5daa596b5a8b9d1d02a2ee64e7c10c3eb5de",
+      "bytes": 15336,
+      "transforms": []
+    },
+    {
+      "storeId": "A-023",
+      "name": "The Face Shop",
+      "asset": null,
+      "reason": "No verified individual logo found in the consulted sources; use brand name"
+    },
+    {
+      "storeId": "A-024",
+      "name": "Nitori",
+      "asset": null,
+      "reason": "No verified individual logo found in the consulted sources; use brand name"
+    },
+    {
+      "storeId": "A-025",
+      "name": "An Phước",
+      "asset": "brand_logos/a_025.png",
+      "width": 192,
+      "height": 29,
+      "sourceUrl": "https://aeonmall-review-rikkei.cdn.vccloud.vn/public/wp/16/tenants/kOxd1QpgC4dVr9CVH2detNRhy2YCJAqMellmr3FX.jpg",
+      "sourcePage": "https://aeonmall-tanphuceladon.com.vn/danh-muc-cua-hang/966",
+      "license": "Brand trademark; no open artwork license asserted",
+      "sourceSha256": "7ee046952410935e10ff203c4857e99a86f4e85b80a4600f49eaee3d0fe1e2f7",
+      "sha256": "499fa1edaca4b26328e31789f126c5ffb94cf16a352e11ae78912c910910ea5c",
+      "bytes": 6923,
+      "transforms": [
+        "Edge-connected near-white directory matte made transparent; enclosed whites preserved"
+      ]
+    },
+    {
+      "storeId": "A-026",
+      "name": "H&M",
+      "asset": "brand_logos/a_026.png",
+      "width": 256,
+      "height": 173,
+      "sourceUrl": "https://aeonmall-review-rikkei.cdn.vccloud.vn/public/wp/16/tenants/97iaG68ENOyiS0o7DuuvkcETP433w25xfzzh1FGz.jpg",
+      "sourcePage": "https://aeonmall-tanphuceladon.com.vn/danh-muc-cua-hang/hm",
+      "license": "Brand trademark; no open artwork license asserted",
+      "sourceSha256": "427d790bfb4e01dab0125d7087471adcb7e514136a5842c4b16acf57051c1f7b",
+      "sha256": "93fba1bab12df687e809fd528ca5b112674e31af034fa28847e419e3c62cfe83",
+      "bytes": 35194,
+      "transforms": [
+        "Edge-connected near-white directory matte made transparent; enclosed whites preserved"
+      ]
+    },
+    {
+      "storeId": "A-027",
+      "name": "iBasic",
+      "asset": "brand_logos/a_027.png",
+      "width": 192,
+      "height": 68,
+      "sourceUrl": "https://www.aeonmall-binhtan.com.vn/wp-content/uploads/2018/12/ibasic-logo.png",
+      "sourcePage": "https://www.aeonmall-binhtan.com.vn/danh-muc-cua-hang/ibasic",
+      "license": "Brand trademark; no open artwork license asserted",
+      "sourceSha256": "59bf58928d38c6833c227fbb5f538a07535463f9cdec28fd7b7d76b76122e8bd",
+      "sha256": "62ea80543a89f02232ea42fd2ce40dd4835897665dcdf6ec567a9058bf89e417",
+      "bytes": 8145,
+      "transforms": [
+        "Edge-connected near-white directory matte made transparent; enclosed whites preserved"
+      ]
+    },
+    {
+      "storeId": "A-028",
+      "name": "Fossil",
+      "asset": null,
+      "reason": "No verified individual logo found in the consulted sources; use brand name"
+    },
+    {
+      "storeId": "A-029",
+      "name": "L'Occitane",
+      "asset": null,
+      "reason": "No verified individual logo found in the consulted sources; use brand name"
+    },
+    {
+      "storeId": "A-030",
+      "name": "Giordano",
+      "asset": "brand_logos/a_030.png",
+      "width": 192,
+      "height": 52,
+      "sourceUrl": "https://www.aeonmall-binhtan.com.vn/wp-content/uploads/2018/12/giordano-logo.png",
+      "sourcePage": "https://www.aeonmall-binhtan.com.vn/danh-muc-cua-hang/giordano",
+      "license": "Brand trademark; no open artwork license asserted",
+      "sourceSha256": "cc75aa035a84341a5b2c6e6e3026d2bd2bea7bb312ad094c85cef42462bd44b4",
+      "sha256": "3a0aec926714754596a4cfa5329727213a5cf2620684237f82a95a4e333c0916",
+      "bytes": 10060,
+      "transforms": [
+        "Edge-connected near-white directory matte made transparent; enclosed whites preserved"
+      ]
+    },
+    {
+      "storeId": "A-031",
+      "name": "Daniel Wellington",
+      "asset": null,
+      "reason": "No verified individual logo found in the consulted sources; use brand name"
+    },
+    {
+      "storeId": "A-032",
+      "name": "Yves Rocher",
+      "asset": null,
+      "reason": "No verified individual logo found in the consulted sources; use brand name"
+    },
+    {
+      "storeId": "A-033",
+      "name": "Tommy Hilfiger",
+      "asset": "brand_logos/a_033.png",
+      "width": 192,
+      "height": 19,
+      "sourceUrl": "https://www.aeonmall-binhtan.com.vn/wp-content/uploads/2023/09/tommy-logo.png",
+      "sourcePage": "https://www.aeonmall-binhtan.com.vn/danh-muc-cua-hang/tommy-hilfiger",
+      "license": "Brand trademark; no open artwork license asserted",
+      "sourceSha256": "3d136bcdf05f92e1929cc8c36fbfda2231842817212eeb00536da9c4ac447529",
+      "sha256": "cc44222bc41480a9cd34315189610e4ad30c01bb3d95d68bd42a99ad56504375",
+      "bytes": 3708,
+      "transforms": [
+        "Edge-connected near-white directory matte made transparent; enclosed whites preserved"
+      ]
+    },
+    {
+      "storeId": "A-034",
+      "name": "Casio",
+      "asset": null,
+      "reason": "No verified individual logo found in the consulted sources; use brand name"
+    },
+    {
+      "storeId": "A-035",
+      "name": "Nature Republic",
+      "asset": null,
+      "reason": "No verified individual logo found in the consulted sources; use brand name"
+    },
+    {
+      "storeId": "A-036",
+      "name": "MLB",
+      "asset": "brand_logos/a_036.png",
+      "width": 192,
+      "height": 62,
+      "sourceUrl": "https://www.aeonmall-binhtan.com.vn/wp-content/uploads/2022/11/mlb_logo.png",
+      "sourcePage": "https://www.aeonmall-binhtan.com.vn/danh-muc-cua-hang/mlb",
+      "license": "Brand trademark; no open artwork license asserted",
+      "sourceSha256": "4a5afaf3183e2a4328359a570fe9f4b1c10c997afb82660f4fb6679c27538f2b",
+      "sha256": "86ff72485a78f15d6d82137d12944ae38d009b69dd432177da51057f0491517f",
+      "bytes": 3874,
+      "transforms": []
+    },
+    {
+      "storeId": "A-037",
+      "name": "Samsonite",
+      "asset": "brand_logos/a_037.png",
+      "width": 192,
+      "height": 39,
+      "sourceUrl": "https://www.aeonmall-binhtan.com.vn/wp-content/uploads/2018/12/logo-samsonite.png",
+      "sourcePage": "https://www.aeonmall-binhtan.com.vn/danh-muc-cua-hang/samsonite",
+      "license": "Brand trademark; no open artwork license asserted",
+      "sourceSha256": "5f8d124ad7bdb1e4b088c1e478d3d3d935d579f6d6482e74e146563cb7b0bf9e",
+      "sha256": "fe69dc760b788ca83a547dc863915f96b14d0411dd29b166448cc4ecb58490c7",
+      "bytes": 6948,
+      "transforms": [
+        "Edge-connected near-white directory matte made transparent; enclosed whites preserved"
+      ]
+    },
+    {
+      "storeId": "A-038",
+      "name": "SkinFood",
+      "asset": null,
+      "reason": "No verified individual logo found in the consulted sources; use brand name"
+    },
+    {
+      "storeId": "A-039",
+      "name": "The Alley",
+      "asset": null,
+      "reason": "No verified individual logo found in the consulted sources; use brand name"
+    },
+    {
+      "storeId": "A-040",
+      "name": "PNJ",
+      "asset": "brand_logos/a_040.png",
+      "width": 139,
+      "height": 192,
+      "sourceUrl": "https://www.aeonmall-binhtan.com.vn/wp-content/uploads/2018/12/pnj-gold-logo.png",
+      "sourcePage": "https://www.aeonmall-binhtan.com.vn/danh-muc-cua-hang/pnj-gold",
+      "license": "Brand trademark; no open artwork license asserted",
+      "sourceSha256": "205b36fe703e843493e6bf655bedcb5e2eae46b0d095a91aa5499707919fc9ed",
+      "sha256": "bde016b7abcc3000dab7e78e17fee0ac48366c34ad9ca86524897fbb820800f2",
+      "bytes": 14617,
+      "transforms": [
+        "Edge-connected near-white directory matte made transparent; enclosed whites preserved"
+      ]
+    },
+    {
+      "storeId": "A-041",
+      "name": "Samsung",
+      "asset": "brand_logos/a_041.png",
+      "width": 192,
+      "height": 69,
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/6/61/Samsung_old_logo_before_year_2015.svg",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Samsung_old_logo_before_year_2015.svg",
+      "license": "Public domain",
+      "sourceSha256": "0ae2b3ae96b8f3dc70fdf6f701f4d8a0b5fe8dde49faf0f74aed41ca25deed24",
+      "sha256": "10c6a5cfcbc26a61af5ec58e72a98041f3fa9c6f543a00849ba536e39629f857",
+      "bytes": 10009,
+      "transforms": [
+        "SVG rasterized with alpha; aspect ratio retained"
+      ]
+    },
+    {
+      "storeId": "A-042",
+      "name": "Paris Baguette",
+      "asset": null,
+      "reason": "No verified individual logo found in the consulted sources; use brand name"
+    },
+    {
+      "storeId": "B-001",
+      "name": "JINS",
+      "asset": "brand_logos/b_001.png",
+      "width": 192,
+      "height": 69,
+      "sourceUrl": "https://aeonmall-review-rikkei.cdn.vccloud.vn/public/wp/15/tenants/Qm4YO0uk6NFYMfqErYYloXbub30K6cw25vvet4n6.png",
+      "sourcePage": "https://www.aeonmall-binhtan.com.vn/danh-muc-cua-hang/jins",
+      "license": "Brand trademark; no open artwork license asserted",
+      "sourceSha256": "093b05aac0052bc717cf1f02a823213d70119c93910b232aa94fc2ffcee2b392",
+      "sha256": "bca5790a5fd605ad106f66838703cf36f3b0dbdba3fd9401cfd179b0798000e8",
+      "bytes": 5965,
+      "transforms": []
+    },
+    {
+      "storeId": "B-002",
+      "name": "Stitch & Care",
+      "asset": null,
+      "reason": "Fictional brand; use the existing name"
+    },
+    {
+      "storeId": "B-003",
+      "name": "Baskin-Robbins",
+      "asset": null,
+      "reason": "No verified individual logo found in the consulted sources; use brand name"
+    },
+    {
+      "storeId": "B-004",
+      "name": "Bath & Body Works",
+      "asset": "brand_logos/b_004.png",
+      "width": 192,
+      "height": 28,
+      "sourceUrl": "https://aeonmall-review-rikkei.cdn.vccloud.vn/public/wp/15/tenants/ne2RQvTrageLR8tNmGmQRzf7e0tjbkL4aCl6MNXH.png",
+      "sourcePage": "https://www.aeonmall-binhtan.com.vn/danh-muc-cua-hang/bath-body-works",
+      "license": "Brand trademark; no open artwork license asserted",
+      "sourceSha256": "a2278d5f8648499239f1a5856f6a6b14eed1aa64f5357597605ebade8b979bee",
+      "sha256": "1b2d8b60b4b9592e3b5f7f4d5df60d0dad9c5a32827d324bf317018d97a457c2",
+      "bytes": 7141,
+      "transforms": [
+        "Edge-connected near-white directory matte made transparent; enclosed whites preserved"
+      ]
+    },
+    {
+      "storeId": "B-005",
+      "name": "OWNDAYS",
+      "asset": "brand_logos/b_005.png",
+      "width": 192,
+      "height": 122,
+      "sourceUrl": "https://aeonmall-review-rikkei.cdn.vccloud.vn/public/wp/16/tenants/9JQB28scmzqufCkxJ6Jo5UPJ3j8m1Z2PbtpGRgYK.jpg",
+      "sourcePage": "https://aeonmall-tanphuceladon.com.vn/danh-muc-cua-hang/owndays",
+      "license": "Brand trademark; no open artwork license asserted",
+      "sourceSha256": "98c5b11ac7e08c8763b1e5368f7cd055680568ebc48a4f032f5da29d93ff7c8d",
+      "sha256": "472fad4aaa9c8e9bd4108403774c2ccc23d7dd152264cc28f5fb0da8e6925248",
+      "bytes": 7621,
+      "transforms": [
+        "Edge-connected near-white directory matte made transparent; enclosed whites preserved"
+      ]
+    },
+    {
+      "storeId": "B-006",
+      "name": "Gallery Gifts",
+      "asset": null,
+      "reason": "Fictional brand; use the existing name"
+    },
+    {
+      "storeId": "B-007",
+      "name": "Marukame Udon",
+      "asset": "brand_logos/b_007.png",
+      "width": 192,
+      "height": 86,
+      "sourceUrl": "https://aeonmall-review-rikkei.cdn.vccloud.vn/public/wp/16/tenants/ebW3d2i0qzDrHS6L3bfHuY6Kwz62sqnJfB2jO1iK.jpg",
+      "sourcePage": "https://aeonmall-tanphuceladon.com.vn/danh-muc-cua-hang/marukame-udon",
+      "license": "Brand trademark; no open artwork license asserted",
+      "sourceSha256": "cabdb7b8ba0bf1dd114f6c751908a258c80088eaa0d7b8e7b9e329f0da665bcf",
+      "sha256": "eb926402a2ef22791cec6e842425137c52adc77247d4feef7e8339b028920e16",
+      "bytes": 15608,
+      "transforms": [
+        "Edge-connected near-white directory matte made transparent; enclosed whites preserved"
+      ]
+    },
+    {
+      "storeId": "B-008",
+      "name": "Laneige",
+      "asset": null,
+      "reason": "No verified individual logo found in the consulted sources; use brand name"
+    },
+    {
+      "storeId": "B-009",
+      "name": "Megane Prince",
+      "asset": "brand_logos/b_009.png",
+      "width": 192,
+      "height": 60,
+      "sourceUrl": "https://www.aeonmall-binhtan.com.vn/wp-content/uploads/2018/12/megane-prince-logo.png",
+      "sourcePage": "https://www.aeonmall-binhtan.com.vn/danh-muc-cua-hang/megane-prince",
+      "license": "Brand trademark; no open artwork license asserted",
+      "sourceSha256": "f9b340b56b4e817dd6b7402cdc70f911db66c8274259740855f5cb98721b9454",
+      "sha256": "2056974c330016061f185bd4d32d54c6459aa63c73575a7fb078d2421e629751",
+      "bytes": 11114,
+      "transforms": [
+        "Edge-connected near-white directory matte made transparent; enclosed whites preserved"
+      ]
+    },
+    {
+      "storeId": "B-010",
+      "name": "Green Parcel",
+      "asset": null,
+      "reason": "Fictional brand; use the existing name"
+    },
+    {
+      "storeId": "B-011",
+      "name": "Manwah",
+      "asset": "brand_logos/b_011.png",
+      "width": 151,
+      "height": 192,
+      "sourceUrl": "https://aeonmall-review-rikkei.cdn.vccloud.vn/public/wp/15/tenants/WL81HhRgRiQs3jam9FAQIx2iX89Ki44nfAsNFp5D.png",
+      "sourcePage": "https://www.aeonmall-binhtan.com.vn/danh-muc-cua-hang/manwah",
+      "license": "Brand trademark; no open artwork license asserted",
+      "sourceSha256": "7e00b455975472973f3527a13f87a64a7f5765ee491729d3c0d342ca7272f71b",
+      "sha256": "06025fe7891015e0f9a3cc18524c62cb567884344f3ae46039fffc2bcea64471",
+      "bytes": 26869,
+      "transforms": [
+        "Edge-connected near-white directory matte made transparent; enclosed whites preserved"
+      ]
+    },
+    {
+      "storeId": "B-012",
+      "name": "The Body Shop",
+      "asset": null,
+      "reason": "No verified individual logo found in the consulted sources; use brand name"
+    },
+    {
+      "storeId": "B-013",
+      "name": "CGV",
+      "asset": "brand_logos/b_013.png",
+      "width": 256,
+      "height": 118,
+      "sourceUrl": "https://www.aeonmall-binhtan.com.vn/wp-content/uploads/2018/10/logo-cgv.png",
+      "sourcePage": "https://www.aeonmall-binhtan.com.vn/danh-muc-cua-hang/cgv",
+      "license": "Brand trademark; no open artwork license asserted",
+      "sourceSha256": "54c69d3e12e1807224f3ce868eb00d59fea30cd4675de6b27fbcc230b122ffee",
+      "sha256": "284e5ec351163ed6d32c47b816bf42ac694a67db78b850d9e14eeb7d716dab0f",
+      "bytes": 12854,
+      "transforms": [
+        "Edge-connected near-white directory matte made transparent; enclosed whites preserved"
+      ]
+    },
+    {
+      "storeId": "B-014",
+      "name": "Willow Studio",
+      "asset": null,
+      "reason": "Fictional brand; use the existing name"
+    },
+    {
+      "storeId": "B-015",
+      "name": "North Court Denim",
+      "asset": null,
+      "reason": "Fictional brand; use the existing name"
+    },
+    {
+      "storeId": "B-016",
+      "name": "Timezone",
+      "asset": null,
+      "reason": "No verified individual logo found in the consulted sources; use brand name"
+    },
+    {
+      "storeId": "B-017",
+      "name": "Komonoya",
+      "asset": null,
+      "reason": "No verified individual logo found in the consulted sources; use brand name"
+    },
+    {
+      "storeId": "B-018",
+      "name": "Forme Active",
+      "asset": null,
+      "reason": "Fictional brand; use the existing name"
+    },
+    {
+      "storeId": "B-019",
+      "name": "Little Fern Kids",
+      "asset": null,
+      "reason": "Fictional brand; use the existing name"
+    },
+    {
+      "storeId": "B-020",
+      "name": "tiNiWorld",
+      "asset": "brand_logos/b_020.png",
+      "width": 179,
+      "height": 192,
+      "sourceUrl": "https://www.aeonmall-binhtan.com.vn/wp-content/uploads/2018/12/tini-world.jpg",
+      "sourcePage": "https://www.aeonmall-binhtan.com.vn/danh-muc-cua-hang/tiniworld",
+      "license": "Brand trademark; no open artwork license asserted",
+      "sourceSha256": "e737e2bbeaa3968230492557d12d4461561541644345c6210598d8cb067fb603",
+      "sha256": "64260815668491b3695f764f01ec1d8ef3bd8b049d45d9dfddb0772845dd0b16",
+      "bytes": 58825,
+      "transforms": [
+        "Edge-connected near-white directory matte made transparent; enclosed whites preserved"
+      ]
+    },
+    {
+      "storeId": "B-021",
+      "name": "Home's Harmony",
+      "asset": null,
+      "reason": "No verified individual logo found in the consulted sources; use brand name"
+    },
+    {
+      "storeId": "B-022",
+      "name": "Atelier Nâu",
+      "asset": null,
+      "reason": "Fictional brand; use the existing name"
+    },
+    {
+      "storeId": "B-023",
+      "name": "Everyday Cotton",
+      "asset": null,
+      "reason": "Fictional brand; use the existing name"
+    },
+    {
+      "storeId": "C-001",
+      "name": "Shuyi",
+      "asset": "brand_logos/c_001.png",
+      "width": 192,
+      "height": 62,
+      "sourceUrl": "https://aeonmall-review-rikkei.cdn.vccloud.vn/public/wp/16/tenants/ChHE70apKMGOipAYl3zad0ziiKqiA8oqa8p2OSec.jpg",
+      "sourcePage": "https://aeonmall-tanphuceladon.com.vn/danh-muc-cua-hang/shuyi",
+      "license": "Brand trademark; no open artwork license asserted",
+      "sourceSha256": "90702fc5a7761f55926aea2933aa619d3a50a8b92acd64cfb0174596a26cecb8",
+      "sha256": "3b211ee2ea96b47f6d0d8da8375dad38221ddc886d61834863cf59a22ed02b1b",
+      "bytes": 9358,
+      "transforms": [
+        "Edge-connected near-white directory matte made transparent; enclosed whites preserved"
+      ]
+    },
+    {
+      "storeId": "C-002",
+      "name": "Yamazaki",
+      "asset": "brand_logos/c_002.png",
+      "width": 192,
+      "height": 107,
+      "sourceUrl": "https://aeonmall-review-rikkei.cdn.vccloud.vn/public/wp/16/tenants/EEHhURVNijDNCrO5ZSbHF4s3OWePJyltp27aw5yL.png",
+      "sourcePage": "https://aeonmall-tanphuceladon.com.vn/danh-muc-cua-hang/yamazaki",
+      "license": "Brand trademark; no open artwork license asserted",
+      "sourceSha256": "ff2009866df3a3f2483d15d7870be9088cd76da814a7b591e43d3eb2d235e34f",
+      "sha256": "95703cdfeb0fe1b4bc799a59a2ddddce92e9fac063d87dd6c63b44dfaebf3e80",
+      "bytes": 14427,
+      "transforms": [
+        "Edge-connected near-white directory matte made transparent; enclosed whites preserved"
+      ]
+    },
+    {
+      "storeId": "C-003",
+      "name": "Chateraise",
+      "asset": "brand_logos/c_003.png",
+      "width": 192,
+      "height": 77,
+      "sourceUrl": "https://aeonmall-review-rikkei.cdn.vccloud.vn/public/wp/15/tenants/Onl6LYFxfC9spxa4mHraffAWoVTeldUmloFbV9ga.png",
+      "sourcePage": "https://www.aeonmall-binhtan.com.vn/danh-muc-cua-hang/chateraise",
+      "license": "Brand trademark; no open artwork license asserted",
+      "sourceSha256": "78250927cbb590f091ea6d3181fd42c6b8e89807d50e68c0f152797ca932c9be",
+      "sha256": "c7dedcfd79767e28a55612ca7fbbd99854e0c078102fec45d72f98eeddd4051f",
+      "bytes": 9111,
+      "transforms": []
+    },
+    {
+      "storeId": "C-004",
+      "name": "The Coffee House",
+      "asset": null,
+      "reason": "No verified individual logo found in the consulted sources; use brand name"
+    },
+    {
+      "storeId": "C-005",
+      "name": "Trung Nguyên Legend",
+      "asset": null,
+      "reason": "No verified individual logo found in the consulted sources; use brand name"
+    },
+    {
+      "storeId": "C-006",
+      "name": "Gong Cha",
+      "asset": "brand_logos/c_006.png",
+      "width": 192,
+      "height": 48,
+      "sourceUrl": "https://aeonmall-review-rikkei.cdn.vccloud.vn/public/wp/15/tenants/gcHBYn1TK0TiFm3nD71DKFlBb2zV79MlOBW5gASl.png",
+      "sourcePage": "https://www.aeonmall-binhtan.com.vn/danh-muc-cua-hang/gong-cha",
+      "license": "Brand trademark; no open artwork license asserted",
+      "sourceSha256": "15f5ed9e31c585dee0be02e37070205ed55a06cc5cc2061230f237f6557e0c88",
+      "sha256": "60ed7f0b45b8a102882f5168d3319322d664c9600a0e8b8f5ce940b39836d660",
+      "bytes": 8073,
+      "transforms": [
+        "Edge-connected near-white directory matte made transparent; enclosed whites preserved"
+      ]
+    },
+    {
+      "storeId": "C-007",
+      "name": "Tocotoco",
+      "asset": "brand_logos/c_007.png",
+      "width": 192,
+      "height": 54,
+      "sourceUrl": "https://www.aeonmall-binhtan.com.vn/wp-content/uploads/2020/12/tocotoco-logo.png",
+      "sourcePage": "https://www.aeonmall-binhtan.com.vn/danh-muc-cua-hang/toco-toco-tea",
+      "license": "Brand trademark; no open artwork license asserted",
+      "sourceSha256": "7888cf319c6bad482399ad1ac40cee11dc50a851fbe1595b128e74e6ee403a1f",
+      "sha256": "e3626aacafefc84d04929da812d4c1fbc3c33decc28ede88e10d8a50abd78d5c",
+      "bytes": 11072,
+      "transforms": [
+        "Edge-connected near-white directory matte made transparent; enclosed whites preserved"
+      ]
+    },
+    {
+      "storeId": "C-008",
+      "name": "Ding Tea",
+      "asset": null,
+      "reason": "No verified individual logo found in the consulted sources; use brand name"
+    },
+    {
+      "storeId": "C-009",
+      "name": "Dairy Queen",
+      "asset": null,
+      "reason": "No verified individual logo found in the consulted sources; use brand name"
+    },
+    {
+      "storeId": "C-010",
+      "name": "ALDO",
+      "asset": "brand_logos/c_010.png",
+      "width": 192,
+      "height": 41,
+      "sourceUrl": "https://www.aeonmall-binhtan.com.vn/wp-content/uploads/2018/12/aldo-logo.png",
+      "sourcePage": "https://www.aeonmall-binhtan.com.vn/danh-muc-cua-hang/aldo",
+      "license": "Brand trademark; no open artwork license asserted",
+      "sourceSha256": "1f8d6cff745db70190c65237b6586928452fc400e751a03e072d7e33947bde0d",
+      "sha256": "51b68ca175707b61cff8f6d7aaa8b5069b63c64c9047fe447604be675e2a3f16",
+      "bytes": 5586,
+      "transforms": [
+        "Edge-connected near-white directory matte made transparent; enclosed whites preserved"
+      ]
+    },
+    {
+      "storeId": "C-011",
+      "name": "Sony",
+      "asset": "brand_logos/c_011.png",
+      "width": 192,
+      "height": 41,
+      "sourceUrl": "https://raw.githubusercontent.com/simple-icons/simple-icons/2890d4bd37a8a7262442a0d558325cd040217522/icons/sony.svg",
+      "sourcePage": "https://github.com/simple-icons/simple-icons/blob/2890d4bd37a8a7262442a0d558325cd040217522/icons/sony.svg",
+      "license": "CC0-1.0 collection; brand trademarks retained",
+      "sourceSha256": "d012ec936e65a255f7b7b49a7e99c5aa7ab919fbc1487d8e09af82031c0e7090",
+      "sha256": "162424eeacc41ab1b1bb60e1751367ae41d39c56f38c15a206a5031e0eb13fe2",
+      "bytes": 5810,
+      "transforms": [
+        "Monochrome source uses the documented brand color",
+        "SVG rasterized with alpha; aspect ratio retained"
+      ]
+    },
+    {
+      "storeId": "D-001",
+      "name": "Beauty Box",
+      "asset": "brand_logos/d_001.png",
+      "width": 192,
+      "height": 74,
+      "sourceUrl": "https://www.aeonmall-binhtan.com.vn/wp-content/uploads/2021/11/beaty-box-logo.png",
+      "sourcePage": "https://www.aeonmall-binhtan.com.vn/danh-muc-cua-hang/beauty-box-2",
+      "license": "Brand trademark; no open artwork license asserted",
+      "sourceSha256": "ae7142a71690daa9fc70fada326930bf85b8d4a307e419a9703f54862bfab736",
+      "sha256": "4ef366b226ce73e0656963b5a58df7d08284c04e72da3ae1e2a9289b9f3be669",
+      "bytes": 8390,
+      "transforms": [
+        "Edge-connected near-white directory matte made transparent; enclosed whites preserved"
+      ]
+    },
+    {
+      "storeId": "D-002",
+      "name": "Key & Craft",
+      "asset": null,
+      "reason": "Fictional brand; use the existing name"
+    },
+    {
+      "storeId": "D-003",
+      "name": "Häagen-Dazs",
+      "asset": null,
+      "reason": "No verified individual logo found in the consulted sources; use brand name"
+    },
+    {
+      "storeId": "D-004",
+      "name": "Huawei",
+      "asset": "brand_logos/d_004.png",
+      "width": 192,
+      "height": 147,
+      "sourceUrl": "https://raw.githubusercontent.com/simple-icons/simple-icons/2890d4bd37a8a7262442a0d558325cd040217522/icons/huawei.svg",
+      "sourcePage": "https://github.com/simple-icons/simple-icons/blob/2890d4bd37a8a7262442a0d558325cd040217522/icons/huawei.svg",
+      "license": "CC0-1.0 collection; brand trademarks retained",
+      "sourceSha256": "eb43e0a9450cef22ce70d624a60622a0aa542142102e402a293578b388b876f5",
+      "sha256": "858123d450336b9e4a6a9ddc681899bf90564a88999ea8315970071db99c61f4",
+      "bytes": 10916,
+      "transforms": [
+        "Monochrome source uses the documented brand color",
+        "SVG rasterized with alpha; aspect ratio retained"
+      ]
+    },
+    {
+      "storeId": "D-005",
+      "name": "Lush",
+      "asset": "brand_logos/d_005.png",
+      "width": 192,
+      "height": 40,
+      "sourceUrl": "https://aeonmall-review-rikkei.cdn.vccloud.vn/public/wp/16/tenants/iA5tqyfHYiGrOkMVniqhCKX3uW8LzRR4xWklQsAZ.png",
+      "sourcePage": "https://aeonmall-tanphuceladon.com.vn/danh-muc-cua-hang/lush",
+      "license": "Brand trademark; no open artwork license asserted",
+      "sourceSha256": "a4639bcb840a992aea04a8248553166037a2f4910b5cc3777d185ffdc283a333",
+      "sha256": "17621afa5438a4562b8e913709cdfbaac347e8fbd6c1455f6bc17262e466d564",
+      "bytes": 4218,
+      "transforms": []
+    },
+    {
+      "storeId": "D-006",
+      "name": "Art Paper Club",
+      "asset": null,
+      "reason": "Fictional brand; use the existing name"
+    },
+    {
+      "storeId": "D-007",
+      "name": "Sukiya",
+      "asset": "brand_logos/d_007.png",
+      "width": 192,
+      "height": 162,
+      "sourceUrl": "https://aeonmall-review-rikkei.cdn.vccloud.vn/public/wp/15/tenants/GFSKGT9dENNVt7r4uK8zmCIcZooyGRfxBCFjbaY5.png",
+      "sourcePage": "https://www.aeonmall-binhtan.com.vn/danh-muc-cua-hang/sukiya",
+      "license": "Brand trademark; no open artwork license asserted",
+      "sourceSha256": "68871e9b8185da79a47fdc6f50839b11f9e3717538e59f271a77927e42763c4a",
+      "sha256": "1dfc7d38600b68223846889c41587883cfdde5f6bc932af210c4099d8a7b64db",
+      "bytes": 18887,
+      "transforms": []
+    },
+    {
+      "storeId": "D-008",
+      "name": "Oppo",
+      "asset": "brand_logos/d_008.png",
+      "width": 192,
+      "height": 52,
+      "sourceUrl": "https://raw.githubusercontent.com/simple-icons/simple-icons/2890d4bd37a8a7262442a0d558325cd040217522/icons/oppo.svg",
+      "sourcePage": "https://github.com/simple-icons/simple-icons/blob/2890d4bd37a8a7262442a0d558325cd040217522/icons/oppo.svg",
+      "license": "CC0-1.0 collection; brand trademarks retained",
+      "sourceSha256": "0af8ef2d3f3ada53779f8dbaab6243ceccb530a03deebe9bc7a054c89189cf5a",
+      "sha256": "e42699fe123965dfd21e28dc9f7f67850be88cc6c66e8feed61f407c4556c6b7",
+      "bytes": 9754,
+      "transforms": [
+        "Monochrome source uses the documented brand color",
+        "SVG rasterized with alpha; aspect ratio retained"
+      ]
+    },
+    {
+      "storeId": "D-009",
+      "name": "Kiehl's",
+      "asset": null,
+      "reason": "No verified individual logo found in the consulted sources; use brand name"
+    },
+    {
+      "storeId": "D-010",
+      "name": "GoGi House",
+      "asset": "brand_logos/d_010.png",
+      "width": 192,
+      "height": 192,
+      "sourceUrl": "https://aeonmall-review-rikkei.cdn.vccloud.vn/public/wp/15/tenants/Er3ZUyWcOeq4ifME8xTld5xTmtgcXC1WuzTy9Jfa.jpg",
+      "sourcePage": "https://www.aeonmall-binhtan.com.vn/danh-muc-cua-hang/gogi-house",
+      "license": "Brand trademark; no open artwork license asserted",
+      "sourceSha256": "d2b695266028efb822e3175dca9195d413e7a944c4fdf8fd83c4e7cf64bd1151",
+      "sha256": "7d4a0c86e3549c1e6c3525d5f21fca13af70bbc27f98aad5805c8955d82e3f4a",
+      "bytes": 27068,
+      "transforms": [
+        "Edge-connected near-white directory matte made transparent; enclosed whites preserved"
+      ]
+    },
+    {
+      "storeId": "D-011",
+      "name": "Haidilao",
+      "asset": "brand_logos/d_011.png",
+      "width": 192,
+      "height": 192,
+      "sourceUrl": "https://aeonmall-review-rikkei.cdn.vccloud.vn/public/wp/16/tenants/Ia8e0DkqD0zbA1D38NNCdSuHe74OqtbSlHEtMqfM.png",
+      "sourcePage": "https://aeonmall-tanphuceladon.com.vn/danh-muc-cua-hang/haidilao",
+      "license": "Brand trademark; no open artwork license asserted",
+      "sourceSha256": "9664d7a7b77eb39c1648a1c62f3320dbab584cf9f900032dccdd2b22f5828397",
+      "sha256": "01454dca75a61062923ea52e91c80a47bbb9c7c3f672244f24c44782b008d99b",
+      "bytes": 13586,
+      "transforms": []
+    },
+    {
+      "storeId": "D-012",
+      "name": "Vivo",
+      "asset": "brand_logos/d_012.png",
+      "width": 192,
+      "height": 56,
+      "sourceUrl": "https://raw.githubusercontent.com/simple-icons/simple-icons/2890d4bd37a8a7262442a0d558325cd040217522/icons/vivo.svg",
+      "sourcePage": "https://github.com/simple-icons/simple-icons/blob/2890d4bd37a8a7262442a0d558325cd040217522/icons/vivo.svg",
+      "license": "CC0-1.0 collection; brand trademarks retained",
+      "sourceSha256": "1db247986bd07a7b7a1754fa285f61c445d4767037fda96b6e5d72a60d1e4f94",
+      "sha256": "3a9cd69d94698beb7051762ab54344fbf8681f27f1e6cd144f57b88617728fe2",
+      "bytes": 7869,
+      "transforms": [
+        "Monochrome source uses the documented brand color",
+        "SVG rasterized with alpha; aspect ratio retained"
+      ]
+    },
+    {
+      "storeId": "D-013",
+      "name": "Belkin",
+      "asset": null,
+      "reason": "No verified individual logo found in the consulted sources; use brand name"
+    },
+    {
+      "storeId": "D-014",
+      "name": "Bảo Tín Mạnh Hải",
+      "asset": "brand_logos/d_014.png",
+      "width": 192,
+      "height": 71,
+      "sourceUrl": "https://aeonmall-review-rikkei.cdn.vccloud.vn/public/wp/16/tenants/QbIJDfINebj9V9SQrC52s2VkRaYJhxFXgNZ3YohI.png",
+      "sourcePage": "https://aeonmall-tanphuceladon.com.vn/danh-muc-cua-hang/bao-tin-manh-hai",
+      "license": "Brand trademark; no open artwork license asserted",
+      "sourceSha256": "9e2cb9c901305327e30608fffc89fbf40364ba9660894ac1e31a32e12ddb62a1",
+      "sha256": "41a74d85830ff3accbd268b396a50e0a0b25ce00f3d0885e22234934e9d70f24",
+      "bytes": 8327,
+      "transforms": [
+        "Edge-connected near-white directory matte made transparent; enclosed whites preserved"
+      ]
+    },
+    {
+      "storeId": "D-015",
+      "name": "Puma",
+      "asset": "brand_logos/d_015.png",
+      "width": 192,
+      "height": 150,
+      "sourceUrl": "https://raw.githubusercontent.com/simple-icons/simple-icons/2890d4bd37a8a7262442a0d558325cd040217522/icons/puma.svg",
+      "sourcePage": "https://github.com/simple-icons/simple-icons/blob/2890d4bd37a8a7262442a0d558325cd040217522/icons/puma.svg",
+      "license": "CC0-1.0 collection; brand trademarks retained",
+      "sourceSha256": "67a04c6aae392c014fd410d2e9df0bfbc6bab2bfc8171d46373a0b39c98a605d",
+      "sha256": "6699e2301c397a46a34ca2132e7eede73b6840d4bbef3b67e7a4b7202b45de65",
+      "bytes": 9043,
+      "transforms": [
+        "Monochrome source uses the documented brand color",
+        "SVG rasterized with alpha; aspect ratio retained"
+      ]
+    },
+    {
+      "storeId": "D-016",
+      "name": "Ugreen",
+      "asset": null,
+      "reason": "No verified individual logo found in the consulted sources; use brand name"
+    },
+    {
+      "storeId": "D-017",
+      "name": "Coach",
+      "asset": "brand_logos/d_017.png",
+      "width": 192,
+      "height": 29,
+      "sourceUrl": "https://aeonmall-review-rikkei.cdn.vccloud.vn/public/wp/16/tenants/JRFVWvrvBpri5PLZT4dgJfIYK7ZjYnRnuXImbAjS.png",
+      "sourcePage": "https://aeonmall-tanphuceladon.com.vn/danh-muc-cua-hang/coach",
+      "license": "Brand trademark; no open artwork license asserted",
+      "sourceSha256": "6693f6e7b2eac6ec5b15d6939397417424c52b1e1bd1e0628fab17e8dba0d5bc",
+      "sha256": "f0564a48e7291346eceb6acf655bd569f7d17eb5c1ec7be30f24392b27c85500",
+      "bytes": 4493,
+      "transforms": [
+        "Edge-connected near-white directory matte made transparent; enclosed whites preserved"
+      ]
+    },
+    {
+      "storeId": "D-018",
+      "name": "Reebok",
+      "asset": "brand_logos/d_018.png",
+      "width": 192,
+      "height": 60,
+      "sourceUrl": "https://raw.githubusercontent.com/simple-icons/simple-icons/2890d4bd37a8a7262442a0d558325cd040217522/icons/reebok.svg",
+      "sourcePage": "https://github.com/simple-icons/simple-icons/blob/2890d4bd37a8a7262442a0d558325cd040217522/icons/reebok.svg",
+      "license": "CC0-1.0 collection; brand trademarks retained",
+      "sourceSha256": "4f2181f891cfaefc82d9b79df1a12b0b10bd53c71dfdddb4447fe930e304c8f4",
+      "sha256": "f9387e8d869058d28e21b8e89cafec1638f8dd694b680cdfc45290f99337afe9",
+      "bytes": 6921,
+      "transforms": [
+        "Monochrome source uses the documented brand color",
+        "SVG rasterized with alpha; aspect ratio retained"
+      ]
+    },
+    {
+      "storeId": "D-019",
+      "name": "Huy Thanh",
+      "asset": "brand_logos/d_019.png",
+      "width": 192,
+      "height": 192,
+      "sourceUrl": "https://aeonmall-review-rikkei.cdn.vccloud.vn/public/wp/16/tenants/UcKvSdt5fLUCp8kPhsniTWK2K0XjDA8UbXiNofYP.png",
+      "sourcePage": "https://aeonmall-tanphuceladon.com.vn/danh-muc-cua-hang/huy-thanh",
+      "license": "Brand trademark; no open artwork license asserted",
+      "sourceSha256": "3953108f36cd1496cf0650d02760357a65e3b381d48d779a6e44eab0cb471d1a",
+      "sha256": "e6719a42b18db94256bf361231dbbc4922126983a61691f60be5b0e100f0f4c4",
+      "bytes": 6716,
+      "transforms": []
+    },
+    {
+      "storeId": "D-020",
+      "name": "Under Armour",
+      "asset": "brand_logos/d_020.png",
+      "width": 192,
+      "height": 115,
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/4/44/Under_armour_logo.svg",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Under_armour_logo.svg",
+      "license": "Public domain",
+      "sourceSha256": "1eec7dfd1ade118113c4d91e8664070a0d2767e0b7ccc8d92c471728399e63f8",
+      "sha256": "902210cb67776c9026bff57fb304fb54d3f78f87217a11172ef0e73917ae6f25",
+      "bytes": 5800,
+      "transforms": [
+        "SVG rasterized with alpha; aspect ratio retained"
+      ]
+    },
+    {
+      "storeId": "D-021",
+      "name": "Decathlon",
+      "asset": "brand_logos/d_021.png",
+      "width": 192,
+      "height": 54,
+      "sourceUrl": "https://aeonmall-review-rikkei.cdn.vccloud.vn/public/wp/16/tenants/ftCd4ASndScppyVv5FuEfrnVARPYa32TbEPAbZBG.jpg",
+      "sourcePage": "https://aeonmall-tanphuceladon.com.vn/danh-muc-cua-hang/decathlon",
+      "license": "Brand trademark; no open artwork license asserted",
+      "sourceSha256": "a74b95f1332674fda146ff6339a04e4a2d72bf3637e77c059058c106ce83e981",
+      "sha256": "72f0cc8e1058fbd3d68b3deb2c38fa4544f0bdc59190eecf817920a1edda43b3",
+      "bytes": 7794,
+      "transforms": [
+        "Edge-connected near-white directory matte made transparent; enclosed whites preserved"
+      ]
+    },
+    {
+      "storeId": "D-022",
+      "name": "Onitsuka Tiger",
+      "asset": null,
+      "reason": "No verified individual logo found in the consulted sources; use brand name"
+    },
+    {
+      "storeId": "D-023",
+      "name": "Li-Ning",
+      "asset": "brand_logos/d_023.png",
+      "width": 192,
+      "height": 150,
+      "sourceUrl": "https://www.aeonmall-binhtan.com.vn/wp-content/uploads/2022/10/li-ning-logo-361f15d12f-seeklogo.com_.png",
+      "sourcePage": "https://www.aeonmall-binhtan.com.vn/danh-muc-cua-hang/li-ning",
+      "license": "Brand trademark; no open artwork license asserted",
+      "sourceSha256": "5b78a56cd06f7f9388048d6fc01b0d9362190525218fc32a0f8c3d7124490d2f",
+      "sha256": "e9fd17e5f238641817890e1435c749d4544f2c87a685c38b27f5b9797e0716a8",
+      "bytes": 11412,
+      "transforms": []
+    },
+    {
+      "storeId": "D-024",
+      "name": "361°",
+      "asset": "brand_logos/d_024.png",
+      "width": 192,
+      "height": 119,
+      "sourceUrl": "https://aeonmall-review-rikkei.cdn.vccloud.vn/public/wp/16/tenants/IvNWpArJKZAwiPkPvZ5fDDClriaxtIDvyu30rMQw.png",
+      "sourcePage": "https://aeonmall-tanphuceladon.com.vn/danh-muc-cua-hang/361",
+      "license": "Brand trademark; no open artwork license asserted",
+      "sourceSha256": "f4b71c17bfd38f567734d62c91a3cf3f11071883b4a6d4c13ee4fc50acfb5777",
+      "sha256": "fa30adb5e23bcdc9f996d09f1dd1e848c1fd9a829ae77d270f4a832178239a59",
+      "bytes": 8242,
+      "transforms": [
+        "Edge-connected near-white directory matte made transparent; enclosed whites preserved"
+      ]
+    },
+    {
+      "storeId": "D-025",
+      "name": "ABC-MART",
+      "asset": "brand_logos/d_025.png",
+      "width": 192,
+      "height": 75,
+      "sourceUrl": "https://aeonmall-review-rikkei.cdn.vccloud.vn/public/wp/16/tenants/xtKGZFPsdGx1ryaiCxMx9IpILBnExCcraX8XNAOm.png",
+      "sourcePage": "https://aeonmall-tanphuceladon.com.vn/danh-muc-cua-hang/abc-mart",
+      "license": "Brand trademark; no open artwork license asserted",
+      "sourceSha256": "6e74d5922073ee3dcccb5c91d88a8de4ca2522aaa4664e2b936101f816114575",
+      "sha256": "9b05548fa314e7497f28ac6e319c318c1b29bbe4ccff30cbe2f701ffd5c38f19",
+      "bytes": 13421,
+      "transforms": [
+        "Edge-connected near-white directory matte made transparent; enclosed whites preserved"
+      ]
+    },
+    {
+      "storeId": "D-026",
+      "name": "Aristino",
+      "asset": "brand_logos/d_026.png",
+      "width": 192,
+      "height": 48,
+      "sourceUrl": "https://aeonmall-review-rikkei.cdn.vccloud.vn/public/wp/15/tenants/DBkPOLJKygJEMBzG9WJq3BpE0QR6nzuVkE0upyqe.png",
+      "sourcePage": "https://www.aeonmall-binhtan.com.vn/danh-muc-cua-hang/aristino",
+      "license": "Brand trademark; no open artwork license asserted",
+      "sourceSha256": "6dcaad2b87f9a354b65d12ab62266acbce649aab595274cf505ed230a2b9ebec",
+      "sha256": "e35e4cb0179a06dc143310c80f1d400f2e733028f076c084cf7ac24cc8044379",
+      "bytes": 5413,
+      "transforms": [
+        "Edge-connected near-white directory matte made transparent; enclosed whites preserved"
+      ]
+    },
+    {
+      "storeId": "D-027",
+      "name": "Ohui",
+      "asset": null,
+      "reason": "No verified individual logo found in the consulted sources; use brand name"
+    },
+    {
+      "storeId": "D-028",
+      "name": "Belluni",
+      "asset": "brand_logos/d_028.png",
+      "width": 192,
+      "height": 70,
+      "sourceUrl": "https://aeonmall-review-rikkei.cdn.vccloud.vn/public/wp/16/tenants/Py2XyoniNv2teGwTxDmxNrP9cMUorSQGiefuN4cN.jpg",
+      "sourcePage": "https://aeonmall-tanphuceladon.com.vn/danh-muc-cua-hang/belluni",
+      "license": "Brand trademark; no open artwork license asserted",
+      "sourceSha256": "b86d3c970d20e71d1de785be84eb5cb3db29aa967323029c589188c8c5598d0a",
+      "sha256": "ff1bd3c6c78ce1e6c57ab1268e7f68202b4dfc3828300c8bc4127de7df225466",
+      "bytes": 11392,
+      "transforms": [
+        "Edge-connected near-white directory matte made transparent; enclosed whites preserved"
+      ]
+    },
+    {
+      "storeId": "D-029",
+      "name": "Bala Bala",
+      "asset": "brand_logos/d_029.png",
+      "width": 192,
+      "height": 43,
+      "sourceUrl": "https://aeonmall-review-rikkei.cdn.vccloud.vn/public/wp/16/tenants/1oGGzoXAQCf5MxHojG9b2M4PksYcmq2NxqobUM1d.jpg",
+      "sourcePage": "https://aeonmall-tanphuceladon.com.vn/danh-muc-cua-hang/balabala",
+      "license": "Brand trademark; no open artwork license asserted",
+      "sourceSha256": "b91c7bb5d66867d6289b0d442dd80bf886ecd32876134bcd43c405ed12c12f45",
+      "sha256": "60430e7e9314576f257a3c33ab0321187e69fae14c4c7ea443a90e03c91b5993",
+      "bytes": 8549,
+      "transforms": [
+        "Edge-connected near-white directory matte made transparent; enclosed whites preserved"
+      ]
+    },
+    {
+      "storeId": "D-030",
+      "name": "Sulwhasoo",
+      "asset": null,
+      "reason": "No verified individual logo found in the consulted sources; use brand name"
+    },
+    {
+      "storeId": "D-031",
+      "name": "GAP",
+      "asset": null,
+      "reason": "No verified individual logo found in the consulted sources; use brand name"
+    },
+    {
+      "storeId": "D-032",
+      "name": "Urban Revivo",
+      "asset": "brand_logos/d_032.png",
+      "width": 192,
+      "height": 23,
+      "sourceUrl": "https://aeonmall-review-rikkei.cdn.vccloud.vn/public/wp/16/tenants/El5Klw1EN1auJEelM5ND2m4hCA4lYBvNdmZaZWXz.png",
+      "sourcePage": "https://aeonmall-tanphuceladon.com.vn/danh-muc-cua-hang/urban-revivo",
+      "license": "Brand trademark; no open artwork license asserted",
+      "sourceSha256": "0bda69cacca371de69bb1151be3036748553f21283a4c269c75e43bc25ea8a2f",
+      "sha256": "703ff3791298e65890d78f43733cab93a44f72c98e58b3c3f3e0ff6fb0e18361",
+      "bytes": 4653,
+      "transforms": [
+        "Edge-connected near-white directory matte made transparent; enclosed whites preserved"
+      ]
+    },
+    {
+      "storeId": "D-033",
+      "name": "Face Wash Fox",
+      "asset": "brand_logos/d_033.png",
+      "width": 192,
+      "height": 108,
+      "sourceUrl": "https://aeonmall-review-rikkei.cdn.vccloud.vn/public/wp/16/tenants/3gohqplpOhfFpoT2u1lLArIyWZARkYuUxCQsb7my.jpg",
+      "sourcePage": "https://aeonmall-tanphuceladon.com.vn/danh-muc-cua-hang/face-wash-fox",
+      "license": "Brand trademark; no open artwork license asserted",
+      "sourceSha256": "72311aadb30fb31bc3f98d62b183b4bb8c1eb7940972b47907ab800b8ad1c73a",
+      "sha256": "31d123310af7ac6c8d84462e7fba77444fd320a241fcfaaaf16afce8e350dc8a",
+      "bytes": 15871,
+      "transforms": [
+        "Edge-connected near-white directory matte made transparent; enclosed whites preserved"
+      ]
+    },
+    {
+      "storeId": "D-034",
+      "name": "Olive Atelier",
+      "asset": null,
+      "reason": "Fictional brand; use the existing name"
+    },
+    {
+      "storeId": "D-035",
+      "name": "Linen House",
+      "asset": null,
+      "reason": "Fictional brand; use the existing name"
+    },
+    {
+      "storeId": "D-036",
+      "name": "Olive Nail Atelier",
+      "asset": null,
+      "reason": "Fictional brand; use the existing name"
+    },
+    {
+      "storeId": "E-001",
+      "name": "MUJI",
+      "asset": "brand_logos/e_001.png",
+      "width": 256,
+      "height": 256,
+      "sourceUrl": "https://aeonmall-review-rikkei.cdn.vccloud.vn/public/wp/16/tenants/WIEHv8lpPSb7lZHh2Wokjy94n8ICDnqmIF1DYB18.png",
+      "sourcePage": "https://aeonmall-tanphuceladon.com.vn/danh-muc-cua-hang/-muji-viet-nam",
+      "license": "Brand trademark; no open artwork license asserted",
+      "sourceSha256": "9e67e3f066a6a78f230a59ae3e5ae34d3a5781746501e6b7b3edf0865ef66bfc",
+      "sha256": "92a7f06e3ef89e7e4fb3a49d18e162e383ad5043d1a812676de9e75cfb31625d",
+      "bytes": 12961,
+      "transforms": [
+        "Edge-connected near-white directory matte made transparent; enclosed whites preserved"
+      ]
+    },
+    {
+      "storeId": "E-002",
+      "name": "FAHASA",
+      "asset": "brand_logos/e_002.png",
+      "width": 192,
+      "height": 56,
+      "sourceUrl": "https://www.aeonmall-binhtan.com.vn/wp-content/uploads/2018/12/fahasa.jpg",
+      "sourcePage": "https://www.aeonmall-binhtan.com.vn/danh-muc-cua-hang/fahasa-aeon-mall-binh-tan",
+      "license": "Brand trademark; no open artwork license asserted",
+      "sourceSha256": "f59d016219e2714d6be963e610b83250ef4740b4ef01ed5850580f4d8c0f32cf",
+      "sha256": "7f22485b92cd995b83694711d9d437ae4489b4f88e9323f165c4c00c2ccc107a",
+      "bytes": 17540,
+      "transforms": [
+        "Edge-connected near-white directory matte made transparent; enclosed whites preserved"
+      ]
+    },
+    {
+      "storeId": "E-003",
+      "name": "ANTA",
+      "asset": "brand_logos/e_003.png",
+      "width": 192,
+      "height": 107,
+      "sourceUrl": "https://aeonmall-review-rikkei.cdn.vccloud.vn/public/wp/15/tenants/16Ohsbthm8gIhDytPN56woRKmClbnxeXEgxWZnVk.png",
+      "sourcePage": "https://www.aeonmall-binhtan.com.vn/danh-muc-cua-hang/anta",
+      "license": "Brand trademark; no open artwork license asserted",
+      "sourceSha256": "9c7bd5c40e7f5859ea8e113703f62738bcffd77d6ab60ecf8ed9cf1716121485",
+      "sha256": "e0b3d35cd60b003ec341f1b9c1e7aaf6c191f2bf9c9bc029fb5cf616ff910123",
+      "bytes": 11974,
+      "transforms": [
+        "Edge-connected near-white directory matte made transparent; enclosed whites preserved"
+      ]
+    },
+    {
+      "storeId": "E-004",
+      "name": "JBL",
+      "asset": "brand_logos/e_004.png",
+      "width": 192,
+      "height": 112,
+      "sourceUrl": "https://raw.githubusercontent.com/simple-icons/simple-icons/2890d4bd37a8a7262442a0d558325cd040217522/icons/jbl.svg",
+      "sourcePage": "https://github.com/simple-icons/simple-icons/blob/2890d4bd37a8a7262442a0d558325cd040217522/icons/jbl.svg",
+      "license": "CC0-1.0 collection; brand trademarks retained",
+      "sourceSha256": "d2921f06af09593f48fdd6e2bb82dcf1e2445e9d6beddf07812ea45c847238ef",
+      "sha256": "a81c5bb5f9139131cc3f9c5a24dc030c9866c8a5748a486ce1a7f221e67a79f1",
+      "bytes": 6303,
+      "transforms": [
+        "Monochrome source uses the documented brand color",
+        "SVG rasterized with alpha; aspect ratio retained"
+      ]
+    },
+    {
+      "storeId": "E-005",
+      "name": "Index Living Mall",
+      "asset": null,
+      "reason": "No verified individual logo found in the consulted sources; use brand name"
+    },
+    {
+      "storeId": "E-006",
+      "name": "Tupperware",
+      "asset": null,
+      "reason": "No verified individual logo found in the consulted sources; use brand name"
+    },
+    {
+      "storeId": "E-007",
+      "name": "Phương Nam Bookstore",
+      "asset": null,
+      "reason": "No verified individual logo found in the consulted sources; use brand name"
+    },
+    {
+      "storeId": "E-008",
+      "name": "Calvin Klein",
+      "asset": "brand_logos/e_008.png",
+      "width": 192,
+      "height": 37,
+      "sourceUrl": "https://www.aeonmall-binhtan.com.vn/wp-content/uploads/2023/08/calvin-klein-logo.png",
+      "sourcePage": "https://www.aeonmall-binhtan.com.vn/danh-muc-cua-hang/calvin-klein-tommy-hilfiger-sap-ra-mat",
+      "license": "Brand trademark; no open artwork license asserted",
+      "sourceSha256": "d8460cfab82b2f276b4a00f7770599a5932b10f39e63975d2ad10a8e6e76256e",
+      "sha256": "e8dae1117af1957d6968f9b2879a8b8e25fd8e6d4b91186a53ac01fe70fcd0d2",
+      "bytes": 6125,
+      "transforms": [
+        "Edge-connected near-white directory matte made transparent; enclosed whites preserved"
+      ]
+    },
+    {
+      "storeId": "E-009",
+      "name": "Garmin",
+      "asset": "brand_logos/e_009.png",
+      "width": 192,
+      "height": 109,
+      "sourceUrl": "https://aeonmall-review-rikkei.cdn.vccloud.vn/public/wp/15/tenants/77pAvKLxdaZpiATPJRmrXpfP5HnQZqW2pLxa7Uny.png",
+      "sourcePage": "https://www.aeonmall-binhtan.com.vn/danh-muc-cua-hang/garmin",
+      "license": "Brand trademark; no open artwork license asserted",
+      "sourceSha256": "34fa9bdf715a59d8672e09ec54740ecdf10d637b9ad302d6ded365dd6a133e66",
+      "sha256": "e67ba7f71c6288fee40d191ddd4265481baba1409d689f1af52c6257fded5e2a",
+      "bytes": 5599,
+      "transforms": []
+    },
+    {
+      "storeId": "E-010",
+      "name": "Elmich",
+      "asset": "brand_logos/e_010.png",
+      "width": 192,
+      "height": 55,
+      "sourceUrl": "https://aeonmall-review-rikkei.cdn.vccloud.vn/public/wp/15/tenants/G5NQPpylXuPMzedtZwPn8r1yOR2DFdK24pZDxXRn.png",
+      "sourcePage": "https://www.aeonmall-binhtan.com.vn/danh-muc-cua-hang/elmich",
+      "license": "Brand trademark; no open artwork license asserted",
+      "sourceSha256": "761e7cd67eec269a64880efdb19957a2f29c20d128aead0d132089dcfa669237",
+      "sha256": "ca2c8cec9daca830c7ff90e563a6773a0a8f33ae2151614c69fea0000f3bc724",
+      "bytes": 8214,
+      "transforms": [
+        "Edge-connected near-white directory matte made transparent; enclosed whites preserved"
+      ]
+    },
+    {
+      "storeId": "E-011",
+      "name": "Sunhouse",
+      "asset": null,
+      "reason": "No verified individual logo found in the consulted sources; use brand name"
+    },
+    {
+      "storeId": "E-012",
+      "name": "Pharmacity",
+      "asset": null,
+      "reason": "No verified individual logo found in the consulted sources; use brand name"
+    },
+    {
+      "storeId": "E-013",
+      "name": "Canifa",
+      "asset": "brand_logos/e_013.png",
+      "width": 192,
+      "height": 104,
+      "sourceUrl": "https://aeonmall-review-rikkei.cdn.vccloud.vn/public/wp/16/tenants/KhbYl3sKhVAiaxQWF35MuuvT5Ig3VKrhOGCyD6Rt.jpg",
+      "sourcePage": "https://aeonmall-tanphuceladon.com.vn/danh-muc-cua-hang/canifa",
+      "license": "Brand trademark; no open artwork license asserted",
+      "sourceSha256": "855dd104a3f0e42478753f8496da3d2abefd6f6f01bdfe69123eed96266ce7c0",
+      "sha256": "d6aa2292ff2dad4da6f7620df5eb439bde17f9c4f49ade0e3417f640aaa69bff",
+      "bytes": 4283,
+      "transforms": [
+        "Edge-connected near-white directory matte made transparent; enclosed whites preserved"
+      ]
+    },
+    {
+      "storeId": "E-014",
+      "name": "Dyson",
+      "asset": "brand_logos/e_014.png",
+      "width": 192,
+      "height": 78,
+      "sourceUrl": "https://aeonmall-review-rikkei.cdn.vccloud.vn/public/wp/15/tenants/FVlbEnfOgGRwUbItJQ6vKo5lYLHq30M0nVWu7LBV.jpg",
+      "sourcePage": "https://www.aeonmall-binhtan.com.vn/danh-muc-cua-hang/dyson",
+      "license": "Brand trademark; no open artwork license asserted",
+      "sourceSha256": "143e165a781284481485d9ff1ef9ad4dccc02701d6aa29cbc85c6bc026c3086b",
+      "sha256": "ac286e25b40360bc1dc521a832bead9c70a479679f592496d37a769ffe10aed2",
+      "bytes": 8271,
+      "transforms": [
+        "Edge-connected near-white directory matte made transparent; enclosed whites preserved"
+      ]
+    },
+    {
+      "storeId": "E-015",
+      "name": "Inochi",
+      "asset": "brand_logos/e_015.png",
+      "width": 192,
+      "height": 70,
+      "sourceUrl": "https://aeonmall-review-rikkei.cdn.vccloud.vn/public/wp/16/tenants/bpHjGfe4X3pjLVlJs3wbjBQFF8JiAVWPS1m6GPaZ.jpg",
+      "sourcePage": "https://aeonmall-tanphuceladon.com.vn/danh-muc-cua-hang/inochi",
+      "license": "Brand trademark; no open artwork license asserted",
+      "sourceSha256": "0fa240e57072e43f27216a44bf59980ae8b0b9a74515478378a9da8e642f5177",
+      "sha256": "c9a378a6d7c9e3c8bcb0e39741a46dbd722360aa5171bf75e906d321e4722c61",
+      "bytes": 13546,
+      "transforms": [
+        "Edge-connected near-white directory matte made transparent; enclosed whites preserved"
+      ]
+    },
+    {
+      "storeId": "E-016",
+      "name": "Hanoia",
+      "asset": null,
+      "reason": "No verified individual logo found in the consulted sources; use brand name"
+    },
+    {
+      "storeId": "E-017",
+      "name": "Long Châu",
+      "asset": null,
+      "reason": "No verified individual logo found in the consulted sources; use brand name"
+    },
+    {
+      "storeId": "E-018",
+      "name": "Couple TX",
+      "asset": "brand_logos/e_018.png",
+      "width": 192,
+      "height": 168,
+      "sourceUrl": "https://www.aeonmall-binhtan.com.vn/wp-content/uploads/2018/12/coupletx-logo.png",
+      "sourcePage": "https://www.aeonmall-binhtan.com.vn/danh-muc-cua-hang/couple-tx",
+      "license": "Brand trademark; no open artwork license asserted",
+      "sourceSha256": "0a8aaafd2ff49bd420ecfd51a0cbfd05786493f63c9e061b8b80ef572820d434",
+      "sha256": "77b929f8dde2609ca9445e768f0fd688c811e3b4e8e81762822210960da2c78c",
+      "bytes": 12724,
+      "transforms": [
+        "Edge-connected near-white directory matte made transparent; enclosed whites preserved"
+      ]
+    },
+    {
+      "storeId": "E-019",
+      "name": "Anker",
+      "asset": null,
+      "reason": "No verified individual logo found in the consulted sources; use brand name"
+    },
+    {
+      "storeId": "E-020",
+      "name": "BAYA",
+      "asset": null,
+      "reason": "No verified individual logo found in the consulted sources; use brand name"
+    },
+    {
+      "storeId": "E-021",
+      "name": "JAJU",
+      "asset": null,
+      "reason": "No verified individual logo found in the consulted sources; use brand name"
+    },
+    {
+      "storeId": "E-022",
+      "name": "Photo Booth Studio",
+      "asset": null,
+      "reason": "Fictional brand; use the existing name"
+    },
+    {
+      "storeId": "E-023",
+      "name": "Ninomaxx",
+      "asset": "brand_logos/e_023.png",
+      "width": 192,
+      "height": 52,
+      "sourceUrl": "https://www.aeonmall-binhtan.com.vn/wp-content/uploads/2018/12/nino-maxx-concept.jpg",
+      "sourcePage": "https://www.aeonmall-binhtan.com.vn/danh-muc-cua-hang/ninomaxx-concept",
+      "license": "Brand trademark; no open artwork license asserted",
+      "sourceSha256": "0f136779fc6512ca37bd10221dcec8809a269b041a8ac4c07761d3fe57b709a4",
+      "sha256": "df6207786700b3c6ffddca6678d2343a111307d6b3373790dcd1e52080fcede5",
+      "bytes": 10920,
+      "transforms": [
+        "Edge-connected near-white directory matte made transparent; enclosed whites preserved"
+      ]
+    },
+    {
+      "storeId": "E-024",
+      "name": "KOHNAN",
+      "asset": "brand_logos/e_024.png",
+      "width": 256,
+      "height": 32,
+      "sourceUrl": "https://aeonmall-review-rikkei.cdn.vccloud.vn/public/wp/16/tenants/cyc1kLXPKMTk3dU1Lj75zPJIfqUCcqGCkfboDmQ1.jpg",
+      "sourcePage": "https://aeonmall-tanphuceladon.com.vn/danh-muc-cua-hang/kohnan",
+      "license": "Brand trademark; no open artwork license asserted",
+      "sourceSha256": "2273c01991ed473b0811f0544696702d617708bdffe53e91d008864238efd34b",
+      "sha256": "bb131fbbe2d1efbed5d075d57db60c5461701b79354e00ce66b79479ef1367fd",
+      "bytes": 11639,
+      "transforms": [
+        "Edge-connected near-white directory matte made transparent; enclosed whites preserved"
+      ]
+    },
+    {
+      "storeId": "E-025",
+      "name": "MyKingdom",
+      "asset": "brand_logos/e_025.png",
+      "width": 192,
+      "height": 59,
+      "sourceUrl": "https://www.aeonmall-binhtan.com.vn/wp-content/uploads/2018/12/mykingdom.jpg",
+      "sourcePage": "https://www.aeonmall-binhtan.com.vn/danh-muc-cua-hang/my-kingdom-2",
+      "license": "Brand trademark; no open artwork license asserted",
+      "sourceSha256": "71d2bb75d5b971094ec22f82440c75bcf20fff32b4ff39c94df2abaace86b6ab",
+      "sha256": "29b0ce62f55d8a71ab550e717ffe57eccb9009bc6fbb167e3d95c966ec451fb4",
+      "bytes": 14522,
+      "transforms": [
+        "Edge-connected near-white directory matte made transparent; enclosed whites preserved"
+      ]
+    },
+    {
+      "storeId": "E-026",
+      "name": "Petemo",
+      "asset": "brand_logos/e_026.png",
+      "width": 192,
+      "height": 72,
+      "sourceUrl": "https://www.aeonmall-binhtan.com.vn/wp-content/uploads/2021/12/logo.jpg",
+      "sourcePage": "https://www.aeonmall-binhtan.com.vn/danh-muc-cua-hang/petemo",
+      "license": "Brand trademark; no open artwork license asserted",
+      "sourceSha256": "a947d2325ebdcd2d111157ddf3389ae5473dab251cec115e1f6c76cf71e34e94",
+      "sha256": "6e3a25ea2828728ca97c89535d319013d92b2cf7fe0306f41bb2fe2bd4e109e6",
+      "bytes": 8404,
+      "transforms": []
+    },
+    {
+      "storeId": "E-027",
+      "name": "AEON Bicycle",
+      "asset": "brand_logos/e_027.png",
+      "width": 192,
+      "height": 192,
+      "sourceUrl": "https://www.aeonmall-binhtan.com.vn/wp-content/uploads/2021/12/logo-aeon-bike.jpg",
+      "sourcePage": "https://www.aeonmall-binhtan.com.vn/danh-muc-cua-hang/aeon-bicycle-shop",
+      "license": "Brand trademark; no open artwork license asserted",
+      "sourceSha256": "df918523e170d5a53239e4048a271e712302d67f6fb86cd77e2c47a346cdc2a9",
+      "sha256": "e94eb8b4db36096a7b88c1f62a469960cf900c86dcf8b0acd800877486950d9c",
+      "bytes": 14340,
+      "transforms": []
+    },
+    {
+      "storeId": "E-028",
+      "name": "Zakka Living",
+      "asset": null,
+      "reason": "Fictional brand; use the existing name"
+    },
+    {
+      "storeId": "E-029",
+      "name": "LEGO",
+      "asset": null,
+      "reason": "No verified individual logo found in the consulted sources; use brand name"
+    },
+    {
+      "storeId": "E-030",
+      "name": "Fern & Form",
+      "asset": null,
+      "reason": "Fictional brand; use the existing name"
+    },
+    {
+      "storeId": "E-031",
+      "name": "Ivory Table",
+      "asset": null,
+      "reason": "Fictional brand; use the existing name"
+    },
+    {
+      "storeId": "E-032",
+      "name": "The Woven Room",
+      "asset": null,
+      "reason": "Fictional brand; use the existing name"
+    },
+    {
+      "storeId": "E-033",
+      "name": "Playtime",
+      "asset": null,
+      "reason": "No verified individual logo found in the consulted sources; use brand name"
+    },
+    {
+      "storeId": "E-034",
+      "name": "Moss Home",
+      "asset": null,
+      "reason": "Fictional brand; use the existing name"
+    },
+    {
+      "storeId": "E-035",
+      "name": "Paper Garden",
+      "asset": null,
+      "reason": "Fictional brand; use the existing name"
+    },
+    {
+      "storeId": "E-036",
+      "name": "Dream Games",
+      "asset": "brand_logos/e_036.png",
+      "width": 192,
+      "height": 31,
+      "sourceUrl": "https://www.aeonmall-binhtan.com.vn/wp-content/uploads/2018/12/dream-games.jpg",
+      "sourcePage": "https://www.aeonmall-binhtan.com.vn/danh-muc-cua-hang/dream-games-bowling",
+      "license": "Brand trademark; no open artwork license asserted",
+      "sourceSha256": "a85a2bb0c96af35cead85d5e1ce8f32316f4d56dd4afa1bd447386c30b120726",
+      "sha256": "552f690d036153755c2dae5f3e7bf75ff80419a047ed532fedadd5417ad0eba0",
+      "bytes": 9618,
+      "transforms": [
+        "Edge-connected near-white directory matte made transparent; enclosed whites preserved"
+      ]
+    },
+    {
+      "storeId": "E-037",
+      "name": "Botanical Arcade",
+      "asset": null,
+      "reason": "Fictional brand; use the existing name"
+    },
+    {
+      "storeId": "E-038",
+      "name": "Ippudo",
+      "asset": null,
+      "reason": "No verified individual logo found in the consulted sources; use brand name"
+    },
+    {
+      "storeId": "E-039",
+      "name": "Chang Kang Kung",
+      "asset": "brand_logos/e_039.png",
+      "width": 192,
+      "height": 137,
+      "sourceUrl": "https://www.aeonmall-binhtan.com.vn/wp-content/uploads/2020/09/chang-kang-kung-logo.png",
+      "sourcePage": "https://www.aeonmall-binhtan.com.vn/danh-muc-cua-hang/chang-kang-kung",
+      "license": "Brand trademark; no open artwork license asserted",
+      "sourceSha256": "fdd075dd83fc631d9dec0312826c973c79ffcf7d3c671291d7928a6716cf41b7",
+      "sha256": "e4e8dbdc8e0c9829d1f6ae0119bea69dd296fc7a8bd4226313f964d18a189f49",
+      "bytes": 16219,
+      "transforms": [
+        "Edge-connected near-white directory matte made transparent; enclosed whites preserved"
+      ]
+    },
+    {
+      "storeId": "E-040",
+      "name": "Hotpot Story",
+      "asset": "brand_logos/e_040.png",
+      "width": 192,
+      "height": 103,
+      "sourceUrl": "https://www.aeonmall-binhtan.com.vn/wp-content/uploads/2018/12/hotpot-logo.png",
+      "sourcePage": "https://www.aeonmall-binhtan.com.vn/danh-muc-cua-hang/hotpot-story",
+      "license": "Brand trademark; no open artwork license asserted",
+      "sourceSha256": "fc477c93958d5b8958414ed57667d14db4e4d5d4e4539c26166356f0c934a84a",
+      "sha256": "2d7a69418a71934f4209383be155c33a1d21e525ad5bec6568fa8e15f0e162df",
+      "bytes": 18198,
+      "transforms": [
+        "Edge-connected near-white directory matte made transparent; enclosed whites preserved"
+      ]
+    },
+    {
+      "storeId": "E-041",
+      "name": "Verdant Tea Bar",
+      "asset": null,
+      "reason": "Fictional brand; use the existing name"
+    },
+    {
+      "storeId": "E-042",
+      "name": "Garden Gelato",
+      "asset": null,
+      "reason": "Fictional brand; use the existing name"
+    },
+    {
+      "storeId": "E-043",
+      "name": "Lotus Bowl",
+      "asset": null,
+      "reason": "Fictional brand; use the existing name"
+    },
+    {
+      "storeId": "E-044",
+      "name": "Sage Wellness",
+      "asset": null,
+      "reason": "Fictional brand; use the existing name"
+    },
+    {
+      "storeId": "E-045",
+      "name": "Cheese Coffee",
+      "asset": null,
+      "reason": "No verified individual logo found in the consulted sources; use brand name"
+    },
+    {
+      "storeId": "E-046",
+      "name": "Pandora",
+      "asset": "brand_logos/e_046.png",
+      "width": 192,
+      "height": 47,
+      "sourceUrl": "https://www.aeonmall-binhtan.com.vn/wp-content/uploads/2022/11/pandora-logo.png",
+      "sourcePage": "https://www.aeonmall-binhtan.com.vn/danh-muc-cua-hang/pandora",
+      "license": "Brand trademark; no open artwork license asserted",
+      "sourceSha256": "60e6a7e0e7fb208e3300e48d18ad41677a5287759a7b21d734ea6788bc9797e9",
+      "sha256": "4780d48dd4ff033fc73e83653f64aee1ddf43641be9b3f5f35b7554cf3659802",
+      "bytes": 8416,
+      "transforms": [
+        "Edge-connected near-white directory matte made transparent; enclosed whites preserved"
+      ]
+    },
+    {
+      "storeId": "E-047",
+      "name": "Xiaomi",
+      "asset": "brand_logos/e_047.png",
+      "width": 192,
+      "height": 192,
+      "sourceUrl": "https://aeonmall-review-rikkei.cdn.vccloud.vn/public/wp/15/tenants/OdAv139A98B51D3TZzZQtv1kJnLZkrxTsWfYGqb6.png",
+      "sourcePage": "https://www.aeonmall-binhtan.com.vn/danh-muc-cua-hang/xiaomi",
+      "license": "Brand trademark; no open artwork license asserted",
+      "sourceSha256": "d27fedcd98ac7d0d1a0f1975a0ca1bb18ab7ac5a8d822bd230dc82ebabd2b791",
+      "sha256": "3448e1dfd2af15c03247ffc1929901fcc0ddc3245b6a35bc31c3afc9bc0c5998",
+      "bytes": 7408,
+      "transforms": [
+        "Edge-connected near-white directory matte made transparent; enclosed whites preserved"
+      ]
+    },
+    {
+      "storeId": "E-048",
+      "name": "TOUS les JOURS",
+      "asset": null,
+      "reason": "No verified individual logo found in the consulted sources; use brand name"
+    },
+    {
+      "storeId": "F-001",
+      "name": "Kichi-Kichi",
+      "asset": "brand_logos/f_001.png",
+      "width": 143,
+      "height": 192,
+      "sourceUrl": "https://www.aeonmall-binhtan.com.vn/wp-content/uploads/2018/12/kichi-kichi.jpg",
+      "sourcePage": "https://www.aeonmall-binhtan.com.vn/danh-muc-cua-hang/kichi-kichi",
+      "license": "Brand trademark; no open artwork license asserted",
+      "sourceSha256": "1fedc8dd51339937bc877b7499cdd8f04164352cf83cd59e5052ba5115c2c270",
+      "sha256": "cae347ac1c4b77aa64df467631f8f47d10b7a79cbfb0e056d67693f2a2d78d35",
+      "bytes": 51173,
+      "transforms": [
+        "Edge-connected near-white directory matte made transparent; enclosed whites preserved"
+      ]
+    },
+    {
+      "storeId": "F-002",
+      "name": "GUESS",
+      "asset": "brand_logos/f_002.png",
+      "width": 192,
+      "height": 167,
+      "sourceUrl": "https://aeonmall-review-rikkei.cdn.vccloud.vn/public/wp/15/tenants/DqYwcPNLla3CW0I2ZTkH6BWkRZX4uzqwJAArq0Tt.jpg",
+      "sourcePage": "https://www.aeonmall-binhtan.com.vn/danh-muc-cua-hang/guess",
+      "license": "Brand trademark; no open artwork license asserted",
+      "sourceSha256": "7bffb8f22e2f1d5400a47256cdf0afb7925fb65d23bc3123d982eb98dd219eb1",
+      "sha256": "cb7859fa7d923568863531a6aceae312105bc823d04ee22a9be5f0799a4c5a08",
+      "bytes": 20502,
+      "transforms": []
+    },
+    {
+      "storeId": "F-003",
+      "name": "Sumo Yakiniku",
+      "asset": null,
+      "reason": "No verified individual logo found in the consulted sources; use brand name"
+    },
+    {
+      "storeId": "F-004",
+      "name": "Pizza 4P's",
+      "asset": "brand_logos/f_004.png",
+      "width": 192,
+      "height": 52,
+      "sourceUrl": "https://aeonmall-review-rikkei.cdn.vccloud.vn/public/wp/16/tenants/z5PWpbG7s5rtz6Iv0qgyipms5grozk6jAsnwX3KM.jpg",
+      "sourcePage": "https://aeonmall-tanphuceladon.com.vn/danh-muc-cua-hang/pizza-4ps",
+      "license": "Brand trademark; no open artwork license asserted",
+      "sourceSha256": "75927cbd50f2578e7ce8fe7df30503f6008e612c6cea7b4958562bba6fadebad",
+      "sha256": "7f255cf820979ab1578e5efe9ecc22ac035d13b21191b9460b8488356ad545fb",
+      "bytes": 9550,
+      "transforms": [
+        "Edge-connected near-white directory matte made transparent; enclosed whites preserved"
+      ]
+    },
+    {
+      "storeId": "F-005",
+      "name": "Lacoste",
+      "asset": "brand_logos/f_005.png",
+      "width": 192,
+      "height": 41,
+      "sourceUrl": "https://aeonmall-review-rikkei.cdn.vccloud.vn/public/wp/16/tenants/TV432Wgod56TLlbaqBXaLDN2ojtFCJuMzKjUVbEK.png",
+      "sourcePage": "https://aeonmall-tanphuceladon.com.vn/danh-muc-cua-hang/lacoste",
+      "license": "Brand trademark; no open artwork license asserted",
+      "sourceSha256": "9092223d4c6ff28702268a1f065ad2d90373baa00017f63c95074c9f36e78ea9",
+      "sha256": "82dbd9116a9184df7550a0e27aa56981f0e9ff98090626fc359dd9cb10481ca7",
+      "bytes": 9397,
+      "transforms": [
+        "Edge-connected near-white directory matte made transparent; enclosed whites preserved"
+      ]
+    },
+    {
+      "storeId": "F-006",
+      "name": "Pizza Hut",
+      "asset": null,
+      "reason": "No verified individual logo found in the consulted sources; use brand name"
+    },
+    {
+      "storeId": "F-007",
+      "name": "Pepper Lunch",
+      "asset": "brand_logos/f_007.png",
+      "width": 192,
+      "height": 160,
+      "sourceUrl": "https://aeonmall-review-rikkei.cdn.vccloud.vn/public/wp/15/tenants/unD1fbiizRrwtjDIPkJtBxaQ14xnxbvzKvU0AzlF.jpg",
+      "sourcePage": "https://www.aeonmall-binhtan.com.vn/danh-muc-cua-hang/pepper-lunch",
+      "license": "Brand trademark; no open artwork license asserted",
+      "sourceSha256": "da55a9b2831b4b2043158b553e2d9629d0a925278a52cd32f28cceffb2fb0623",
+      "sha256": "ddaa0864b60e9034a7f25b697eeeea798278e3ea4e4bdb4b1ca07d4d3533523b",
+      "bytes": 42690,
+      "transforms": [
+        "Edge-connected near-white directory matte made transparent; enclosed whites preserved"
+      ]
+    },
+    {
+      "storeId": "F-008",
+      "name": "Converse",
+      "asset": "brand_logos/f_008.png",
+      "width": 192,
+      "height": 132,
+      "sourceUrl": "https://www.aeonmall-binhtan.com.vn/wp-content/uploads/2022/04/converse-logo.png",
+      "sourcePage": "https://www.aeonmall-binhtan.com.vn/danh-muc-cua-hang/converse",
+      "license": "Brand trademark; no open artwork license asserted",
+      "sourceSha256": "b87a05890c10749cdb166f5bde542a8ce4a4bd62132d6227227aa9db3de45b98",
+      "sha256": "c74429f0eacc8cf5a4eb295a9fb902d730ae71b8c614ec5e43b7d14c597daf0d",
+      "bytes": 8872,
+      "transforms": [
+        "Edge-connected near-white directory matte made transparent; enclosed whites preserved"
+      ]
+    },
+    {
+      "storeId": "F-009",
+      "name": "Bonchon",
+      "asset": "brand_logos/f_009.png",
+      "width": 167,
+      "height": 192,
+      "sourceUrl": "https://aeonmall-review-rikkei.cdn.vccloud.vn/public/wp/16/tenants/DKAcyzHYy0eYNxGIUJNNMTnczxiuGgGmuQtrPf4Q.jpg",
+      "sourcePage": "https://aeonmall-tanphuceladon.com.vn/danh-muc-cua-hang/bon-chon",
+      "license": "Brand trademark; no open artwork license asserted",
+      "sourceSha256": "8960390ef0488d40ef4725c7e257c80e7d58854ae618aa47dc49ad97e44437cd",
+      "sha256": "83a0a37a41caf9e1700c16e8232c396f1cbbdbac13377952a18ca9c93dbb8abc",
+      "bytes": 27024,
+      "transforms": [
+        "Edge-connected near-white directory matte made transparent; enclosed whites preserved"
+      ]
+    },
+    {
+      "storeId": "F-010",
+      "name": "Boat Noodle",
+      "asset": "brand_logos/f_010.png",
+      "width": 192,
+      "height": 118,
+      "sourceUrl": "https://aeonmall-review-rikkei.cdn.vccloud.vn/public/wp/16/tenants/nSUUWva7tPWf3l4D81AlaUhSsXbKPBvzlg68f2ht.jpg",
+      "sourcePage": "https://aeonmall-tanphuceladon.com.vn/danh-muc-cua-hang/boat-noodle",
+      "license": "Brand trademark; no open artwork license asserted",
+      "sourceSha256": "da5f18e59099e636878e34fade35957799d828f2e002a5936e328f9bc7790959",
+      "sha256": "316672ef33f8480aadc489f6425213e7267553a9f9014b4790af5cb63b8dcec6",
+      "bytes": 27365,
+      "transforms": [
+        "Edge-connected near-white directory matte made transparent; enclosed whites preserved"
+      ]
+    },
+    {
+      "storeId": "F-011",
+      "name": "Vans",
+      "asset": null,
+      "reason": "No verified individual logo found in the consulted sources; use brand name"
+    },
+    {
+      "storeId": "F-012",
+      "name": "ThaiExpress",
+      "asset": "brand_logos/f_012.png",
+      "width": 192,
+      "height": 168,
+      "sourceUrl": "https://www.aeonmall-binhtan.com.vn/wp-content/uploads/2018/12/thai-epress-logo.png",
+      "sourcePage": "https://www.aeonmall-binhtan.com.vn/danh-muc-cua-hang/thaiexpress",
+      "license": "Brand trademark; no open artwork license asserted",
+      "sourceSha256": "939f3b49d0d3fadd69799158183989856cd0818f4afb5c19a782df43bc60823d",
+      "sha256": "c449e9b7d516e2a7d80c2e69636407ec01d2cbb082f62a609f3cd2715efb542c",
+      "bytes": 18240,
+      "transforms": [
+        "Edge-connected near-white directory matte made transparent; enclosed whites preserved"
+      ]
+    },
+    {
+      "storeId": "F-013",
+      "name": "Starbucks",
+      "asset": "brand_logos/f_013.png",
+      "width": 192,
+      "height": 170,
+      "sourceUrl": "https://www.aeonmall-binhtan.com.vn/wp-content/uploads/2021/11/starbucks-logo.png",
+      "sourcePage": "https://www.aeonmall-binhtan.com.vn/danh-muc-cua-hang/starbucks",
+      "license": "Brand trademark; no open artwork license asserted",
+      "sourceSha256": "0b255ac985f02d00bdeb0a8ffbe02b548a08ec3379a765c854291e6e3384b06f",
+      "sha256": "5f65957eb5cf3c189aa159fe2e4950f06c7681c558b611698472d1ab9201c56a",
+      "bytes": 34995,
+      "transforms": [
+        "Edge-connected near-white directory matte made transparent; enclosed whites preserved"
+      ]
+    },
+    {
+      "storeId": "F-014",
+      "name": "Highlands Coffee",
+      "asset": "brand_logos/f_014.png",
+      "width": 192,
+      "height": 148,
+      "sourceUrl": "https://www.aeonmall-binhtan.com.vn/wp-content/uploads/2018/12/highlands-coffee-logo.png",
+      "sourcePage": "https://www.aeonmall-binhtan.com.vn/danh-muc-cua-hang/highlands-coffee",
+      "license": "Brand trademark; no open artwork license asserted",
+      "sourceSha256": "da37233f32fbaea072443beb88df516c41fa341b7c8fded076b402cdc7a1ab7c",
+      "sha256": "8283169d0a3f78c2349972c89685c7ef20ee0dd734be016c0a69945923c383d3",
+      "bytes": 35287,
+      "transforms": [
+        "Edge-connected near-white directory matte made transparent; enclosed whites preserved"
+      ]
+    },
+    {
+      "storeId": "F-015",
+      "name": "Phúc Long",
+      "asset": "brand_logos/f_015.png",
+      "width": 192,
+      "height": 192,
+      "sourceUrl": "https://aeonmall-review-rikkei.cdn.vccloud.vn/public/wp/16/tenants/8LEjlbXQMpEfuu229cZm8YBDo7kX44cJOch3eydd.jpg",
+      "sourcePage": "https://aeonmall-tanphuceladon.com.vn/danh-muc-cua-hang/phuc-long",
+      "license": "Brand trademark; no open artwork license asserted",
+      "sourceSha256": "e4604d00397df33ac346cbb4cedb02c6314a4f17c146a2eafed3a1905c9c305d",
+      "sha256": "7ed0deb50b843084a6444787f16e299648ab3e459c10c63ec931853c787dfdb7",
+      "bytes": 23020,
+      "transforms": []
+    },
+    {
+      "storeId": "F-016",
+      "name": "McDonald's",
+      "asset": "brand_logos/f_016.png",
+      "width": 192,
+      "height": 192,
+      "sourceUrl": "https://www.aeonmall-binhtan.com.vn/wp-content/uploads/2021/11/mcdonalds-logo.png",
+      "sourcePage": "https://www.aeonmall-binhtan.com.vn/danh-muc-cua-hang/mcdonalds",
+      "license": "Brand trademark; no open artwork license asserted",
+      "sourceSha256": "11b0261e3642f3408570ccd9264fb615eb2df2f9012d91a3d5d868afd60ea6fc",
+      "sha256": "df6eca3e2cd4a5572dd473dd50be4d83a4a94c222823f18764740b0505a19905",
+      "bytes": 9349,
+      "transforms": [
+        "Edge-connected near-white directory matte made transparent; enclosed whites preserved"
+      ]
+    },
+    {
+      "storeId": "F-017",
+      "name": "KFC",
+      "asset": "brand_logos/f_017.png",
+      "width": 192,
+      "height": 192,
+      "sourceUrl": "https://www.aeonmall-binhtan.com.vn/wp-content/uploads/2018/12/kfc-logo.png",
+      "sourcePage": "https://www.aeonmall-binhtan.com.vn/danh-muc-cua-hang/kfc",
+      "license": "Brand trademark; no open artwork license asserted",
+      "sourceSha256": "88c30f32247550064390a030cb894c3a250cebbf8091af81b012b2d60d8319c1",
+      "sha256": "8ec70af8cf30e9d82225004b092a06cae39899c59ea176675649f0280052484f",
+      "bytes": 25159,
+      "transforms": [
+        "Edge-connected near-white directory matte made transparent; enclosed whites preserved"
+      ]
+    },
+    {
+      "storeId": "F-018",
+      "name": "Texas Chicken",
+      "asset": "brand_logos/f_018.png",
+      "width": 192,
+      "height": 191,
+      "sourceUrl": "https://www.aeonmall-binhtan.com.vn/wp-content/uploads/2018/12/texas-chicken-logo.png",
+      "sourcePage": "https://www.aeonmall-binhtan.com.vn/danh-muc-cua-hang/texas-chicken",
+      "license": "Brand trademark; no open artwork license asserted",
+      "sourceSha256": "a0fdd5a142c68fece1de2641bf771b570039bf03161909df1172971235e39684",
+      "sha256": "5beb337fc66a3f9f574121e64f04858117e542c1a8f9325bb5eb6fb0cf3c2b1b",
+      "bytes": 30170,
+      "transforms": [
+        "Edge-connected near-white directory matte made transparent; enclosed whites preserved"
+      ]
+    },
+    {
+      "storeId": "F-019",
+      "name": "BreadTalk",
+      "asset": "brand_logos/f_019.png",
+      "width": 192,
+      "height": 52,
+      "sourceUrl": "https://www.aeonmall-binhtan.com.vn/wp-content/uploads/2018/12/breadtalk-logo.png",
+      "sourcePage": "https://www.aeonmall-binhtan.com.vn/danh-muc-cua-hang/breadtalk",
+      "license": "Brand trademark; no open artwork license asserted",
+      "sourceSha256": "f309293a452f3fa4f89c727a042ddbe4a1ab9e049f3ec3ce994bf0fe167bc931",
+      "sha256": "1d5baf8853bdfabb7a48d740d4707dc1f80bfa6bae9b7b164565a6cfd9d8e670",
+      "bytes": 7970,
+      "transforms": [
+        "Edge-connected near-white directory matte made transparent; enclosed whites preserved"
+      ]
+    },
+    {
+      "storeId": "F-020",
+      "name": "KOI Thé",
+      "asset": "brand_logos/f_020.png",
+      "width": 192,
+      "height": 46,
+      "sourceUrl": "https://aeonmall-review-rikkei.cdn.vccloud.vn/public/wp/16/tenants/jLDPsNVVzZceeiGIeICXXWn1UqpoKf94yIvri6Ed.png",
+      "sourcePage": "https://aeonmall-tanphuceladon.com.vn/danh-muc-cua-hang/koi-the",
+      "license": "Brand trademark; no open artwork license asserted",
+      "sourceSha256": "271df0cdfdf822db1467673e70ddff05fc82eb8e276fa3f8a10d14be6e403c04",
+      "sha256": "881f7a749ca579d486f5a411cc4d2e4aa95ae5741849805abe9d75720ffd8f22",
+      "bytes": 5351,
+      "transforms": []
+    }
+  ]
+}

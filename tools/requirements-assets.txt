@@ -1,0 +1,3 @@
+# Optional offline asset refresh/validation only; never required by Gradle/APK.
+Pillow==13.0.0
+PyMuPDF==2.2

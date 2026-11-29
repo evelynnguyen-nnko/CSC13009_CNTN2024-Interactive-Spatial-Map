@@ -8,6 +8,7 @@ import androidx.lifecycle.AndroidViewModel;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 import com.example.florea.data.MallRepository;
+import com.example.florea.data.BrandAssets;
 import com.example.florea.map.Viewport;
 import com.example.florea.model.MallData;
 import java.util.concurrent.ExecutorService;
@@ -22,14 +23,16 @@ public final class MapViewModel extends AndroidViewModel {
     private final Handler main = new Handler(Looper.getMainLooper());
     private MapState actions;
     private Viewport viewport;
+    private BrandAssets brandAssets;
 
     public MapViewModel(Application application) {
         super(application);
         loader.execute(() -> {
             try {
                 MallData scene = new MallRepository().load(application.getAssets());
+                BrandAssets artwork = BrandAssets.load(application.getAssets());
                 MapState model = new MapState(scene);
-                main.post(() -> { actions = model; data.setValue(scene); publish(); });
+                main.post(() -> { brandAssets = artwork; actions = model; data.setValue(scene); publish(); });
             }
             catch (Exception error) {
                 Log.e("Florea", "Cannot load local map assets", error);
@@ -41,6 +44,7 @@ public final class MapViewModel extends AndroidViewModel {
     public LiveData<MallData> getData() { return data; }
     public LiveData<MapState.Snapshot> getUi() { return ui; }
     public LiveData<Boolean> getLoadFailed() { return loadFailed; }
+    public BrandAssets getBrandAssets() { return brandAssets; }
 
     public Viewport getViewport(MallData scene) {
         if (viewport == null) viewport = new Viewport(scene.outline.left, scene.outline.top,

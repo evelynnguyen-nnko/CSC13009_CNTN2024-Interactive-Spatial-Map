@@ -3,6 +3,13 @@
     <style name="Base.Theme.FLOREA" parent="Theme.Material3.Light.NoActionBar">
         <item name="colorPrimary">@color/forest_green</item>
         <item name="colorOnPrimary">@color/ivory_paper</item>
+        <item name="colorSecondary">@color/olive_green</item>
+        <item name="colorOutline">@color/sage_green</item>
+        <item name="colorSurface">@color/ivory_paper</item>
+        <item name="colorOnSurface">@color/forest_green</item>
+        <item name="fontFamily">@font/be_vietnam_pro</item>
+        <item name="android:fontFamily">@font/be_vietnam_pro</item>
+        <item name="android:windowBackground">@color/ivory_paper</item>
         <item name="android:windowLightStatusBar">true</item>
         <!-- Customize your dark theme here. -->
         <!-- <item name="colorPrimary">@color/my_dark_primary</item> -->

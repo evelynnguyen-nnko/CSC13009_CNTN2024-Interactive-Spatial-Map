@@ -1,5 +1,6 @@
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
-    <TextView android:id="@+id/empty_title" android:layout_width="match_parent" android:layout_height="wrap_content" android:fontFamily="serif" android:textSize="22sp" android:textColor="@color/forest_green" />
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
+    <ImageView android:layout_width="32dp" android:layout_height="32dp" android:layout_marginBottom="10dp" android:src="@drawable/ic_leaf" android:alpha="0.7" android:importantForAccessibility="no" />
+    <TextView android:id="@+id/empty_title" android:layout_width="match_parent" android:layout_height="wrap_content" app:fontFamily="@font/cormorant_garamond_medium" android:textSize="26sp" android:textColor="@color/forest_green" />
     <TextView android:id="@+id/empty_body" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:textSize="14sp" android:textColor="@color/olive_green" android:lineSpacingExtra="4dp" />
     <com.google.android.material.button.MaterialButton android:id="@+id/empty_action" style="@style/Widget.Material3.Button.OutlinedButton" android:layout_width="wrap_content" android:layout_height="48dp" android:layout_marginTop="14dp" android:text="@string/explore_map" />
 </LinearLayout>

@@ -1,5 +1,6 @@
 <resources>
     <string name="app_name">Floréa</string>
+    <string name="brand_descriptor">SHOPPING GALLERY</string>
     <string name="reset_view">Reset view</string>
     <string name="map_loading">Loading ground floor…</string>
     <string name="map_subtitle">GROUND FLOOR · %1$d STORES</string>
@@ -60,5 +61,10 @@
     <string name="legend_selected">Dark outline · Selected</string>
     <string name="legend_saved">Heart · Saved</string>
     <string name="legend_filtered">Faded · Outside filter</string>
-    <string name="legend_facilities">IN Entrance · WC Restroom · i Information · ATM\nGreen court: garden · Blue circle: fountain\nGreen dots: trees · Small tables: dining seats\nA–F: geographic zones</string>
+    <string name="legend_hover">Gold outline · Pointer hover</string>
+    <string name="facility_entrance">Entrance</string>
+    <string name="facility_restroom">Restroom</string>
+    <string name="facility_atm">ATM</string>
+    <string name="facility_information">Information</string>
+    <string name="legend_facilities">Zoom in for facility icons and store labels.\nGreen court: garden · Blue circle: fountain\nGreen dots: trees · Small tables: dining seats\nA–F: geographic zones</string>
 </resources>

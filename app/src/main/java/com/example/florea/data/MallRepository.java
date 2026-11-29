@@ -37,7 +37,8 @@ public final class MallRepository {
                     s.getString("zoneId"), s.getString("kind"), s.getString("openingHours"),
                     s.getString("description"), Store.Status.valueOf(s.getString("status")),
                     shape(s.getJSONObject("geometry")), label.getDouble(0), label.getDouble(1),
-                    s.getDouble("labelRadius")));
+                    s.getDouble("labelRadius"), s.getJSONArray("statusPoint").getDouble(0),
+                    s.getJSONArray("statusPoint").getDouble(1)));
         }
         ArrayList<MallData.Label> zones = new ArrayList<>();
         JSONArray zoneArray = read(assets, "zones.json").getJSONArray("zones");

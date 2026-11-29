@@ -4,9 +4,11 @@ Bài giữa kỳ Phát triển phần mềm cho thiết bị di động: bản �
 
 ## Tiến độ
 
-**Phase 3 functional UI đã hoàn thành**, sau checkpoint Phase 1 revision 4 Katy Mills (`ff675ce`) và Phase 2 Canvas/core interaction. Có search/filter, favorites/saved, Legend và expandable Bottom Sheet đồng bộ. Giữ geometry, tenant, palette, typography direction Floréa; dừng review trước Phase 4 polish. [Kế hoạch](docs/implementation-plan.md) · [Đề gốc](docs/De_thi_giua_ky_CNTN2024.md) · [Brief](docs/project-brief.md).
+**Phase 4 polish đã hoàn thành**, sau Phase 3 (`0880d6e`): typography Cormorant Garamond/Be Vietnam Pro, icon Lucide, 104 logo local + 76 fallback tên, nhãn theo zoom, side panel landscape, selection highlight và hover chuột. Giữ 180 tenant, geometry, A–F và palette Floréa; tenant được gom theo cụm chức năng. Dừng review trước Phase 5. [Biên bản Phase 4](docs/phase-4-verification.md). [Kế hoạch](docs/implementation-plan.md) · [Đề gốc](docs/De_thi_giua_ky_CNTN2024.md) · [Brief](docs/project-brief.md).
 
 **Review local:** chạy `python tools/generate_mall.py`, mở `artifacts/previews/floor-plan-review.html` (kèm PNG/SVG cùng thư mục). [Báo cáo validation](docs/data-validation.md) · [Ghi chú mặt bằng](docs/floor-plan-review-notes.md). Đây là artifact duyệt dữ liệu, không phải app web.
+
+**Cụm chức năng:** tenant được gom theo ngành hàng trên đúng 180 parcel hiện có; giữ 5 anchors và mọi ranh/hành lang/khu A–F. `tools/retail_clusters.py` chứa phân bổ cụm. Không đổi ID/tên/category/trạng thái; vị trí và zoneId của tenant thường thay đổi. Được commit cùng Phase 4.
 `artifacts/` và `ref/` được ignore: không stage/commit ảnh, PDF, nháp, preview. Các preview cũ chuyển vào `artifacts/archive/`, đã bỏ khỏi cây Git hiện tại ở checkpoint `ff675ce`; không viết lại lịch sử Git. Chỉ commit khi chốt phase hoặc sinh viên yêu cầu rõ, không commit rải rác từng sửa/test.
 
 ## Build và chạy
@@ -21,7 +23,7 @@ $env:GRADLE_USER_HOME = "$env:USERPROFILE\.gradle"
 .\gradlew.bat :app:assembleDebug --offline --console=plain
 ```
 
-`--offline` dùng cache sẵn; máy mới cần mạng để Gradle tải dependencies/SDK. APK: `app/build/outputs/apk/debug/app-debug.apk`. Phase 3: build PASS, 24 unit tests PASS, 11 Android tests PASS; lint 0 errors/7 warnings. Xem [biên bản và lệnh kiểm tra](docs/phase-3-verification.md).
+`--offline` dùng cache sẵn; máy mới cần mạng để Gradle tải dependencies/SDK. APK: `app/build/outputs/apk/debug/app-debug.apk`. Phase 4: build PASS, 28 unit tests PASS, 13 Android tests PASS; lint 0 errors/7 warnings. Xem [biên bản và lệnh kiểm tra](docs/phase-4-verification.md) (Phase 3: [biên bản](docs/phase-3-verification.md)).
 
 Test nhanh trên emulator Windows: đặt chuột trong bản đồ, giữ **Ctrl** để hiện hai điểm, giữ chuột trái và kéo **tăng khoảng cách hai điểm** để phóng to, kéo lại gần để thu nhỏ. Phóng to rồi kéo một ngón để pan; chạm gian hàng để chọn/bỏ chọn. Phần trăm ở góc Running Devices là tỷ lệ hiển thị điện thoại trong IDE.
 
@@ -43,7 +45,7 @@ Query tên/mã kết hợp AND category; store không khớp được làm mờ,
 
 ## Kiểm tra và nguồn
 
-[Checklist và tình trạng](docs/testing-checklist.md) · [Nguồn/ảnh tham khảo](docs/references/sources.md). Không có font/icon/artwork bên thứ ba mới được đóng gói ở Phase 0–1. Preview là artifact review, không thay thế Android Canvas.
+[Checklist và tình trạng](docs/testing-checklist.md) · [Nguồn/ảnh tham khảo](docs/references/sources.md). Phase 4 đóng gói local: font Cormorant Garamond/Be Vietnam Pro (OFL), icon Lucide/Lucide Lab (ISC) và 104 logo PNG thương hiệu; nguồn/giấy phép ở [brand-asset-sources](docs/references/brand-asset-sources.md) và [ui-asset-sources](docs/references/ui-asset-sources.json). Logo chỉ để minh họa; 76 gian dùng tên làm fallback. Không có mạng khi chạy app. Preview là artifact review, không thay thế Android Canvas.
 
 Tạo lại dữ liệu và kiểm tra (Python 3.13 đã dùng tại máy hiện tại; Shapely chỉ cho công cụ offline, Pillow tùy chọn cho PNG):
 
@@ -76,3 +78,5 @@ Input geometry ở `tools/katy_geometry.json` và `tools/floor_plan.py`, tenant 
 | 29/11/2026 — p2 pinch-out review | OpenAI Codex: tái hiện và sửa pinch không thu nhỏ hết | MallMapView, Android regression test và docs; AGENTS ghi quy tắc chỉ commit khi chốt phase | Test mới tái hiện dừng 1,0509× do detector ngừng callback ở span nhỏ; test cũ mới phủ zoom vào/Reset | Tiếp tục span/focus cho đến hết cử chỉ; build PASS, 14 unit tests PASS, 6 Android tests PASS. Sau đó được sinh viên cho phép gộp vào checkpoint Phase 1 revision 4 `ff675ce` |
 | 29/11/2026 — p1 revision 4 | OpenAI Codex: đổi layout sang PDF Katy Mills theo yêu cầu; giữ tenant và style Floréa | import_katy.py, katy_geometry.json, floor_plan.py, generator/validator/preview, 4 assets, Android data fixtures và docs | PDF có nét viền kép/lớp màu chồng; chuẩn hóa stroke và shared edges. Ba cặp gian được ghép; một counter làm information service. Grid thô bỏ sót đường chéo nên dùng exact topology | 10 Python tests, 14 Java unit tests, 6 Android tests PASS; build PASS. Sinh viên duyệt cả phân khu địa lý và yêu cầu commit; checkpoint `ff675ce` đã push, preview/ảnh nguồn ở artifacts được ignore |
 | 29/11/2026 — p3 | OpenAI Codex: triển khai UI/shared state theo đề và bốn draft screenshots | MapState/ViewModel, MainActivity/XML, SheetAdapter/LegendDialog, filter/favorite rendering, Locate, unit/Android tests và docs | Coordinator đặt sheet tạm ở y=0 gây resize sai/zoom lệch; Locate đôi lúc mắc khi IME/sheet kết thúc layout. Đã đọc top/retry Locate sau layout/insets; probe tạm đã gỡ. Chưa đo FPS/điện thoại thật, nhãn ngang khi sheet mở còn dày | Build + 24 unit + 11 Android tests PASS, lint 0 errors/7 warnings; xem snapshots dọc/ngang/details/saved/rỗng. Không sửa geometry/data. Dừng review trước Phase 4; video vẫn sinh viên phụ trách |
+| 29/11/2026 — functional cluster review | OpenAI Codex: gom ngành hàng theo yêu cầu mới, giữ hình mặt bằng | retail_clusters.py, generate_mall.py, stores.json, preview generator và ghi chú review | Home chia hai cụm quanh hai anchor; mã tenant ổn định không còn thể hiện vị trí. Không đổi ranh gian/đường đi hoặc UI style; chưa commit | Validator + 10 Python tests PASS; 180 parcel giữ geometry/frontage/label/status points, ba JSON không gian và 5 anchors không đổi. Build + 24 JVM tests (không đổi) xanh; 11 Android regression tests PASS với assignment cuối (41,77 giây), log local trong artifacts/testing. Agent xem preview mới |
+| 29/11/2026 — p4 | OpenAI Codex: typography, icon Lucide, logo local, nhãn theo zoom, landscape side panel, selection/hover | Typography/FacilityIcons/BrandAssets/LabelPolicy, MapRenderer/MallMapView, layouts, res/font, drawables, brand_logos + manifest, tools asset/validator, tests, docs | Lucide SVG arc flags làm crash inflate; cache vượt 12 MiB; Locate chờ sau IME; theme override font; emulator SIGSEGV libhwui khi vẽ text trong clipPath, đổi sang clipRect rồi cold boot; ID bị cắt trên gian nhỏ. Wikimedia 429 nên 76 gian dùng tên fallback. Chưa đo FPS/máy thật | Build + 28 unit + 13 Android tests PASS, lint 0 errors/7 warnings, validators PASS, cache 8.104.276 byte; xem snapshot native View. Chi tiết docs/phase-4-verification.md |

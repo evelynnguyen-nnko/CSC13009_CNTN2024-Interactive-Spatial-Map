@@ -1,0 +1,117 @@
+[
+  {
+    "file": "res/font/be_vietnam_pro_regular.ttf",
+    "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/bevietnampro/BeVietnamPro-Regular.ttf",
+    "sha256": "cd1ef6e9d7db28ad5cdb88a65ccbe693870e60d340b791f349d248342b4fe4c3",
+    "bytes": 132948
+  },
+  {
+    "file": "res/font/be_vietnam_pro_semibold.ttf",
+    "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/bevietnampro/BeVietnamPro-SemiBold.ttf",
+    "sha256": "bd8e27eb02720b9d91e59e4f10a90878643219f25ce6a8d9a4f06a8a88d3bb71",
+    "bytes": 136736
+  },
+  {
+    "file": "res/font/cormorant_garamond_medium.ttf",
+    "url": "https://raw.githubusercontent.com/CatharsisFonts/Cormorant/master/fonts/ttf/CormorantGaramond-Medium.ttf",
+    "sha256": "d20258ecf7fcbe046e0dd1703791974110031c685a56c16caf6728b8fcc3fffe",
+    "bytes": 1060156
+  },
+  {
+    "file": "assets/licenses/be-vietnam-pro-OFL.txt",
+    "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/bevietnampro/OFL.txt",
+    "sha256": "6b7f8f73609a25ea78c891e34cf37b06f8a676b7ea986e941e43b009110f2a85",
+    "bytes": 4397
+  },
+  {
+    "file": "assets/licenses/cormorant-OFL.txt",
+    "url": "https://raw.githubusercontent.com/CatharsisFonts/Cormorant/master/OFL.txt",
+    "sha256": "60700d351cac4650c51f3f9db318d2a420f8b45052dba2715eb5fec41f0f6956",
+    "bytes": 4387
+  },
+  {
+    "file": "assets/licenses/lucide-ISC.txt",
+    "url": "https://raw.githubusercontent.com/lucide-icons/lucide/44bfe3f3ba0ec3667e1d282aa639e9f1c9bfb975/LICENSE",
+    "sha256": "b495047bd93a9b06913511076f504daba17d5bbeb3e0650f3bb53a4220329c57",
+    "bytes": 3208
+  },
+  {
+    "file": "app\\src\\main\\res\\drawable\\ic_search.xml",
+    "url": "https://raw.githubusercontent.com/lucide-icons/lucide/44bfe3f3ba0ec3667e1d282aa639e9f1c9bfb975/icons/search.svg",
+    "sha256": "283d371c2e433817bb9c0c8310caa6c77fa4177c0f4f1168d9c83b97af7389dc",
+    "transformation": "SVG elements to Android VectorDrawable; stroke 1.8, forest tint"
+  },
+  {
+    "file": "app\\src\\main\\res\\drawable\\ic_close.xml",
+    "url": "https://raw.githubusercontent.com/lucide-icons/lucide/44bfe3f3ba0ec3667e1d282aa639e9f1c9bfb975/icons/x.svg",
+    "sha256": "4a9cdab38fbb96162e7dace28e33f4ca0e49d8963a6162abc3d4691b7d675117",
+    "transformation": "SVG elements to Android VectorDrawable; stroke 1.8, forest tint"
+  },
+  {
+    "file": "app\\src\\main\\res\\drawable\\ic_chevron.xml",
+    "url": "https://raw.githubusercontent.com/lucide-icons/lucide/44bfe3f3ba0ec3667e1d282aa639e9f1c9bfb975/icons/chevron-up.svg",
+    "sha256": "d09f13fcbef3c493ead7e4663b5ee91804fec38d5edb5e7cc3acfbd547641cf4",
+    "transformation": "SVG elements to Android VectorDrawable; stroke 1.8, forest tint"
+  },
+  {
+    "file": "app\\src\\main\\res\\drawable\\ic_heart_outline.xml",
+    "url": "https://raw.githubusercontent.com/lucide-icons/lucide/44bfe3f3ba0ec3667e1d282aa639e9f1c9bfb975/icons/heart.svg",
+    "sha256": "70af5f30be9fcb500b852556b38dcdf8c04a4ba81fd262534fb0336bd39b3b52",
+    "transformation": "SVG elements to Android VectorDrawable; stroke 1.8, forest tint"
+  },
+  {
+    "file": "app\\src\\main\\res\\drawable\\ic_locate.xml",
+    "url": "https://raw.githubusercontent.com/lucide-icons/lucide/44bfe3f3ba0ec3667e1d282aa639e9f1c9bfb975/icons/map-pin.svg",
+    "sha256": "16f1042a62f1bda20ebab8bfc1cb79c0be285c980dea6c2c733a17902631405b",
+    "transformation": "SVG elements to Android VectorDrawable; stroke 1.8, forest tint"
+  },
+  {
+    "file": "app\\src\\main\\res\\drawable\\ic_reset.xml",
+    "url": "https://raw.githubusercontent.com/lucide-icons/lucide/44bfe3f3ba0ec3667e1d282aa639e9f1c9bfb975/icons/rotate-ccw.svg",
+    "sha256": "622685386ab4017eabfde01cd74550a20b1924df233b353f73b6b155371f2afd",
+    "transformation": "SVG elements to Android VectorDrawable; stroke 1.8, forest tint"
+  },
+  {
+    "file": "app\\src\\main\\res\\drawable\\ic_legend.xml",
+    "url": "https://raw.githubusercontent.com/lucide-icons/lucide/44bfe3f3ba0ec3667e1d282aa639e9f1c9bfb975/icons/info.svg",
+    "sha256": "bc977a64eb96f3e9c1041ffd09a3fceb70e3e65c02b571f76064062ed31f3cb9",
+    "transformation": "SVG elements to Android VectorDrawable; stroke 1.8, forest tint"
+  },
+  {
+    "file": "app\\src\\main\\res\\drawable\\ic_leaf.xml",
+    "url": "https://raw.githubusercontent.com/lucide-icons/lucide/44bfe3f3ba0ec3667e1d282aa639e9f1c9bfb975/icons/leaf.svg",
+    "sha256": "ac2b65d8d35b5038c9388cd1f161e74570fce6ef6a4c3d99a6b0c2bd68e0cb28",
+    "transformation": "SVG elements to Android VectorDrawable; stroke 1.8, forest tint"
+  },
+  {
+    "file": "app\\src\\main\\res\\drawable\\ic_entrance.xml",
+    "url": "https://raw.githubusercontent.com/lucide-icons/lucide/44bfe3f3ba0ec3667e1d282aa639e9f1c9bfb975/icons/door-open.svg",
+    "sha256": "1bddb273d0893f65778e2a58aa1af66c8129d8d7634a3552d95be66191ea7526",
+    "transformation": "SVG elements to Android VectorDrawable; stroke 1.8, forest tint"
+  },
+  {
+    "file": "app\\src\\main\\res\\drawable\\ic_restroom.xml",
+    "url": "https://raw.githubusercontent.com/lucide-icons/lucide/44bfe3f3ba0ec3667e1d282aa639e9f1c9bfb975/icons/toilet.svg",
+    "sha256": "29fe55e79c33ad7cf39b53637e9406e24456b3812ff5e265dc910c625e7a7108",
+    "transformation": "SVG elements to Android VectorDrawable; stroke 1.8, forest tint"
+  },
+  {
+    "file": "app\\src\\main\\res\\drawable\\ic_atm.xml",
+    "url": "https://raw.githubusercontent.com/lucide-icons/lucide/44bfe3f3ba0ec3667e1d282aa639e9f1c9bfb975/icons/banknote.svg",
+    "sha256": "212d628014554424ec0041ab56e8869149d255b7077cfd6977d4ab2be32e8cb1",
+    "transformation": "SVG elements to Android VectorDrawable; stroke 1.8, forest tint"
+  },
+  {
+    "file": "app\\src\\main\\res\\drawable\\ic_facility_info.xml",
+    "url": "https://raw.githubusercontent.com/lucide-icons/lucide/44bfe3f3ba0ec3667e1d282aa639e9f1c9bfb975/icons/info.svg",
+    "sha256": "bc977a64eb96f3e9c1041ffd09a3fceb70e3e65c02b571f76064062ed31f3cb9",
+    "transformation": "SVG elements to Android VectorDrawable; stroke 1.8, forest tint"
+  },
+  {
+    "file": "app/src/main/res/drawable/ic_escalator.xml",
+    "url": "https://raw.githubusercontent.com/lucide-icons/lucide-lab/main/icons/escalator-arrow-up-right.svg",
+    "sha256": "aefb59e01026b0e6ac509395b77cb5add05c6b6b4cdea36e6c54c8f6b5745663",
+    "gitBlobSha": "5465df57680520c91f412c736b6b22a832d955bc",
+    "transformation": "Lucide Lab SVG to matching VectorDrawable, stroke 1.8; no escalator placed on the single-level map"
+  }
+]

@@ -118,7 +118,7 @@ def render():
     text(220,1610,"Closed",18,anchor="start")
     text(344,1610,"Unavailable   |   IN Entrance · WC Restroom · i Information · ATM · R Rest area",18,anchor="start")
     text(90,1650,"Katy Mills layout adaptation · Floréa tenants and styling · All hours and states are mock data.",17,anchor="start")
-    text(90,1690,"PHASE 1 UPDATE REVIEW  /  Canvas interaction retained; functional UI follows in Phase 3.",16,anchor="start")
+    text(90,1690,"FUNCTIONAL CLUSTER REVIEW  /  Existing Katy Mills footprints and geographic zones unchanged.",16,anchor="start")
     svg.append('</svg>')
     (DOCS/"floor-plan-preview.svg").write_text("\n".join(svg)+"\n",encoding="utf-8")
     rows=[]
@@ -131,7 +131,7 @@ body{margin:0;background:#F5F1E6;color:#294536;font:15px Arial,sans-serif}main{m
 h1{font:48px Georgia,serif;margin:0 0 8px}p{line-height:1.5}a{color:inherit}section{background:#fffcf5;border:1px solid #c9cebe;padding:20px;margin:24px 0}
 img{display:block;width:100%;height:auto}table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;padding:10px;border-bottom:1px solid #ddd}
 thead{background:#dce3d2}input{padding:12px;width:min(90%,450px);border:1px solid #8b9d7c;background:#fffdf8;font:inherit}.scroll{overflow:auto}
-</style><main><h1>Floréa</h1><p>Phase 1 · 180 stores · One floor · 5 anchors · Winding promenade</p>
+</style><main><h1>Floréa</h1><p>Functional clusters · 180 stores · One floor · 5 fixed anchors · Unchanged Katy Mills footprints</p>
 <p>This is a review artifact generated from Android JSON assets, not the submitted app. <a href="floor-plan-preview.svg">Open full SVG to zoom into labels</a>.</p>
 <section><img src="floor-plan-preview.svg" alt="Floréa floor plan with category colors, unit labels, walkways and gardens"></section>
 <h2>Store directory</h2><p>All unit IDs and full names. Search this table to review a tenant, category, zone or shape.</p>
@@ -230,7 +230,7 @@ def render_png(layout,stores,zones,facilities,colors):
     text(220,1610,"Closed",18,anchor="lm")
     text(344,1610,"Unavailable   |   IN Entrance · WC Restroom · i Information · ATM · R Rest area",18,anchor="lm")
     text(90,1650,"Katy Mills layout adaptation · Floréa tenants and styling · All hours and states are mock data.",17,anchor="lm")
-    text(90,1690,"PHASE 1 UPDATE REVIEW  /  Canvas interaction retained; functional UI follows in Phase 3.",16,anchor="lm")
+    text(90,1690,"FUNCTIONAL CLUSTER REVIEW  /  Existing Katy Mills footprints and geographic zones unchanged.",16,anchor="lm")
     image.save(DOCS/"floor-plan-preview.png",optimize=True)
 
 

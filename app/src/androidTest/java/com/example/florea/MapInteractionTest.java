@@ -10,6 +10,9 @@ import android.view.MotionEvent;
 import android.view.View;
 import android.widget.EditText;
 import android.widget.TextView;
+import android.widget.ImageView;
+import android.graphics.drawable.BitmapDrawable;
+import com.example.florea.data.BrandAssets;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.test.core.app.ActivityScenario;
@@ -56,7 +59,7 @@ public class MapInteractionTest {
                 MallMapView map = a.findViewById(R.id.mall_map);
                 View panel = a.findViewById(R.id.bottom_sheet);
                 ready.set(map.getMapData() != null && map.getViewport().isReady() && map.getHeight() > 0
-                        && map.getHeight() == panel.getTop() && panel.getHeight() == panel.getLayoutParams().height
+                        && mapBoundsReady(a) && panel.getHeight() == panel.getLayoutParams().height
                         && sheetState(a) == BottomSheetBehavior.STATE_COLLAPSED);
             });
             return ready.get();
@@ -297,7 +300,7 @@ public class MapInteractionTest {
             assertEquals("HOME_LIFESTYLE", ui.categoryId); assertEquals("E-001", ui.selectedId);
             assertEquals(1, ui.favoriteIds.size()); assertEquals(1, ui.savedStores.size());
             assertEquals(MapState.SheetMode.SAVED, ui.mode); assertTrue(ui.expanded);
-            assertTrue(map(a).getBottom() <= a.findViewById(R.id.bottom_sheet).getTop());
+            assertTrue("Landscape map must stay left of the side sheet", mapBoundsReady(a));
             assertEquals("mu", ((EditText) a.findViewById(R.id.search_input)).getText().toString());
         });
         uiScreenshot("phase-3-landscape.png");
@@ -316,7 +319,82 @@ public class MapInteractionTest {
         scenario.onActivity(a -> assertEquals("MUJI", ui(a).query));
     }
 
+    @Test public void localLogosShareOneCacheAcrossDetailsResultsSavedAndRecreationWithNameFallback() {
+        BrandAssets[] original = new BrandAssets[1];
+        scenario.onActivity(a -> {
+            BrandAssets cache = new ViewModelProvider(a).get(MapViewModel.class).getBrandAssets(); original[0] = cache;
+            assertTrue(cache.size() >= 100); assertEquals(cache.size(), cache.getDecodedImages());
+            assertTrue("Bounded local bitmap memory", cache.getAllocationBytes() <= 12 * 1024 * 1024);
+            assertNotNull(cache.get("E-001")); assertNull(cache.get("not-a-store"));
+        });
+        tapStore("E-001"); clickView(R.id.favorite_button);
+        scenario.onActivity(a -> assertSame(original[0].get("E-001"),
+                ((BitmapDrawable) ((ImageView) a.findViewById(R.id.sheet_logo)).getDrawable()).getBitmap()));
+        clickView(R.id.expand_sheet); awaitExpanded(); awaitFirstRow();
+        assertFirstRowLogo(R.id.detail_logo, original[0].get("E-001")); uiScreenshot("phase-4-details.png");
+        clickView(R.id.saved_button); awaitExpanded(); assertFirstRowLogo(R.id.row_logo, original[0].get("E-001"));
+        uiScreenshot("phase-4-saved.png");
+        query("MUJI"); clickView(R.id.expand_sheet); awaitExpanded();
+        assertFirstRowLogo(R.id.row_logo, original[0].get("E-001")); uiScreenshot("phase-4-results.png");
+        scenario.recreate(); awaitExpanded();
+        scenario.onActivity(a -> assertSame(original[0], new ViewModelProvider(a).get(MapViewModel.class).getBrandAssets()));
+        clickFirstRow(R.id.row_locate); awaitLocated("E-001"); uiScreenshot("phase-4-logo-canvas.png");
+        query("Olive Atelier"); clickView(R.id.expand_sheet); awaitExpanded(); awaitFirstRow();
+        assertFirstRowText(R.id.row_name, "Olive Atelier");
+        scenario.onActivity(a -> {
+            RecyclerView.ViewHolder holder = ((RecyclerView) a.findViewById(R.id.sheet_list)).findViewHolderForAdapterPosition(0);
+            assertEquals(View.GONE, holder.itemView.findViewById(R.id.row_logo).getVisibility());
+        });
+        uiScreenshot("phase-4-name-fallback.png");
+        android.util.Log.i("FloreaAssetTest", "logos=" + original[0].size() + " decoded=" + original[0].getDecodedImages()
+                + " bitmapBytes=" + original[0].getAllocationBytes());
+    }
+
+    @Test public void mouseHoverHighlightsCorrectShapeAfterZoomAndDoesNotChangeSelectionOrBypassFilter() {
+        Bitmap[] before = new Bitmap[1], during = new Bitmap[1], restored = new Bitmap[1];
+        scenario.onActivity(a -> before[0] = capture(map(a)));
+        hoverStore("A-033", MotionEvent.ACTION_HOVER_MOVE);
+        scenario.onActivity(a -> {
+            assertEquals("A-033", map(a).getHoveredId()); assertNull(ui(a).selectedId); during[0] = capture(map(a));
+        });
+        assertFalse(before[0].sameAs(during[0]));
+        hoverStore("A-033", MotionEvent.ACTION_HOVER_EXIT);
+        scenario.onActivity(a -> { assertNull(map(a).getHoveredId()); restored[0] = capture(map(a)); });
+        assertTrue(before[0].sameAs(restored[0]));
+        before[0].recycle(); during[0].recycle(); restored[0].recycle();
+        pinch(false); hoverStore("A-033", MotionEvent.ACTION_HOVER_MOVE);
+        scenario.onActivity(a -> { assertEquals("A-033", map(a).getHoveredId()); assertNull(ui(a).selectedId); });
+        tapStore("A-033"); assertSelected("A-033"); uiScreenshot("phase-4-selected.png");
+        category("FOOD_BEVERAGE"); hoverStore("A-033", MotionEvent.ACTION_HOVER_MOVE);
+        scenario.onActivity(a -> { assertNull(map(a).getHoveredId()); assertNull(ui(a).selectedId); });
+    }
+
+    private void assertFirstRowLogo(int id, Bitmap expected) {
+        awaitFirstRow();
+        scenario.onActivity(a -> {
+            RecyclerView.ViewHolder holder = ((RecyclerView) a.findViewById(R.id.sheet_list)).findViewHolderForAdapterPosition(0);
+            ImageView logo = holder.itemView.findViewById(id); assertTrue(logo.isShown());
+            assertSame(expected, ((BitmapDrawable) logo.getDrawable()).getBitmap());
+        });
+    }
+
+    private void hoverStore(String id, int action) {
+        scenario.onActivity(a -> {
+            Store store = map(a).getMapData().storesById.get(id);
+            MotionEvent event = MotionEvent.obtain(SystemClock.uptimeMillis(), SystemClock.uptimeMillis(), action,
+                    (float) map(a).getViewport().screenX(store.labelX), (float) map(a).getViewport().screenY(store.labelY), 0);
+            event.setSource(InputDevice.SOURCE_MOUSE);
+            map(a).dispatchGenericMotionEvent(event); event.recycle();
+        });
+    }
+
     private MallMapView map(MainActivity a) { return a.findViewById(R.id.mall_map); }
+    private boolean mapBoundsReady(MainActivity a) {
+        View panel = a.findViewById(R.id.bottom_sheet), body = a.findViewById(R.id.map_body);
+        return a.getResources().getConfiguration().orientation == Configuration.ORIENTATION_LANDSCAPE
+                ? map(a).getHeight() == body.getHeight() && map(a).getWidth() > 0 && map(a).getRight() <= panel.getLeft()
+                : map(a).getHeight() == panel.getTop() && map(a).getWidth() == body.getWidth();
+    }
     private MapState.Snapshot ui(MainActivity a) { return new ViewModelProvider(a).get(MapViewModel.class).getUi().getValue(); }
     private int sheetState(MainActivity a) { return BottomSheetBehavior.from(a.findViewById(R.id.bottom_sheet)).getState(); }
     private void clickView(int id) {
@@ -343,7 +421,7 @@ public class MapInteractionTest {
     private void awaitSheetState(int expected) {
         await(() -> {
             AtomicBoolean ready = new AtomicBoolean();
-            scenario.onActivity(a -> ready.set(sheetState(a) == expected && map(a).getHeight() == a.findViewById(R.id.bottom_sheet).getTop()));
+            scenario.onActivity(a -> ready.set(sheetState(a) == expected && mapBoundsReady(a)));
             return ready.get();
         });
     }

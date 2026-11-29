@@ -31,8 +31,9 @@ SVG/PNG/HTML đều đọc cùng JSON, nằm trong artifacts/previews được G
 ## SHA-256 dữ liệu đã kiểm tra
 
 ```text
+e38323021f3b4fcd594e2cf4db31e25e5d634e3baf3045394386c11ddefe2dc5  brand_logos.json
 43efba7073418959b8008dc9b0e5e0e3a27933fa95b22d19a37c3f5cf624440b  facilities.json
 73a940e1464e2f8c0fdc54381be0ea4a0b36e899154022317f68684ce7300a4a  mall_layout.json
-61a5be681b559c634986f2d003b9694412cbfecbcc726d2fc0357316a14cae9b  stores.json
+e06054bed3a4b5be1881f20ec39f601faa17c096142c3d557e01724a3e289989  stores.json
 dcd3f1384835e7c040585c89bba970a79c6bac9b2282925eb9d379b4e6d82bc3  zones.json
 ```

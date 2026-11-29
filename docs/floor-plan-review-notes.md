@@ -4,6 +4,25 @@
 
 Preview là file local được generate và Git bỏ qua. Chạy `python tools/generate_mall.py` để tạo lại sau khi clone. Bản cũ nằm ở `artifacts/archive/revision-3/`.
 
+## Bản đang review — gom cụm chức năng sau Phase 3
+
+Sinh viên yêu cầu gom store cùng chức năng nhưng không thay hình mặt bằng. Đã sắp lại 175 tenant thường, giữ nguyên 5 anchor và toàn bộ 180 ranh gian. `mall_layout.json`, `zones.json`, `facilities.json` giữ nguyên; geometry/frontage/label/status point của từng **parcel** không đổi. ID/tên/category/trạng thái của từng **tenant** giữ nguyên; zoneId cập nhật theo vị trí mới, không suy ra từ tiền tố mã cửa hàng.
+
+| Cụm | Vị trí / số cửa hàng |
+|---|---|
+| Giải trí | 8, quanh CGV phía tây bắc; Timezone/tiNiWorld trong gian lớn |
+| Làm đẹp | 20, các dãy gần Garden Court và gallery phía tây |
+| Home & Lifestyle | 25, hai cụm quanh KOHNAN tây nam và MUJI đông bắc |
+| Ăn uống | 42, toàn bộ 17 counter/gian thuộc khu F và các dãy nhà hàng/café liền kề |
+| Phụ kiện/trang sức | 18, hai mặt gallery trung tâm–đông và dãy phía nam tương ứng |
+| Công nghệ | 12, một dãy tập trung ngay phía đông cụm phụ kiện |
+| Sách/dịch vụ | 10, hai nhà sách ở gian lớn phía nam và quầy dịch vụ gần cửa vào |
+| Thời trang/thể thao | 45, gallery bắc–đông và quanh UNIQLO/H&M; Decathlon dùng gian lớn cạnh UNIQLO |
+
+`tools/retail_clusters.py` chỉ định nhóm parcel, sau đó ưu tiên tenant cần diện tích lớn trong từng cụm. Không cắt/ghép gian, không đổi đường đi, Garden Court, Dining Terrace hay nhãn A–F. Đây là phân bổ mock, không suy diễn diện tích thuê thực của thương hiệu. Preview PNG/SVG/HTML đã xuất lại tại các link đầu trang; điều chỉnh này chưa commit, đang chờ sinh viên review. Phase 4 UI polish chưa bắt đầu.
+
+Kiểm tra cập nhật: validator + 10 Python tests PASS; so sánh trước/sau xác nhận ba JSON không gian và mọi thuộc tính hình học theo source parcel giữ nguyên. Build APK với assignment cuối PASS, 24 JVM tests không đổi vẫn xanh, 11 Android regression tests PASS (41,77 giây); kiểm tra đủ 180 label points, tap sau pan/zoom và luồng sheet/filter/saved/Locate/rotate. Log lượt mới ở `artifacts/testing/functional-clusters-android.txt` được ignore. Các mốc kiểm tra Android trong phần dưới là lịch sử của checkpoint trước.
+
 ## Phạm vi đã đổi
 
 Theo yêu cầu mới của sinh viên, thay mặt bằng tự dựng bằng bố cục của `MIDTERM/ref/katy mills.pdf` (directory ghi 11/07, không coi là map hiện hành). Đọc trực tiếp vector: đường bao, các cụm retail, vách ngăn, vòng hành lang và các cánh anchor. App vẫn vẽ từng shape trên một Canvas; không dùng ảnh PDF/preview thay bản đồ.

@@ -1,0 +1,1345 @@
+{
+  "retrievedOn": "2026-11-29",
+  "brands": [
+    {
+      "storeId": "A-001",
+      "name": "UNIQLO",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/9/92/UNIQLO_logo.svg",
+      "page": "https://commons.wikimedia.org/wiki/File:UNIQLO_logo.svg",
+      "sourceType": "Wikimedia Commons SVG",
+      "license": "Public domain",
+      "attribution": "Kashiwa Satō",
+      "fileTitle": "File:UNIQLO logo.svg"
+    },
+    {
+      "storeId": "A-002",
+      "name": "PEDRO",
+      "url": "https://aeonmall-review-rikkei.cdn.vccloud.vn/public/wp/15/tenants/dI6tmsbEfKkQvz2DOw81GbqzCIYTp1ItntLyUtMn.png",
+      "page": "https://www.aeonmall-binhtan.com.vn/danh-muc-cua-hang/pedro",
+      "sourceType": "AEON official tenant directory",
+      "license": "Brand trademark; no open artwork license asserted",
+      "attribution": "PEDRO"
+    },
+    {
+      "storeId": "A-003",
+      "name": "Watsons",
+      "url": "https://www.aeonmall-binhtan.com.vn/wp-content/uploads/2021/12/79972e98221ee940b00f.jpg",
+      "page": "https://www.aeonmall-binhtan.com.vn/danh-muc-cua-hang/watsons",
+      "sourceType": "AEON official tenant directory",
+      "license": "Brand trademark; no open artwork license asserted",
+      "attribution": "WATSONS"
+    },
+    {
+      "storeId": "A-004",
+      "name": "MINISO",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/4/46/Miniso_logo.svg",
+      "page": "https://commons.wikimedia.org/wiki/File:Miniso_logo.svg",
+      "sourceType": "Wikimedia Commons SVG",
+      "license": "Public domain",
+      "attribution": "Miniso",
+      "fileTitle": "File:Miniso logo.svg"
+    },
+    {
+      "storeId": "A-005",
+      "name": "Mango",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/1/10/Mango_Logo.svg",
+      "page": "https://commons.wikimedia.org/wiki/File:Mango_Logo.svg",
+      "sourceType": "Wikimedia Commons SVG",
+      "license": "Public domain",
+      "attribution": "Mango clothing",
+      "fileTitle": "File:Mango Logo.svg"
+    },
+    {
+      "storeId": "A-006",
+      "name": "Levi's",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/3/34/Levis-logo.svg",
+      "page": "https://commons.wikimedia.org/wiki/File:Levis-logo.svg",
+      "sourceType": "Wikimedia Commons SVG",
+      "license": "Public domain",
+      "attribution": "Unknown authorUnknown author",
+      "fileTitle": "File:Levis-logo.svg"
+    },
+    {
+      "storeId": "A-007",
+      "name": "Charles & Keith",
+      "url": "https://www.aeonmall-binhtan.com.vn/wp-content/uploads/2022/05/ck_logo.png",
+      "page": "https://www.aeonmall-binhtan.com.vn/danh-muc-cua-hang/charles-keith",
+      "sourceType": "AEON official tenant directory",
+      "license": "Brand trademark; no open artwork license asserted",
+      "attribution": "CHARLES & KEITH"
+    },
+    {
+      "storeId": "A-008",
+      "name": "Guardian",
+      "url": "https://aeonmall-review-rikkei.cdn.vccloud.vn/public/wp/16/tenants/hUKjLXanPPDXY50aQoZdRKChAFMyEn16eo8MyAaW.jpg",
+      "page": "https://aeonmall-tanphuceladon.com.vn/danh-muc-cua-hang/784",
+      "sourceType": "AEON official tenant directory",
+      "license": "Brand trademark; no open artwork license asserted",
+      "attribution": "GUARDIAN"
+    },
+    {
+      "storeId": "A-010",
+      "name": "Routine",
+      "url": "https://www.aeonmall-binhtan.com.vn/wp-content/uploads/2019/06/logo-routine.png",
+      "page": "https://www.aeonmall-binhtan.com.vn/danh-muc-cua-hang/routine",
+      "sourceType": "AEON official tenant directory",
+      "license": "Brand trademark; no open artwork license asserted",
+      "attribution": "ROUTINE"
+    },
+    {
+      "storeId": "A-011",
+      "name": "Nike",
+      "url": "https://www.aeonmall-binhtan.com.vn/wp-content/uploads/2018/12/nike.jpg",
+      "page": "https://www.aeonmall-binhtan.com.vn/danh-muc-cua-hang/nike",
+      "sourceType": "AEON official tenant directory",
+      "license": "Brand trademark; no open artwork license asserted",
+      "attribution": "NIKE"
+    },
+    {
+      "storeId": "A-012",
+      "name": "LYN",
+      "url": "https://www.aeonmall-binhtan.com.vn/wp-content/uploads/2022/11/lyn-logo.png",
+      "page": "https://www.aeonmall-binhtan.com.vn/danh-muc-cua-hang/lyn",
+      "sourceType": "AEON official tenant directory",
+      "license": "Brand trademark; no open artwork license asserted",
+      "attribution": "LYN"
+    },
+    {
+      "storeId": "A-014",
+      "name": "JYSK",
+      "url": "https://aeonmall-review-rikkei.cdn.vccloud.vn/public/wp/16/tenants/cEIZLaieg9w15Vr95tpsVJ2bVz0puLf3rXvZYbTa.jpg",
+      "page": "https://aeonmall-tanphuceladon.com.vn/danh-muc-cua-hang/jysk",
+      "sourceType": "AEON official tenant directory",
+      "license": "Brand trademark; no open artwork license asserted",
+      "attribution": "JYSK"
+    },
+    {
+      "storeId": "A-015",
+      "name": "Adidas",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/2/20/Adidas_Logo.svg",
+      "page": "https://commons.wikimedia.org/wiki/File:Adidas_Logo.svg",
+      "sourceType": "Wikimedia Commons SVG",
+      "license": "Public domain",
+      "attribution": "Adidas",
+      "fileTitle": "File:Adidas Logo.svg"
+    },
+    {
+      "storeId": "A-016",
+      "name": "New Balance",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/e/ea/New_Balance_logo.svg",
+      "page": "https://commons.wikimedia.org/wiki/File:New_Balance_logo.svg",
+      "sourceType": "Wikimedia Commons SVG",
+      "license": "Public domain",
+      "attribution": "New Balance",
+      "fileTitle": "File:New Balance logo.svg"
+    },
+    {
+      "storeId": "A-017",
+      "name": "Swarovski",
+      "url": "https://aeonmall-review-rikkei.cdn.vccloud.vn/public/wp/15/tenants/mJ8eG42Aup54X6yrDSEDApFh0hhqaNuXimjJHH4W.png",
+      "page": "https://www.aeonmall-binhtan.com.vn/danh-muc-cua-hang/swarovski",
+      "sourceType": "AEON official tenant directory",
+      "license": "Brand trademark; no open artwork license asserted",
+      "attribution": "SWAROVSKI"
+    },
+    {
+      "storeId": "A-019",
+      "name": "Lock&Lock",
+      "url": "https://www.aeonmall-binhtan.com.vn/wp-content/uploads/2018/12/logo-locklock-2020-345x280px.jpg",
+      "page": "https://www.aeonmall-binhtan.com.vn/danh-muc-cua-hang/lock-lock",
+      "sourceType": "AEON official tenant directory",
+      "license": "Brand trademark; no open artwork license asserted",
+      "attribution": "LOCK&LOCK"
+    },
+    {
+      "storeId": "A-020",
+      "name": "Skechers",
+      "url": "https://www.aeonmall-binhtan.com.vn/wp-content/uploads/2019/09/skechers-logo.png",
+      "page": "https://www.aeonmall-binhtan.com.vn/danh-muc-cua-hang/sketchers",
+      "sourceType": "AEON official tenant directory",
+      "license": "Brand trademark; no open artwork license asserted",
+      "attribution": "SKECHERS"
+    },
+    {
+      "storeId": "A-021",
+      "name": "ASICS",
+      "url": "https://www.aeonmall-tanphuceladon.com.vn/wp-content/uploads/2019/04/asics.jpg",
+      "page": "https://aeonmall-tanphuceladon.com.vn/danh-muc-cua-hang/asics",
+      "sourceType": "AEON official tenant directory",
+      "license": "Brand trademark; no open artwork license asserted",
+      "attribution": "ASICS"
+    },
+    {
+      "storeId": "A-022",
+      "name": "IJC",
+      "url": "https://aeonmall-review-rikkei.cdn.vccloud.vn/public/wp/15/tenants/Ojrf7RLS3bUVdXdtA2K1nsh8jk3l8A6Plw4feKQU.png",
+      "page": "https://www.aeonmall-binhtan.com.vn/danh-muc-cua-hang/IJC",
+      "sourceType": "AEON official tenant directory",
+      "license": "Brand trademark; no open artwork license asserted",
+      "attribution": "IJC"
+    },
+    {
+      "storeId": "A-025",
+      "name": "An Phước",
+      "url": "https://aeonmall-review-rikkei.cdn.vccloud.vn/public/wp/16/tenants/kOxd1QpgC4dVr9CVH2detNRhy2YCJAqMellmr3FX.jpg",
+      "page": "https://aeonmall-tanphuceladon.com.vn/danh-muc-cua-hang/966",
+      "sourceType": "AEON official tenant directory",
+      "license": "Brand trademark; no open artwork license asserted",
+      "attribution": "AN PHƯỚC - PIERRE CARDIN"
+    },
+    {
+      "storeId": "A-026",
+      "name": "H&M",
+      "url": "https://aeonmall-review-rikkei.cdn.vccloud.vn/public/wp/16/tenants/97iaG68ENOyiS0o7DuuvkcETP433w25xfzzh1FGz.jpg",
+      "page": "https://aeonmall-tanphuceladon.com.vn/danh-muc-cua-hang/hm",
+      "sourceType": "AEON official tenant directory",
+      "license": "Brand trademark; no open artwork license asserted",
+      "attribution": "H&M"
+    },
+    {
+      "storeId": "E-001",
+      "name": "MUJI",
+      "url": "https://aeonmall-review-rikkei.cdn.vccloud.vn/public/wp/16/tenants/WIEHv8lpPSb7lZHh2Wokjy94n8ICDnqmIF1DYB18.png",
+      "page": "https://aeonmall-tanphuceladon.com.vn/danh-muc-cua-hang/-muji-viet-nam",
+      "sourceType": "AEON official tenant directory",
+      "license": "Brand trademark; no open artwork license asserted",
+      "attribution": "MUJI VIỆT NAM"
+    },
+    {
+      "storeId": "E-002",
+      "name": "FAHASA",
+      "url": "https://www.aeonmall-binhtan.com.vn/wp-content/uploads/2018/12/fahasa.jpg",
+      "page": "https://www.aeonmall-binhtan.com.vn/danh-muc-cua-hang/fahasa-aeon-mall-binh-tan",
+      "sourceType": "AEON official tenant directory",
+      "license": "Brand trademark; no open artwork license asserted",
+      "attribution": "FAHASA"
+    },
+    {
+      "storeId": "E-003",
+      "name": "ANTA",
+      "url": "https://aeonmall-review-rikkei.cdn.vccloud.vn/public/wp/15/tenants/16Ohsbthm8gIhDytPN56woRKmClbnxeXEgxWZnVk.png",
+      "page": "https://www.aeonmall-binhtan.com.vn/danh-muc-cua-hang/anta",
+      "sourceType": "AEON official tenant directory",
+      "license": "Brand trademark; no open artwork license asserted",
+      "attribution": "ANTA"
+    },
+    {
+      "storeId": "E-004",
+      "name": "JBL",
+      "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/2890d4bd37a8a7262442a0d558325cd040217522/icons/jbl.svg",
+      "page": "https://github.com/simple-icons/simple-icons/blob/2890d4bd37a8a7262442a0d558325cd040217522/icons/jbl.svg",
+      "sourceType": "Simple Icons SVG",
+      "license": "CC0-1.0 collection; brand trademarks retained",
+      "attribution": "Simple Icons contributors",
+      "hex": "FF3300",
+      "brandSource": "https://www.jbl.com"
+    },
+    {
+      "storeId": "E-008",
+      "name": "Calvin Klein",
+      "url": "https://www.aeonmall-binhtan.com.vn/wp-content/uploads/2023/08/calvin-klein-logo.png",
+      "page": "https://www.aeonmall-binhtan.com.vn/danh-muc-cua-hang/calvin-klein-tommy-hilfiger-sap-ra-mat",
+      "sourceType": "AEON official tenant directory",
+      "license": "Brand trademark; no open artwork license asserted",
+      "attribution": "Calvin Klein"
+    },
+    {
+      "storeId": "E-009",
+      "name": "Garmin",
+      "url": "https://aeonmall-review-rikkei.cdn.vccloud.vn/public/wp/15/tenants/77pAvKLxdaZpiATPJRmrXpfP5HnQZqW2pLxa7Uny.png",
+      "page": "https://www.aeonmall-binhtan.com.vn/danh-muc-cua-hang/garmin",
+      "sourceType": "AEON official tenant directory",
+      "license": "Brand trademark; no open artwork license asserted",
+      "attribution": "GARMIN"
+    },
+    {
+      "storeId": "E-010",
+      "name": "Elmich",
+      "url": "https://aeonmall-review-rikkei.cdn.vccloud.vn/public/wp/15/tenants/G5NQPpylXuPMzedtZwPn8r1yOR2DFdK24pZDxXRn.png",
+      "page": "https://www.aeonmall-binhtan.com.vn/danh-muc-cua-hang/elmich",
+      "sourceType": "AEON official tenant directory",
+      "license": "Brand trademark; no open artwork license asserted",
+      "attribution": "ELMICH"
+    },
+    {
+      "storeId": "E-013",
+      "name": "Canifa",
+      "url": "https://aeonmall-review-rikkei.cdn.vccloud.vn/public/wp/16/tenants/KhbYl3sKhVAiaxQWF35MuuvT5Ig3VKrhOGCyD6Rt.jpg",
+      "page": "https://aeonmall-tanphuceladon.com.vn/danh-muc-cua-hang/canifa",
+      "sourceType": "AEON official tenant directory",
+      "license": "Brand trademark; no open artwork license asserted",
+      "attribution": "CANIFA"
+    },
+    {
+      "storeId": "E-014",
+      "name": "Dyson",
+      "url": "https://aeonmall-review-rikkei.cdn.vccloud.vn/public/wp/15/tenants/FVlbEnfOgGRwUbItJQ6vKo5lYLHq30M0nVWu7LBV.jpg",
+      "page": "https://www.aeonmall-binhtan.com.vn/danh-muc-cua-hang/dyson",
+      "sourceType": "AEON official tenant directory",
+      "license": "Brand trademark; no open artwork license asserted",
+      "attribution": "DYSON"
+    },
+    {
+      "storeId": "E-015",
+      "name": "Inochi",
+      "url": "https://aeonmall-review-rikkei.cdn.vccloud.vn/public/wp/16/tenants/bpHjGfe4X3pjLVlJs3wbjBQFF8JiAVWPS1m6GPaZ.jpg",
+      "page": "https://aeonmall-tanphuceladon.com.vn/danh-muc-cua-hang/inochi",
+      "sourceType": "AEON official tenant directory",
+      "license": "Brand trademark; no open artwork license asserted",
+      "attribution": "INOCHI"
+    },
+    {
+      "storeId": "E-018",
+      "name": "Couple TX",
+      "url": "https://www.aeonmall-binhtan.com.vn/wp-content/uploads/2018/12/coupletx-logo.png",
+      "page": "https://www.aeonmall-binhtan.com.vn/danh-muc-cua-hang/couple-tx",
+      "sourceType": "AEON official tenant directory",
+      "license": "Brand trademark; no open artwork license asserted",
+      "attribution": "COUPLE TX"
+    },
+    {
+      "storeId": "E-023",
+      "name": "Ninomaxx",
+      "url": "https://www.aeonmall-binhtan.com.vn/wp-content/uploads/2018/12/nino-maxx-concept.jpg",
+      "page": "https://www.aeonmall-binhtan.com.vn/danh-muc-cua-hang/ninomaxx-concept",
+      "sourceType": "AEON official tenant directory",
+      "license": "Brand trademark; no open artwork license asserted",
+      "attribution": "NINOMAXX"
+    },
+    {
+      "storeId": "E-024",
+      "name": "KOHNAN",
+      "url": "https://aeonmall-review-rikkei.cdn.vccloud.vn/public/wp/16/tenants/cyc1kLXPKMTk3dU1Lj75zPJIfqUCcqGCkfboDmQ1.jpg",
+      "page": "https://aeonmall-tanphuceladon.com.vn/danh-muc-cua-hang/kohnan",
+      "sourceType": "AEON official tenant directory",
+      "license": "Brand trademark; no open artwork license asserted",
+      "attribution": "KOHNAN"
+    },
+    {
+      "storeId": "B-001",
+      "name": "JINS",
+      "url": "https://aeonmall-review-rikkei.cdn.vccloud.vn/public/wp/15/tenants/Qm4YO0uk6NFYMfqErYYloXbub30K6cw25vvet4n6.png",
+      "page": "https://www.aeonmall-binhtan.com.vn/danh-muc-cua-hang/jins",
+      "sourceType": "AEON official tenant directory",
+      "license": "Brand trademark; no open artwork license asserted",
+      "attribution": "JINS"
+    },
+    {
+      "storeId": "D-001",
+      "name": "Beauty Box",
+      "url": "https://www.aeonmall-binhtan.com.vn/wp-content/uploads/2021/11/beaty-box-logo.png",
+      "page": "https://www.aeonmall-binhtan.com.vn/danh-muc-cua-hang/beauty-box-2",
+      "sourceType": "AEON official tenant directory",
+      "license": "Brand trademark; no open artwork license asserted",
+      "attribution": "Beauty Box"
+    },
+    {
+      "storeId": "B-004",
+      "name": "Bath & Body Works",
+      "url": "https://aeonmall-review-rikkei.cdn.vccloud.vn/public/wp/15/tenants/ne2RQvTrageLR8tNmGmQRzf7e0tjbkL4aCl6MNXH.png",
+      "page": "https://www.aeonmall-binhtan.com.vn/danh-muc-cua-hang/bath-body-works",
+      "sourceType": "AEON official tenant directory",
+      "license": "Brand trademark; no open artwork license asserted",
+      "attribution": "BATH & BODY WORKS"
+    },
+    {
+      "storeId": "D-004",
+      "name": "Huawei",
+      "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/2890d4bd37a8a7262442a0d558325cd040217522/icons/huawei.svg",
+      "page": "https://github.com/simple-icons/simple-icons/blob/2890d4bd37a8a7262442a0d558325cd040217522/icons/huawei.svg",
+      "sourceType": "Simple Icons SVG",
+      "license": "CC0-1.0 collection; brand trademarks retained",
+      "attribution": "Simple Icons contributors",
+      "hex": "FF0000",
+      "brandSource": "https://e.huawei.com/ph/material/partner/0a72728b864949c48b22106454352483"
+    },
+    {
+      "storeId": "B-005",
+      "name": "OWNDAYS",
+      "url": "https://aeonmall-review-rikkei.cdn.vccloud.vn/public/wp/16/tenants/9JQB28scmzqufCkxJ6Jo5UPJ3j8m1Z2PbtpGRgYK.jpg",
+      "page": "https://aeonmall-tanphuceladon.com.vn/danh-muc-cua-hang/owndays",
+      "sourceType": "AEON official tenant directory",
+      "license": "Brand trademark; no open artwork license asserted",
+      "attribution": "OWNDAYS"
+    },
+    {
+      "storeId": "D-005",
+      "name": "Lush",
+      "url": "https://aeonmall-review-rikkei.cdn.vccloud.vn/public/wp/16/tenants/iA5tqyfHYiGrOkMVniqhCKX3uW8LzRR4xWklQsAZ.png",
+      "page": "https://aeonmall-tanphuceladon.com.vn/danh-muc-cua-hang/lush",
+      "sourceType": "AEON official tenant directory",
+      "license": "Brand trademark; no open artwork license asserted",
+      "attribution": "LUSH"
+    },
+    {
+      "storeId": "B-007",
+      "name": "Marukame Udon",
+      "url": "https://aeonmall-review-rikkei.cdn.vccloud.vn/public/wp/16/tenants/ebW3d2i0qzDrHS6L3bfHuY6Kwz62sqnJfB2jO1iK.jpg",
+      "page": "https://aeonmall-tanphuceladon.com.vn/danh-muc-cua-hang/marukame-udon",
+      "sourceType": "AEON official tenant directory",
+      "license": "Brand trademark; no open artwork license asserted",
+      "attribution": "MARUKAME UDON"
+    },
+    {
+      "storeId": "D-007",
+      "name": "Sukiya",
+      "url": "https://aeonmall-review-rikkei.cdn.vccloud.vn/public/wp/15/tenants/GFSKGT9dENNVt7r4uK8zmCIcZooyGRfxBCFjbaY5.png",
+      "page": "https://www.aeonmall-binhtan.com.vn/danh-muc-cua-hang/sukiya",
+      "sourceType": "AEON official tenant directory",
+      "license": "Brand trademark; no open artwork license asserted",
+      "attribution": "SUKIYA"
+    },
+    {
+      "storeId": "D-008",
+      "name": "Oppo",
+      "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/2890d4bd37a8a7262442a0d558325cd040217522/icons/oppo.svg",
+      "page": "https://github.com/simple-icons/simple-icons/blob/2890d4bd37a8a7262442a0d558325cd040217522/icons/oppo.svg",
+      "sourceType": "Simple Icons SVG",
+      "license": "CC0-1.0 collection; brand trademarks retained",
+      "attribution": "Simple Icons contributors",
+      "hex": "2D683D",
+      "brandSource": "https://www.figma.com/community/file/832815970641696814/OPPO-Media-Kit"
+    },
+    {
+      "storeId": "B-009",
+      "name": "Megane Prince",
+      "url": "https://www.aeonmall-binhtan.com.vn/wp-content/uploads/2018/12/megane-prince-logo.png",
+      "page": "https://www.aeonmall-binhtan.com.vn/danh-muc-cua-hang/megane-prince",
+      "sourceType": "AEON official tenant directory",
+      "license": "Brand trademark; no open artwork license asserted",
+      "attribution": "MEGANE PRINCE"
+    },
+    {
+      "storeId": "D-010",
+      "name": "GoGi House",
+      "url": "https://aeonmall-review-rikkei.cdn.vccloud.vn/public/wp/15/tenants/Er3ZUyWcOeq4ifME8xTld5xTmtgcXC1WuzTy9Jfa.jpg",
+      "page": "https://www.aeonmall-binhtan.com.vn/danh-muc-cua-hang/gogi-house",
+      "sourceType": "AEON official tenant directory",
+      "license": "Brand trademark; no open artwork license asserted",
+      "attribution": "GOGI HOUSE"
+    },
+    {
+      "storeId": "B-011",
+      "name": "Manwah",
+      "url": "https://aeonmall-review-rikkei.cdn.vccloud.vn/public/wp/15/tenants/WL81HhRgRiQs3jam9FAQIx2iX89Ki44nfAsNFp5D.png",
+      "page": "https://www.aeonmall-binhtan.com.vn/danh-muc-cua-hang/manwah",
+      "sourceType": "AEON official tenant directory",
+      "license": "Brand trademark; no open artwork license asserted",
+      "attribution": "MANWAH"
+    },
+    {
+      "storeId": "D-011",
+      "name": "Haidilao",
+      "url": "https://aeonmall-review-rikkei.cdn.vccloud.vn/public/wp/16/tenants/Ia8e0DkqD0zbA1D38NNCdSuHe74OqtbSlHEtMqfM.png",
+      "page": "https://aeonmall-tanphuceladon.com.vn/danh-muc-cua-hang/haidilao",
+      "sourceType": "AEON official tenant directory",
+      "license": "Brand trademark; no open artwork license asserted",
+      "attribution": "HAIDILAO"
+    },
+    {
+      "storeId": "D-012",
+      "name": "Vivo",
+      "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/2890d4bd37a8a7262442a0d558325cd040217522/icons/vivo.svg",
+      "page": "https://github.com/simple-icons/simple-icons/blob/2890d4bd37a8a7262442a0d558325cd040217522/icons/vivo.svg",
+      "sourceType": "Simple Icons SVG",
+      "license": "CC0-1.0 collection; brand trademarks retained",
+      "attribution": "Simple Icons contributors",
+      "hex": "415FFF",
+      "brandSource": "https://www.vivo.com"
+    },
+    {
+      "storeId": "A-027",
+      "name": "iBasic",
+      "url": "https://www.aeonmall-binhtan.com.vn/wp-content/uploads/2018/12/ibasic-logo.png",
+      "page": "https://www.aeonmall-binhtan.com.vn/danh-muc-cua-hang/ibasic",
+      "sourceType": "AEON official tenant directory",
+      "license": "Brand trademark; no open artwork license asserted",
+      "attribution": "IBASIC"
+    },
+    {
+      "storeId": "A-030",
+      "name": "Giordano",
+      "url": "https://www.aeonmall-binhtan.com.vn/wp-content/uploads/2018/12/giordano-logo.png",
+      "page": "https://www.aeonmall-binhtan.com.vn/danh-muc-cua-hang/giordano",
+      "sourceType": "AEON official tenant directory",
+      "license": "Brand trademark; no open artwork license asserted",
+      "attribution": "GIORDANO"
+    },
+    {
+      "storeId": "A-033",
+      "name": "Tommy Hilfiger",
+      "url": "https://www.aeonmall-binhtan.com.vn/wp-content/uploads/2023/09/tommy-logo.png",
+      "page": "https://www.aeonmall-binhtan.com.vn/danh-muc-cua-hang/tommy-hilfiger",
+      "sourceType": "AEON official tenant directory",
+      "license": "Brand trademark; no open artwork license asserted",
+      "attribution": "Tommy Hilfiger"
+    },
+    {
+      "storeId": "A-036",
+      "name": "MLB",
+      "url": "https://www.aeonmall-binhtan.com.vn/wp-content/uploads/2022/11/mlb_logo.png",
+      "page": "https://www.aeonmall-binhtan.com.vn/danh-muc-cua-hang/mlb",
+      "sourceType": "AEON official tenant directory",
+      "license": "Brand trademark; no open artwork license asserted",
+      "attribution": "MLB"
+    },
+    {
+      "storeId": "A-037",
+      "name": "Samsonite",
+      "url": "https://www.aeonmall-binhtan.com.vn/wp-content/uploads/2018/12/logo-samsonite.png",
+      "page": "https://www.aeonmall-binhtan.com.vn/danh-muc-cua-hang/samsonite",
+      "sourceType": "AEON official tenant directory",
+      "license": "Brand trademark; no open artwork license asserted",
+      "attribution": "SAMSONITE"
+    },
+    {
+      "storeId": "F-001",
+      "name": "Kichi-Kichi",
+      "url": "https://www.aeonmall-binhtan.com.vn/wp-content/uploads/2018/12/kichi-kichi.jpg",
+      "page": "https://www.aeonmall-binhtan.com.vn/danh-muc-cua-hang/kichi-kichi",
+      "sourceType": "AEON official tenant directory",
+      "license": "Brand trademark; no open artwork license asserted",
+      "attribution": "Kichi Kichi"
+    },
+    {
+      "storeId": "F-002",
+      "name": "GUESS",
+      "url": "https://aeonmall-review-rikkei.cdn.vccloud.vn/public/wp/15/tenants/DqYwcPNLla3CW0I2ZTkH6BWkRZX4uzqwJAArq0Tt.jpg",
+      "page": "https://www.aeonmall-binhtan.com.vn/danh-muc-cua-hang/guess",
+      "sourceType": "AEON official tenant directory",
+      "license": "Brand trademark; no open artwork license asserted",
+      "attribution": "GUESS"
+    },
+    {
+      "storeId": "F-004",
+      "name": "Pizza 4P's",
+      "url": "https://aeonmall-review-rikkei.cdn.vccloud.vn/public/wp/16/tenants/z5PWpbG7s5rtz6Iv0qgyipms5grozk6jAsnwX3KM.jpg",
+      "page": "https://aeonmall-tanphuceladon.com.vn/danh-muc-cua-hang/pizza-4ps",
+      "sourceType": "AEON official tenant directory",
+      "license": "Brand trademark; no open artwork license asserted",
+      "attribution": "PIZZA 4P's"
+    },
+    {
+      "storeId": "F-005",
+      "name": "Lacoste",
+      "url": "https://aeonmall-review-rikkei.cdn.vccloud.vn/public/wp/16/tenants/TV432Wgod56TLlbaqBXaLDN2ojtFCJuMzKjUVbEK.png",
+      "page": "https://aeonmall-tanphuceladon.com.vn/danh-muc-cua-hang/lacoste",
+      "sourceType": "AEON official tenant directory",
+      "license": "Brand trademark; no open artwork license asserted",
+      "attribution": "LACOSTE"
+    },
+    {
+      "storeId": "F-007",
+      "name": "Pepper Lunch",
+      "url": "https://aeonmall-review-rikkei.cdn.vccloud.vn/public/wp/15/tenants/unD1fbiizRrwtjDIPkJtBxaQ14xnxbvzKvU0AzlF.jpg",
+      "page": "https://www.aeonmall-binhtan.com.vn/danh-muc-cua-hang/pepper-lunch",
+      "sourceType": "AEON official tenant directory",
+      "license": "Brand trademark; no open artwork license asserted",
+      "attribution": "PEPPER LUNCH"
+    },
+    {
+      "storeId": "F-008",
+      "name": "Converse",
+      "url": "https://www.aeonmall-binhtan.com.vn/wp-content/uploads/2022/04/converse-logo.png",
+      "page": "https://www.aeonmall-binhtan.com.vn/danh-muc-cua-hang/converse",
+      "sourceType": "AEON official tenant directory",
+      "license": "Brand trademark; no open artwork license asserted",
+      "attribution": "CONVERSE"
+    },
+    {
+      "storeId": "F-009",
+      "name": "Bonchon",
+      "url": "https://aeonmall-review-rikkei.cdn.vccloud.vn/public/wp/16/tenants/DKAcyzHYy0eYNxGIUJNNMTnczxiuGgGmuQtrPf4Q.jpg",
+      "page": "https://aeonmall-tanphuceladon.com.vn/danh-muc-cua-hang/bon-chon",
+      "sourceType": "AEON official tenant directory",
+      "license": "Brand trademark; no open artwork license asserted",
+      "attribution": "BONCHON"
+    },
+    {
+      "storeId": "F-010",
+      "name": "Boat Noodle",
+      "url": "https://aeonmall-review-rikkei.cdn.vccloud.vn/public/wp/16/tenants/nSUUWva7tPWf3l4D81AlaUhSsXbKPBvzlg68f2ht.jpg",
+      "page": "https://aeonmall-tanphuceladon.com.vn/danh-muc-cua-hang/boat-noodle",
+      "sourceType": "AEON official tenant directory",
+      "license": "Brand trademark; no open artwork license asserted",
+      "attribution": "BOAT NOODLE"
+    },
+    {
+      "storeId": "F-012",
+      "name": "ThaiExpress",
+      "url": "https://www.aeonmall-binhtan.com.vn/wp-content/uploads/2018/12/thai-epress-logo.png",
+      "page": "https://www.aeonmall-binhtan.com.vn/danh-muc-cua-hang/thaiexpress",
+      "sourceType": "AEON official tenant directory",
+      "license": "Brand trademark; no open artwork license asserted",
+      "attribution": "THAI EXPRESS"
+    },
+    {
+      "storeId": "D-014",
+      "name": "Bảo Tín Mạnh Hải",
+      "url": "https://aeonmall-review-rikkei.cdn.vccloud.vn/public/wp/16/tenants/QbIJDfINebj9V9SQrC52s2VkRaYJhxFXgNZ3YohI.png",
+      "page": "https://aeonmall-tanphuceladon.com.vn/danh-muc-cua-hang/bao-tin-manh-hai",
+      "sourceType": "AEON official tenant directory",
+      "license": "Brand trademark; no open artwork license asserted",
+      "attribution": "BẢO TÍN MẠNH HẢI"
+    },
+    {
+      "storeId": "D-015",
+      "name": "Puma",
+      "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/2890d4bd37a8a7262442a0d558325cd040217522/icons/puma.svg",
+      "page": "https://github.com/simple-icons/simple-icons/blob/2890d4bd37a8a7262442a0d558325cd040217522/icons/puma.svg",
+      "sourceType": "Simple Icons SVG",
+      "license": "CC0-1.0 collection; brand trademarks retained",
+      "attribution": "Simple Icons contributors",
+      "hex": "242B2F",
+      "brandSource": "https://us.puma.com"
+    },
+    {
+      "storeId": "D-017",
+      "name": "Coach",
+      "url": "https://aeonmall-review-rikkei.cdn.vccloud.vn/public/wp/16/tenants/JRFVWvrvBpri5PLZT4dgJfIYK7ZjYnRnuXImbAjS.png",
+      "page": "https://aeonmall-tanphuceladon.com.vn/danh-muc-cua-hang/coach",
+      "sourceType": "AEON official tenant directory",
+      "license": "Brand trademark; no open artwork license asserted",
+      "attribution": "COACH"
+    },
+    {
+      "storeId": "D-018",
+      "name": "Reebok",
+      "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/2890d4bd37a8a7262442a0d558325cd040217522/icons/reebok.svg",
+      "page": "https://github.com/simple-icons/simple-icons/blob/2890d4bd37a8a7262442a0d558325cd040217522/icons/reebok.svg",
+      "sourceType": "Simple Icons SVG",
+      "license": "CC0-1.0 collection; brand trademarks retained",
+      "attribution": "Simple Icons contributors",
+      "hex": "E41D1B",
+      "brandSource": "https://www.reebok.com/us"
+    },
+    {
+      "storeId": "D-019",
+      "name": "Huy Thanh",
+      "url": "https://aeonmall-review-rikkei.cdn.vccloud.vn/public/wp/16/tenants/UcKvSdt5fLUCp8kPhsniTWK2K0XjDA8UbXiNofYP.png",
+      "page": "https://aeonmall-tanphuceladon.com.vn/danh-muc-cua-hang/huy-thanh",
+      "sourceType": "AEON official tenant directory",
+      "license": "Brand trademark; no open artwork license asserted",
+      "attribution": "HUY THANH"
+    },
+    {
+      "storeId": "D-020",
+      "name": "Under Armour",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/4/44/Under_armour_logo.svg",
+      "page": "https://commons.wikimedia.org/wiki/File:Under_armour_logo.svg",
+      "sourceType": "Wikimedia Commons SVG",
+      "license": "Public domain",
+      "attribution": "Unknown  (Vector graphics logo by Kalel2007)",
+      "fileTitle": "File:Under Armour Logo.svg"
+    },
+    {
+      "storeId": "D-021",
+      "name": "Decathlon",
+      "url": "https://aeonmall-review-rikkei.cdn.vccloud.vn/public/wp/16/tenants/ftCd4ASndScppyVv5FuEfrnVARPYa32TbEPAbZBG.jpg",
+      "page": "https://aeonmall-tanphuceladon.com.vn/danh-muc-cua-hang/decathlon",
+      "sourceType": "AEON official tenant directory",
+      "license": "Brand trademark; no open artwork license asserted",
+      "attribution": "DECATHLON"
+    },
+    {
+      "storeId": "D-023",
+      "name": "Li-Ning",
+      "url": "https://www.aeonmall-binhtan.com.vn/wp-content/uploads/2022/10/li-ning-logo-361f15d12f-seeklogo.com_.png",
+      "page": "https://www.aeonmall-binhtan.com.vn/danh-muc-cua-hang/li-ning",
+      "sourceType": "AEON official tenant directory",
+      "license": "Brand trademark; no open artwork license asserted",
+      "attribution": "LI-NING"
+    },
+    {
+      "storeId": "D-024",
+      "name": "361°",
+      "url": "https://aeonmall-review-rikkei.cdn.vccloud.vn/public/wp/16/tenants/IvNWpArJKZAwiPkPvZ5fDDClriaxtIDvyu30rMQw.png",
+      "page": "https://aeonmall-tanphuceladon.com.vn/danh-muc-cua-hang/361",
+      "sourceType": "AEON official tenant directory",
+      "license": "Brand trademark; no open artwork license asserted",
+      "attribution": "361"
+    },
+    {
+      "storeId": "D-025",
+      "name": "ABC-MART",
+      "url": "https://aeonmall-review-rikkei.cdn.vccloud.vn/public/wp/16/tenants/xtKGZFPsdGx1ryaiCxMx9IpILBnExCcraX8XNAOm.png",
+      "page": "https://aeonmall-tanphuceladon.com.vn/danh-muc-cua-hang/abc-mart",
+      "sourceType": "AEON official tenant directory",
+      "license": "Brand trademark; no open artwork license asserted",
+      "attribution": "ABC-MART"
+    },
+    {
+      "storeId": "D-026",
+      "name": "Aristino",
+      "url": "https://aeonmall-review-rikkei.cdn.vccloud.vn/public/wp/15/tenants/DBkPOLJKygJEMBzG9WJq3BpE0QR6nzuVkE0upyqe.png",
+      "page": "https://www.aeonmall-binhtan.com.vn/danh-muc-cua-hang/aristino",
+      "sourceType": "AEON official tenant directory",
+      "license": "Brand trademark; no open artwork license asserted",
+      "attribution": "ARISTINO"
+    },
+    {
+      "storeId": "D-028",
+      "name": "Belluni",
+      "url": "https://aeonmall-review-rikkei.cdn.vccloud.vn/public/wp/16/tenants/Py2XyoniNv2teGwTxDmxNrP9cMUorSQGiefuN4cN.jpg",
+      "page": "https://aeonmall-tanphuceladon.com.vn/danh-muc-cua-hang/belluni",
+      "sourceType": "AEON official tenant directory",
+      "license": "Brand trademark; no open artwork license asserted",
+      "attribution": "BELLUNI"
+    },
+    {
+      "storeId": "D-029",
+      "name": "Bala Bala",
+      "url": "https://aeonmall-review-rikkei.cdn.vccloud.vn/public/wp/16/tenants/1oGGzoXAQCf5MxHojG9b2M4PksYcmq2NxqobUM1d.jpg",
+      "page": "https://aeonmall-tanphuceladon.com.vn/danh-muc-cua-hang/balabala",
+      "sourceType": "AEON official tenant directory",
+      "license": "Brand trademark; no open artwork license asserted",
+      "attribution": "BALA BALA"
+    },
+    {
+      "storeId": "D-032",
+      "name": "Urban Revivo",
+      "url": "https://aeonmall-review-rikkei.cdn.vccloud.vn/public/wp/16/tenants/El5Klw1EN1auJEelM5ND2m4hCA4lYBvNdmZaZWXz.png",
+      "page": "https://aeonmall-tanphuceladon.com.vn/danh-muc-cua-hang/urban-revivo",
+      "sourceType": "AEON official tenant directory",
+      "license": "Brand trademark; no open artwork license asserted",
+      "attribution": "URBAN REVIVO"
+    },
+    {
+      "storeId": "D-033",
+      "name": "Face Wash Fox",
+      "url": "https://aeonmall-review-rikkei.cdn.vccloud.vn/public/wp/16/tenants/3gohqplpOhfFpoT2u1lLArIyWZARkYuUxCQsb7my.jpg",
+      "page": "https://aeonmall-tanphuceladon.com.vn/danh-muc-cua-hang/face-wash-fox",
+      "sourceType": "AEON official tenant directory",
+      "license": "Brand trademark; no open artwork license asserted",
+      "attribution": "FACE WASH FOX"
+    },
+    {
+      "storeId": "B-013",
+      "name": "CGV",
+      "url": "https://www.aeonmall-binhtan.com.vn/wp-content/uploads/2018/10/logo-cgv.png",
+      "page": "https://www.aeonmall-binhtan.com.vn/danh-muc-cua-hang/cgv",
+      "sourceType": "AEON official tenant directory",
+      "license": "Brand trademark; no open artwork license asserted",
+      "attribution": "CGV Cinemas - CGV AEON Mall Bình Tân"
+    },
+    {
+      "storeId": "B-020",
+      "name": "tiNiWorld",
+      "url": "https://www.aeonmall-binhtan.com.vn/wp-content/uploads/2018/12/tini-world.jpg",
+      "page": "https://www.aeonmall-binhtan.com.vn/danh-muc-cua-hang/tiniworld",
+      "sourceType": "AEON official tenant directory",
+      "license": "Brand trademark; no open artwork license asserted",
+      "attribution": "TINI WORLD"
+    },
+    {
+      "storeId": "E-025",
+      "name": "MyKingdom",
+      "url": "https://www.aeonmall-binhtan.com.vn/wp-content/uploads/2018/12/mykingdom.jpg",
+      "page": "https://www.aeonmall-binhtan.com.vn/danh-muc-cua-hang/my-kingdom-2",
+      "sourceType": "AEON official tenant directory",
+      "license": "Brand trademark; no open artwork license asserted",
+      "attribution": "MY KINGDOM"
+    },
+    {
+      "storeId": "E-026",
+      "name": "Petemo",
+      "url": "https://www.aeonmall-binhtan.com.vn/wp-content/uploads/2021/12/logo.jpg",
+      "page": "https://www.aeonmall-binhtan.com.vn/danh-muc-cua-hang/petemo",
+      "sourceType": "AEON official tenant directory",
+      "license": "Brand trademark; no open artwork license asserted",
+      "attribution": "PETEMO"
+    },
+    {
+      "storeId": "E-027",
+      "name": "AEON Bicycle",
+      "url": "https://www.aeonmall-binhtan.com.vn/wp-content/uploads/2021/12/logo-aeon-bike.jpg",
+      "page": "https://www.aeonmall-binhtan.com.vn/danh-muc-cua-hang/aeon-bicycle-shop",
+      "sourceType": "AEON official tenant directory",
+      "license": "Brand trademark; no open artwork license asserted",
+      "attribution": "AEON BICYCLE"
+    },
+    {
+      "storeId": "E-036",
+      "name": "Dream Games",
+      "url": "https://www.aeonmall-binhtan.com.vn/wp-content/uploads/2018/12/dream-games.jpg",
+      "page": "https://www.aeonmall-binhtan.com.vn/danh-muc-cua-hang/dream-games-bowling",
+      "sourceType": "AEON official tenant directory",
+      "license": "Brand trademark; no open artwork license asserted",
+      "attribution": "DREAM GAMES"
+    },
+    {
+      "storeId": "E-039",
+      "name": "Chang Kang Kung",
+      "url": "https://www.aeonmall-binhtan.com.vn/wp-content/uploads/2020/09/chang-kang-kung-logo.png",
+      "page": "https://www.aeonmall-binhtan.com.vn/danh-muc-cua-hang/chang-kang-kung",
+      "sourceType": "AEON official tenant directory",
+      "license": "Brand trademark; no open artwork license asserted",
+      "attribution": "CHANG KANG KUNG"
+    },
+    {
+      "storeId": "E-040",
+      "name": "Hotpot Story",
+      "url": "https://www.aeonmall-binhtan.com.vn/wp-content/uploads/2018/12/hotpot-logo.png",
+      "page": "https://www.aeonmall-binhtan.com.vn/danh-muc-cua-hang/hotpot-story",
+      "sourceType": "AEON official tenant directory",
+      "license": "Brand trademark; no open artwork license asserted",
+      "attribution": "HOTPOT STORY"
+    },
+    {
+      "storeId": "F-013",
+      "name": "Starbucks",
+      "url": "https://www.aeonmall-binhtan.com.vn/wp-content/uploads/2021/11/starbucks-logo.png",
+      "page": "https://www.aeonmall-binhtan.com.vn/danh-muc-cua-hang/starbucks",
+      "sourceType": "AEON official tenant directory",
+      "license": "Brand trademark; no open artwork license asserted",
+      "attribution": "STARBUCKS"
+    },
+    {
+      "storeId": "F-014",
+      "name": "Highlands Coffee",
+      "url": "https://www.aeonmall-binhtan.com.vn/wp-content/uploads/2018/12/highlands-coffee-logo.png",
+      "page": "https://www.aeonmall-binhtan.com.vn/danh-muc-cua-hang/highlands-coffee",
+      "sourceType": "AEON official tenant directory",
+      "license": "Brand trademark; no open artwork license asserted",
+      "attribution": "HIGHLANDS COFFEE"
+    },
+    {
+      "storeId": "F-015",
+      "name": "Phúc Long",
+      "url": "https://aeonmall-review-rikkei.cdn.vccloud.vn/public/wp/16/tenants/8LEjlbXQMpEfuu229cZm8YBDo7kX44cJOch3eydd.jpg",
+      "page": "https://aeonmall-tanphuceladon.com.vn/danh-muc-cua-hang/phuc-long",
+      "sourceType": "AEON official tenant directory",
+      "license": "Brand trademark; no open artwork license asserted",
+      "attribution": "PHÚC LONG"
+    },
+    {
+      "storeId": "F-016",
+      "name": "McDonald's",
+      "url": "https://www.aeonmall-binhtan.com.vn/wp-content/uploads/2021/11/mcdonalds-logo.png",
+      "page": "https://www.aeonmall-binhtan.com.vn/danh-muc-cua-hang/mcdonalds",
+      "sourceType": "AEON official tenant directory",
+      "license": "Brand trademark; no open artwork license asserted",
+      "attribution": "McDonald's"
+    },
+    {
+      "storeId": "F-017",
+      "name": "KFC",
+      "url": "https://www.aeonmall-binhtan.com.vn/wp-content/uploads/2018/12/kfc-logo.png",
+      "page": "https://www.aeonmall-binhtan.com.vn/danh-muc-cua-hang/kfc",
+      "sourceType": "AEON official tenant directory",
+      "license": "Brand trademark; no open artwork license asserted",
+      "attribution": "KFC"
+    },
+    {
+      "storeId": "F-018",
+      "name": "Texas Chicken",
+      "url": "https://www.aeonmall-binhtan.com.vn/wp-content/uploads/2018/12/texas-chicken-logo.png",
+      "page": "https://www.aeonmall-binhtan.com.vn/danh-muc-cua-hang/texas-chicken",
+      "sourceType": "AEON official tenant directory",
+      "license": "Brand trademark; no open artwork license asserted",
+      "attribution": "TEXAS CHICKEN"
+    },
+    {
+      "storeId": "F-019",
+      "name": "BreadTalk",
+      "url": "https://www.aeonmall-binhtan.com.vn/wp-content/uploads/2018/12/breadtalk-logo.png",
+      "page": "https://www.aeonmall-binhtan.com.vn/danh-muc-cua-hang/breadtalk",
+      "sourceType": "AEON official tenant directory",
+      "license": "Brand trademark; no open artwork license asserted",
+      "attribution": "BREADTALK"
+    },
+    {
+      "storeId": "F-020",
+      "name": "KOI Thé",
+      "url": "https://aeonmall-review-rikkei.cdn.vccloud.vn/public/wp/16/tenants/jLDPsNVVzZceeiGIeICXXWn1UqpoKf94yIvri6Ed.png",
+      "page": "https://aeonmall-tanphuceladon.com.vn/danh-muc-cua-hang/koi-the",
+      "sourceType": "AEON official tenant directory",
+      "license": "Brand trademark; no open artwork license asserted",
+      "attribution": "KOI THÉ"
+    },
+    {
+      "storeId": "C-001",
+      "name": "Shuyi",
+      "url": "https://aeonmall-review-rikkei.cdn.vccloud.vn/public/wp/16/tenants/ChHE70apKMGOipAYl3zad0ziiKqiA8oqa8p2OSec.jpg",
+      "page": "https://aeonmall-tanphuceladon.com.vn/danh-muc-cua-hang/shuyi",
+      "sourceType": "AEON official tenant directory",
+      "license": "Brand trademark; no open artwork license asserted",
+      "attribution": "SHUYI"
+    },
+    {
+      "storeId": "C-002",
+      "name": "Yamazaki",
+      "url": "https://aeonmall-review-rikkei.cdn.vccloud.vn/public/wp/16/tenants/EEHhURVNijDNCrO5ZSbHF4s3OWePJyltp27aw5yL.png",
+      "page": "https://aeonmall-tanphuceladon.com.vn/danh-muc-cua-hang/yamazaki",
+      "sourceType": "AEON official tenant directory",
+      "license": "Brand trademark; no open artwork license asserted",
+      "attribution": "YAMAZAKI"
+    },
+    {
+      "storeId": "C-003",
+      "name": "Chateraise",
+      "url": "https://aeonmall-review-rikkei.cdn.vccloud.vn/public/wp/15/tenants/Onl6LYFxfC9spxa4mHraffAWoVTeldUmloFbV9ga.png",
+      "page": "https://www.aeonmall-binhtan.com.vn/danh-muc-cua-hang/chateraise",
+      "sourceType": "AEON official tenant directory",
+      "license": "Brand trademark; no open artwork license asserted",
+      "attribution": "CHÂTERAISÉ"
+    },
+    {
+      "storeId": "C-006",
+      "name": "Gong Cha",
+      "url": "https://aeonmall-review-rikkei.cdn.vccloud.vn/public/wp/15/tenants/gcHBYn1TK0TiFm3nD71DKFlBb2zV79MlOBW5gASl.png",
+      "page": "https://www.aeonmall-binhtan.com.vn/danh-muc-cua-hang/gong-cha",
+      "sourceType": "AEON official tenant directory",
+      "license": "Brand trademark; no open artwork license asserted",
+      "attribution": "GONG CHA"
+    },
+    {
+      "storeId": "C-007",
+      "name": "Tocotoco",
+      "url": "https://www.aeonmall-binhtan.com.vn/wp-content/uploads/2020/12/tocotoco-logo.png",
+      "page": "https://www.aeonmall-binhtan.com.vn/danh-muc-cua-hang/toco-toco-tea",
+      "sourceType": "AEON official tenant directory",
+      "license": "Brand trademark; no open artwork license asserted",
+      "attribution": "TOCO TOCO"
+    },
+    {
+      "storeId": "A-040",
+      "name": "PNJ",
+      "url": "https://www.aeonmall-binhtan.com.vn/wp-content/uploads/2018/12/pnj-gold-logo.png",
+      "page": "https://www.aeonmall-binhtan.com.vn/danh-muc-cua-hang/pnj-gold",
+      "sourceType": "AEON official tenant directory",
+      "license": "Brand trademark; no open artwork license asserted",
+      "attribution": "PNJ"
+    },
+    {
+      "storeId": "E-046",
+      "name": "Pandora",
+      "url": "https://www.aeonmall-binhtan.com.vn/wp-content/uploads/2022/11/pandora-logo.png",
+      "page": "https://www.aeonmall-binhtan.com.vn/danh-muc-cua-hang/pandora",
+      "sourceType": "AEON official tenant directory",
+      "license": "Brand trademark; no open artwork license asserted",
+      "attribution": "PANDORA"
+    },
+    {
+      "storeId": "A-041",
+      "name": "Samsung",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/6/61/Samsung_old_logo_before_year_2015.svg",
+      "page": "https://commons.wikimedia.org/wiki/File:Samsung_old_logo_before_year_2015.svg",
+      "sourceType": "Wikimedia Commons SVG",
+      "license": "Public domain",
+      "attribution": "Samsung",
+      "fileTitle": "File:Samsung Logo.svg"
+    },
+    {
+      "storeId": "E-047",
+      "name": "Xiaomi",
+      "url": "https://aeonmall-review-rikkei.cdn.vccloud.vn/public/wp/15/tenants/OdAv139A98B51D3TZzZQtv1kJnLZkrxTsWfYGqb6.png",
+      "page": "https://www.aeonmall-binhtan.com.vn/danh-muc-cua-hang/xiaomi",
+      "sourceType": "AEON official tenant directory",
+      "license": "Brand trademark; no open artwork license asserted",
+      "attribution": "XIAOMI"
+    },
+    {
+      "storeId": "C-010",
+      "name": "ALDO",
+      "url": "https://www.aeonmall-binhtan.com.vn/wp-content/uploads/2018/12/aldo-logo.png",
+      "page": "https://www.aeonmall-binhtan.com.vn/danh-muc-cua-hang/aldo",
+      "sourceType": "AEON official tenant directory",
+      "license": "Brand trademark; no open artwork license asserted",
+      "attribution": "ALDO"
+    },
+    {
+      "storeId": "C-011",
+      "name": "Sony",
+      "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/2890d4bd37a8a7262442a0d558325cd040217522/icons/sony.svg",
+      "page": "https://github.com/simple-icons/simple-icons/blob/2890d4bd37a8a7262442a0d558325cd040217522/icons/sony.svg",
+      "sourceType": "Simple Icons SVG",
+      "license": "CC0-1.0 collection; brand trademarks retained",
+      "attribution": "Simple Icons contributors",
+      "hex": "111111",
+      "brandSource": "https://www.sony.com"
+    }
+  ],
+  "fallbacks": [
+    {
+      "storeId": "A-009",
+      "name": "Daiso",
+      "reason": "No verified individual logo found in the consulted sources; use brand name"
+    },
+    {
+      "storeId": "A-013",
+      "name": "Innisfree",
+      "reason": "No verified individual logo found in the consulted sources; use brand name"
+    },
+    {
+      "storeId": "A-018",
+      "name": "Shiseido",
+      "reason": "No verified individual logo found in the consulted sources; use brand name"
+    },
+    {
+      "storeId": "A-023",
+      "name": "The Face Shop",
+      "reason": "No verified individual logo found in the consulted sources; use brand name"
+    },
+    {
+      "storeId": "A-024",
+      "name": "Nitori",
+      "reason": "No verified individual logo found in the consulted sources; use brand name"
+    },
+    {
+      "storeId": "E-005",
+      "name": "Index Living Mall",
+      "reason": "No verified individual logo found in the consulted sources; use brand name"
+    },
+    {
+      "storeId": "E-006",
+      "name": "Tupperware",
+      "reason": "No verified individual logo found in the consulted sources; use brand name"
+    },
+    {
+      "storeId": "E-007",
+      "name": "Phương Nam Bookstore",
+      "reason": "No verified individual logo found in the consulted sources; use brand name"
+    },
+    {
+      "storeId": "E-011",
+      "name": "Sunhouse",
+      "reason": "No verified individual logo found in the consulted sources; use brand name"
+    },
+    {
+      "storeId": "E-012",
+      "name": "Pharmacity",
+      "reason": "No verified individual logo found in the consulted sources; use brand name"
+    },
+    {
+      "storeId": "E-016",
+      "name": "Hanoia",
+      "reason": "No verified individual logo found in the consulted sources; use brand name"
+    },
+    {
+      "storeId": "E-017",
+      "name": "Long Châu",
+      "reason": "No verified individual logo found in the consulted sources; use brand name"
+    },
+    {
+      "storeId": "E-019",
+      "name": "Anker",
+      "reason": "No verified individual logo found in the consulted sources; use brand name"
+    },
+    {
+      "storeId": "E-020",
+      "name": "BAYA",
+      "reason": "No verified individual logo found in the consulted sources; use brand name"
+    },
+    {
+      "storeId": "E-021",
+      "name": "JAJU",
+      "reason": "No verified individual logo found in the consulted sources; use brand name"
+    },
+    {
+      "storeId": "E-022",
+      "name": "Photo Booth Studio",
+      "reason": "Fictional brand; use the existing name"
+    },
+    {
+      "storeId": "B-002",
+      "name": "Stitch & Care",
+      "reason": "Fictional brand; use the existing name"
+    },
+    {
+      "storeId": "D-002",
+      "name": "Key & Craft",
+      "reason": "Fictional brand; use the existing name"
+    },
+    {
+      "storeId": "B-003",
+      "name": "Baskin-Robbins",
+      "reason": "No verified individual logo found in the consulted sources; use brand name"
+    },
+    {
+      "storeId": "D-003",
+      "name": "Häagen-Dazs",
+      "reason": "No verified individual logo found in the consulted sources; use brand name"
+    },
+    {
+      "storeId": "B-006",
+      "name": "Gallery Gifts",
+      "reason": "Fictional brand; use the existing name"
+    },
+    {
+      "storeId": "D-006",
+      "name": "Art Paper Club",
+      "reason": "Fictional brand; use the existing name"
+    },
+    {
+      "storeId": "B-008",
+      "name": "Laneige",
+      "reason": "No verified individual logo found in the consulted sources; use brand name"
+    },
+    {
+      "storeId": "D-009",
+      "name": "Kiehl's",
+      "reason": "No verified individual logo found in the consulted sources; use brand name"
+    },
+    {
+      "storeId": "B-010",
+      "name": "Green Parcel",
+      "reason": "Fictional brand; use the existing name"
+    },
+    {
+      "storeId": "B-012",
+      "name": "The Body Shop",
+      "reason": "No verified individual logo found in the consulted sources; use brand name"
+    },
+    {
+      "storeId": "A-028",
+      "name": "Fossil",
+      "reason": "No verified individual logo found in the consulted sources; use brand name"
+    },
+    {
+      "storeId": "A-029",
+      "name": "L'Occitane",
+      "reason": "No verified individual logo found in the consulted sources; use brand name"
+    },
+    {
+      "storeId": "A-031",
+      "name": "Daniel Wellington",
+      "reason": "No verified individual logo found in the consulted sources; use brand name"
+    },
+    {
+      "storeId": "A-032",
+      "name": "Yves Rocher",
+      "reason": "No verified individual logo found in the consulted sources; use brand name"
+    },
+    {
+      "storeId": "A-034",
+      "name": "Casio",
+      "reason": "No verified individual logo found in the consulted sources; use brand name"
+    },
+    {
+      "storeId": "A-035",
+      "name": "Nature Republic",
+      "reason": "No verified individual logo found in the consulted sources; use brand name"
+    },
+    {
+      "storeId": "A-038",
+      "name": "SkinFood",
+      "reason": "No verified individual logo found in the consulted sources; use brand name"
+    },
+    {
+      "storeId": "F-003",
+      "name": "Sumo Yakiniku",
+      "reason": "No verified individual logo found in the consulted sources; use brand name"
+    },
+    {
+      "storeId": "F-006",
+      "name": "Pizza Hut",
+      "reason": "No verified individual logo found in the consulted sources; use brand name"
+    },
+    {
+      "storeId": "F-011",
+      "name": "Vans",
+      "reason": "No verified individual logo found in the consulted sources; use brand name"
+    },
+    {
+      "storeId": "D-013",
+      "name": "Belkin",
+      "reason": "No verified individual logo found in the consulted sources; use brand name"
+    },
+    {
+      "storeId": "D-016",
+      "name": "Ugreen",
+      "reason": "No verified individual logo found in the consulted sources; use brand name"
+    },
+    {
+      "storeId": "D-022",
+      "name": "Onitsuka Tiger",
+      "reason": "No verified individual logo found in the consulted sources; use brand name"
+    },
+    {
+      "storeId": "D-027",
+      "name": "Ohui",
+      "reason": "No verified individual logo found in the consulted sources; use brand name"
+    },
+    {
+      "storeId": "D-030",
+      "name": "Sulwhasoo",
+      "reason": "No verified individual logo found in the consulted sources; use brand name"
+    },
+    {
+      "storeId": "D-031",
+      "name": "GAP",
+      "reason": "No verified individual logo found in the consulted sources; use brand name"
+    },
+    {
+      "storeId": "D-034",
+      "name": "Olive Atelier",
+      "reason": "Fictional brand; use the existing name"
+    },
+    {
+      "storeId": "D-035",
+      "name": "Linen House",
+      "reason": "Fictional brand; use the existing name"
+    },
+    {
+      "storeId": "D-036",
+      "name": "Olive Nail Atelier",
+      "reason": "Fictional brand; use the existing name"
+    },
+    {
+      "storeId": "B-014",
+      "name": "Willow Studio",
+      "reason": "Fictional brand; use the existing name"
+    },
+    {
+      "storeId": "B-015",
+      "name": "North Court Denim",
+      "reason": "Fictional brand; use the existing name"
+    },
+    {
+      "storeId": "B-016",
+      "name": "Timezone",
+      "reason": "No verified individual logo found in the consulted sources; use brand name"
+    },
+    {
+      "storeId": "B-017",
+      "name": "Komonoya",
+      "reason": "No verified individual logo found in the consulted sources; use brand name"
+    },
+    {
+      "storeId": "B-018",
+      "name": "Forme Active",
+      "reason": "Fictional brand; use the existing name"
+    },
+    {
+      "storeId": "B-019",
+      "name": "Little Fern Kids",
+      "reason": "Fictional brand; use the existing name"
+    },
+    {
+      "storeId": "B-021",
+      "name": "Home's Harmony",
+      "reason": "No verified individual logo found in the consulted sources; use brand name"
+    },
+    {
+      "storeId": "B-022",
+      "name": "Atelier Nâu",
+      "reason": "Fictional brand; use the existing name"
+    },
+    {
+      "storeId": "B-023",
+      "name": "Everyday Cotton",
+      "reason": "Fictional brand; use the existing name"
+    },
+    {
+      "storeId": "E-028",
+      "name": "Zakka Living",
+      "reason": "Fictional brand; use the existing name"
+    },
+    {
+      "storeId": "E-029",
+      "name": "LEGO",
+      "reason": "No verified individual logo found in the consulted sources; use brand name"
+    },
+    {
+      "storeId": "E-030",
+      "name": "Fern & Form",
+      "reason": "Fictional brand; use the existing name"
+    },
+    {
+      "storeId": "E-031",
+      "name": "Ivory Table",
+      "reason": "Fictional brand; use the existing name"
+    },
+    {
+      "storeId": "E-032",
+      "name": "The Woven Room",
+      "reason": "Fictional brand; use the existing name"
+    },
+    {
+      "storeId": "E-033",
+      "name": "Playtime",
+      "reason": "No verified individual logo found in the consulted sources; use brand name"
+    },
+    {
+      "storeId": "E-034",
+      "name": "Moss Home",
+      "reason": "Fictional brand; use the existing name"
+    },
+    {
+      "storeId": "E-035",
+      "name": "Paper Garden",
+      "reason": "Fictional brand; use the existing name"
+    },
+    {
+      "storeId": "E-037",
+      "name": "Botanical Arcade",
+      "reason": "Fictional brand; use the existing name"
+    },
+    {
+      "storeId": "E-038",
+      "name": "Ippudo",
+      "reason": "No verified individual logo found in the consulted sources; use brand name"
+    },
+    {
+      "storeId": "E-041",
+      "name": "Verdant Tea Bar",
+      "reason": "Fictional brand; use the existing name"
+    },
+    {
+      "storeId": "E-042",
+      "name": "Garden Gelato",
+      "reason": "Fictional brand; use the existing name"
+    },
+    {
+      "storeId": "E-043",
+      "name": "Lotus Bowl",
+      "reason": "Fictional brand; use the existing name"
+    },
+    {
+      "storeId": "E-044",
+      "name": "Sage Wellness",
+      "reason": "Fictional brand; use the existing name"
+    },
+    {
+      "storeId": "C-004",
+      "name": "The Coffee House",
+      "reason": "No verified individual logo found in the consulted sources; use brand name"
+    },
+    {
+      "storeId": "C-005",
+      "name": "Trung Nguyên Legend",
+      "reason": "No verified individual logo found in the consulted sources; use brand name"
+    },
+    {
+      "storeId": "C-008",
+      "name": "Ding Tea",
+      "reason": "No verified individual logo found in the consulted sources; use brand name"
+    },
+    {
+      "storeId": "A-039",
+      "name": "The Alley",
+      "reason": "No verified individual logo found in the consulted sources; use brand name"
+    },
+    {
+      "storeId": "E-045",
+      "name": "Cheese Coffee",
+      "reason": "No verified individual logo found in the consulted sources; use brand name"
+    },
+    {
+      "storeId": "A-042",
+      "name": "Paris Baguette",
+      "reason": "No verified individual logo found in the consulted sources; use brand name"
+    },
+    {
+      "storeId": "E-048",
+      "name": "TOUS les JOURS",
+      "reason": "No verified individual logo found in the consulted sources; use brand name"
+    },
+    {
+      "storeId": "C-009",
+      "name": "Dairy Queen",
+      "reason": "No verified individual logo found in the consulted sources; use brand name"
+    }
+  ]
+}

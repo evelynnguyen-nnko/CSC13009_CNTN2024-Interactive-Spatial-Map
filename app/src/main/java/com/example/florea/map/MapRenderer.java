@@ -2,6 +2,7 @@ package com.example.florea.map;
 
 import android.content.Context;
 import android.graphics.Canvas;
+import android.graphics.Bitmap;
 import android.graphics.Color;
 import android.graphics.Paint;
 import android.graphics.Path;
@@ -9,6 +10,9 @@ import android.graphics.RectF;
 import android.graphics.Typeface;
 import android.util.TypedValue;
 import com.example.florea.R;
+import com.example.florea.data.BrandAssets;
+import com.example.florea.ui.Typography;
+import com.example.florea.ui.FacilityIcons;
 import com.example.florea.model.MallData;
 import com.example.florea.model.MapShape;
 import com.example.florea.model.Store;
@@ -30,6 +34,12 @@ final class MapRenderer {
     private final Paint fill = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint stroke = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint text = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Paint bitmapPaint = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
+    private final Typography fonts;
+    private final FacilityIcons facilityIcons;
+    private final int gold;
+    private final RectF[] occupied = new RectF[256];
+    private int occupiedCount;
     private final RectF scratch = new RectF();
     private final Paint.FontMetrics metrics = new Paint.FontMetrics();
     private final int paper, forest, boundary, walkway, gardenColor;
@@ -38,8 +48,12 @@ final class MapRenderer {
     private final List<String> compactZoneNames = new ArrayList<>();
     private final List<String> facilitySymbols = new ArrayList<>();
 
-    MapRenderer(Context context, MallData data) {
+    MapRenderer(Context context, MallData data, BrandAssets artwork) {
         this.data = data;
+        fonts = new Typography(context);
+        facilityIcons = new FacilityIcons(context);
+        gold = context.getColor(R.color.muted_gold);
+        for (int i = 0; i < occupied.length; i++) occupied[i] = new RectF();
         density = context.getResources().getDisplayMetrics().density;
         nameText = sp(context, 10.5f); idText = sp(context, 9); anchorText = sp(context, 13);
         zoneText = sp(context, 9);
@@ -52,15 +66,19 @@ final class MapRenderer {
         Map<String, Integer> colors = new HashMap<>();
         for (MallData.Category category : data.categories.values()) colors.put(category.id, Color.parseColor(category.color));
         for (Store store : data.stores) {
-            DrawStore cached = new DrawStore(store, path(store.geometry), colors.get(store.categoryId));
+            DrawStore cached = new DrawStore(store, path(store.geometry), colors.get(store.categoryId), artwork == null ? null : artwork.get(store.id));
+            text.setTextSize(1); text.setTypeface(fonts.semibold);
+            cached.fullNameWidth = text.measureText(store.name);
+            text.setTypeface(fonts.regular);
+            cached.lineWidth = Math.max(text.measureText(cached.firstLine), text.measureText(cached.secondLine));
             stores.add(cached); byId.put(store.id, cached);
         }
         for (MallData.Label zone : data.zones) {
             String name = zone.text.toUpperCase(Locale.ROOT);
             zoneNames.add(name);
-            compactZoneNames.add("Garden Court".equals(zone.text) ? "GARDEN"
-                    : "Dining Terrace".equals(zone.text) ? "DINING"
-                    : "East Gallery".equals(zone.text) ? "EAST" : name);
+            int index = compactZoneNames.size();
+            String[] shortNames = {"North", "West", "Garden", "East", "South", "Dining"};
+            compactZoneNames.add((char) ('A' + index) + " · " + shortNames[index]);
         }
         for (MallData.Facility facility : data.facilities) {
             switch (facility.type) {
@@ -81,10 +99,11 @@ final class MapRenderer {
         text.setTextAlign(Paint.Align.CENTER);
     }
 
-    void draw(Canvas canvas, Viewport viewport, String selectedId, Set<String> favorites,
+    void draw(Canvas canvas, Viewport viewport, String selectedId, String hoveredId, Set<String> favorites,
               Set<String> matching, int width, int height) {
         float scale = (float) viewport.getScale();
         float relativeZoom = (float) (viewport.getScale() / viewport.getFitScale());
+        occupiedCount = 0;
         canvas.drawColor(paper);
         int saved = canvas.save();
         canvas.translate((float) viewport.getTranslationX(), (float) viewport.getTranslationY());
@@ -108,66 +127,106 @@ final class MapRenderer {
         fill.setAlpha(255);
         stroke.setAlpha(255);
         DrawStore selected = byId.get(selectedId);
+        DrawStore hovered = byId.get(hoveredId);
+        if (hovered != null && hovered != selected) {
+            fill.setColor(gold); fill.setAlpha(24); canvas.drawPath(hovered.path, fill); fill.setAlpha(255);
+            stroke.setColor(gold); stroke.setStrokeWidth(dp(1.8f) / scale); canvas.drawPath(hovered.path, stroke);
+        }
         if (selected != null) {
+            fill.setColor(forest); fill.setAlpha(18); canvas.drawPath(selected.path, fill); fill.setAlpha(255);
+            stroke.setColor(gold); stroke.setAlpha(105); stroke.setStrokeWidth(dp(7) / scale);
+            canvas.drawPath(selected.path, stroke); stroke.setAlpha(255);
             stroke.setColor(forest); stroke.setStrokeWidth(dp(3) / scale);
             canvas.drawPath(selected.path, stroke);
         }
         for (DrawStore cached : stores) {
             if (!visible(cached.store.geometry, viewport, width, height)) continue;
             boolean included = matching == null || matching.contains(cached.store.id);
-            if (included) { drawStoreLabel(canvas, cached, scale); drawStatus(canvas, cached.store, scale); }
+            if (included) {
+                drawStoreLabel(canvas, cached, scale, relativeZoom);
+                if (cached.store.labelRadius * scale >= dp(3)) drawStatus(canvas, cached.store, scale, cached.logoDrawn);
+            }
             if (favorites.contains(cached.store.id)) drawFavorite(canvas, cached.store, scale, included ? 255 : 70);
         }
-        drawZones(canvas, scale, relativeZoom);
-        drawFacilities(canvas, scale, relativeZoom);
+        drawZones(canvas, scale, relativeZoom, viewport, width, height);
+        drawFacilities(canvas, scale, relativeZoom, viewport, width, height);
         canvas.restoreToCount(saved);
     }
 
-    private void drawStoreLabel(Canvas canvas, DrawStore cached, float scale) {
+    private void drawStoreLabel(Canvas canvas, DrawStore cached, float scale, float relativeZoom) {
         Store store = cached.store;
         float x = (float) store.labelX, y = (float) store.labelY;
         float radiusPixels = (float) store.labelRadius * scale;
         int saved = canvas.save();
-        if (store.geometry.rectangle) {
-            MapShape bounds = store.geometry;
-            canvas.clipRect((float) bounds.left, (float) bounds.top, (float) bounds.right, (float) bounds.bottom);
-        } else {
-            canvas.clipPath(cached.path);
-        }
+        // Rectangular clip only: labels are already fitted inside the inscribed circle, and
+        // complex clipPath + text triggers a native GPU renderer crash on API 35 emulators.
+        MapShape bounds = store.geometry;
+        canvas.clipRect((float) bounds.left, (float) bounds.top, (float) bounds.right, (float) bounds.bottom);
         text.setColor(forest);
-        if (store.isAnchor()) {
-            text.setTypeface(Typeface.DEFAULT_BOLD); text.setTextSize(1);
+        cached.logoDrawn = false;
+        double logoScale = cached.logo == null ? 0 : LabelPolicy.logoScale(radiusPixels,
+                cached.logo.getWidth(), cached.logo.getHeight(), store.isAnchor(), relativeZoom, density);
+        if (logoScale > 0) {
+            cached.logoDrawn = true;
+            float halfW = (float) (cached.logo.getWidth() * logoScale / scale / 2);
+            float halfH = (float) (cached.logo.getHeight() * logoScale / scale / 2);
+            scratch.set(x - halfW, y - halfH, x + halfW, y + halfH);
+            canvas.drawBitmap(cached.logo, null, scratch, bitmapPaint);
+            remember(scratch);
+            if (radiusPixels > dp(32)) {
+                float offset = halfH + nameText * .9f / scale;
+                float available = (float) Math.sqrt(Math.max(0, store.labelRadius * store.labelRadius * .81 - offset * offset)) * 2;
+                float size = Math.min(nameText / scale, available / Math.max(1, cached.fullNameWidth));
+                if (size * scale >= nameText * .8f) {
+                    text.setTypeface(fonts.semibold); text.setTextSize(size);
+                    centredText(canvas, store.name, x, y + offset);
+                }
+                if (radiusPixels > dp(48)) {
+                    text.setTypeface(fonts.regular); text.setTextSize(idText / scale);
+                    centredText(canvas, store.id, x, y + offset + idText * 1.3f / scale);
+                }
+            }
+        } else if (store.isAnchor()) {
+            text.setTypeface(fonts.semibold); text.setTextSize(1);
             float unitWidth = text.measureText(store.name);
             float maxWidth = (float) (store.geometry.right - store.geometry.left) - 16;
             text.setTextSize(Math.min(anchorText / scale, maxWidth / unitWidth));
             centredText(canvas, store.name, x, y);
             if (radiusPixels > nameText * 3) {
-                text.setTextSize(idText / scale); text.setTypeface(Typeface.DEFAULT);
+                text.setTextSize(idText / scale); text.setTypeface(fonts.regular);
                 centredText(canvas, store.id, x, y + nameText * 1.7f / scale);
             }
         } else if (radiusPixels >= nameText * 2.2f) {
-            text.setTypeface(Typeface.DEFAULT); text.setTextSize(nameText / scale);
-            float line = nameText * 1.25f / scale;
-            if (cached.secondLine.isEmpty()) centredText(canvas, cached.firstLine, x, y - line / 2);
-            else {
-                centredText(canvas, cached.firstLine, x, y - line);
-                centredText(canvas, cached.secondLine, x, y);
+            float fontSize = Math.min(nameText / scale, (float) store.labelRadius * 1.65f / Math.max(1, cached.lineWidth));
+            text.setTypeface(fonts.regular); text.setTextSize(fontSize);
+            float line = fontSize * 1.25f;
+            if (fontSize * scale >= nameText * .8f) {
+                if (cached.secondLine.isEmpty()) centredText(canvas, cached.firstLine, x, y - line / 2);
+                else {
+                    centredText(canvas, cached.firstLine, x, y - line);
+                    centredText(canvas, cached.secondLine, x, y);
+                }
+                text.setTextSize(idText / scale);
+                centredText(canvas, store.id, x, y + line * 1.2f);
+            } else {
+                text.setTextSize(idText / scale); centredText(canvas, store.id, x, y);
             }
-            text.setTextSize(idText / scale);
-            centredText(canvas, store.id, x, y + line * 1.2f);
         } else if (Math.min(store.geometry.right - store.geometry.left,
                 store.geometry.bottom - store.geometry.top) * scale >= dp(28)) {
-            text.setTypeface(Typeface.DEFAULT); text.setTextSize(idText / scale);
-            centredText(canvas, store.id, x, y);
+            text.setTypeface(fonts.regular); text.setTextSize(idText / scale);
+            if (text.measureText(store.id) <= store.labelRadius * 1.8f) centredText(canvas, store.id, x, y);
         }
         canvas.restoreToCount(saved);
     }
 
-    private void drawStatus(Canvas canvas, Store store, float scale) {
-        MapShape g = store.geometry;
-        float size = (float) Math.min(dp(3) / scale, Math.min(g.right - g.left, g.bottom - g.top) * .14);
-        float x = (float) g.right - size * 2, y = (float) g.top + size * 2;
-        if (!g.contains(x, y)) { x = (float) store.labelX; y = (float) store.labelY; }
+    private void drawStatus(Canvas canvas, Store store, float scale, boolean logoDrawn) {
+        float size = (float) Math.min(dp(3) / scale, store.labelRadius * .16);
+        float x = (float) store.statusX, y = (float) store.statusY;
+        if (logoDrawn) {
+            size = (float) Math.min(dp(3) / scale, store.labelRadius * .06);
+            x = (float) (store.labelX + store.labelRadius * .65);
+            y = (float) (store.labelY - store.labelRadius * .65);
+        }
         fill.setAlpha(255); fill.setColor(forest);
         stroke.setColor(forest); stroke.setStrokeWidth(dp(1) / scale);
         switch (store.status) {
@@ -185,13 +244,10 @@ final class MapRenderer {
     }
 
     private void drawFavorite(Canvas canvas, Store store, float scale, int alpha) {
-        float radius = (float) Math.min(dp(6) / scale, store.labelRadius * .3);
+        float radius = (float) Math.min(dp(6) / scale, store.labelRadius * .07);
         if (radius < .01f) return;
-        float x = (float) store.geometry.left + radius * 2, y = (float) store.geometry.top + radius * 2;
-        if (!store.geometry.contains(x - radius, y - radius) || !store.geometry.contains(x + radius, y + radius)) {
-            x = (float) (store.labelX - store.labelRadius * .45);
-            y = (float) (store.labelY + store.labelRadius * .45);
-        }
+        float x = (float) (store.labelX - store.labelRadius * .62);
+        float y = (float) (store.labelY + store.labelRadius * .62);
         int saved = canvas.save();
         canvas.translate(x, y - radius * .7f); canvas.scale(radius / 7, radius / 7);
         fill.setColor(paper); fill.setAlpha(alpha); canvas.drawPath(heart, fill);
@@ -200,36 +256,64 @@ final class MapRenderer {
         canvas.restoreToCount(saved); fill.setAlpha(255); stroke.setAlpha(255);
     }
 
-    private void drawZones(Canvas canvas, float scale, float relativeZoom) {
-        text.setTypeface(Typeface.DEFAULT_BOLD); text.setTextSize(zoneText / scale);
+    private void drawZones(Canvas canvas, float scale, float relativeZoom, Viewport viewport, int width, int height) {
+        text.setTypeface(fonts.semibold); text.setTextSize(zoneText * .9f / scale);
         for (int i = 0; i < data.zones.size(); i++) {
             MallData.Label zone = data.zones.get(i);
+            if (viewport.screenX(zone.x) < 0 || viewport.screenX(zone.x) > width
+                    || viewport.screenY(zone.y) < 0 || viewport.screenY(zone.y) > height) continue;
             String name = relativeZoom >= 2.5f ? zoneNames.get(i) : compactZoneNames.get(i);
+            if ((data.outline.right - data.outline.left) * scale < dp(280)) name = compactZoneNames.get(i).substring(0, 1);
             float x = (float) zone.x, y = (float) zone.y;
             text.getFontMetrics(metrics);
             float half = text.measureText(name) / 2 + dp(2) / scale;
             scratch.set(x - half, y + metrics.top / 2 - dp(1) / scale,
                     x + half, y - metrics.top / 2 + dp(1) / scale);
+            if (overlaps(scratch)) {
+                name = compactZoneNames.get(i).substring(0, 1);
+                half = text.measureText(name) / 2 + dp(2) / scale;
+                scratch.left = x - half; scratch.right = x + half;
+                if (overlaps(scratch)) continue;
+            }
             fill.setColor(walkway); fill.setAlpha(235);
             canvas.drawRoundRect(scratch, dp(2) / scale, dp(2) / scale, fill);
             text.setColor(forest); centredText(canvas, name, x, y);
+            remember(scratch);
         }
         fill.setAlpha(255);
     }
 
-    private void drawFacilities(Canvas canvas, float scale, float relativeZoom) {
-        text.setTypeface(Typeface.DEFAULT_BOLD);
-        text.setTextSize(idText * .85f * Math.min(1, relativeZoom / 2) / scale);
+    private void drawFacilities(Canvas canvas, float scale, float relativeZoom, Viewport viewport, int width, int height) {
+        text.setTypeface(fonts.semibold);
+        text.setTextSize(idText * .85f / scale);
         for (int i = 0; i < data.facilities.size(); i++) {
             MallData.Facility facility = data.facilities.get(i);
             float x = (float) facility.x, y = (float) facility.y;
-            text.getFontMetrics(metrics);
-            float half = text.measureText(facilitySymbols.get(i)) / 2 + dp(2) / scale;
-            float halfHeight = (metrics.descent - metrics.ascent) / 2 + dp(1) / scale;
+            if (viewport.screenX(x) < 0 || viewport.screenX(x) > width || viewport.screenY(y) < 0 || viewport.screenY(y) > height) continue;
+            if (relativeZoom < 1.8f) {
+                if ("ENTRANCE".equals(facility.type)) {
+                    fill.setColor(forest); canvas.drawCircle(x, y, dp(1.8f) / scale, fill);
+                }
+                continue;
+            }
+            float half = dp(10) / scale, halfHeight = half;
             scratch.set(x - half, y - halfHeight, x + half, y + halfHeight);
-            fill.setColor(forest); canvas.drawRoundRect(scratch, dp(2) / scale, dp(2) / scale, fill);
-            text.setColor(paper); centredText(canvas, facilitySymbols.get(i), x, y);
+            if (overlaps(scratch)) continue;
+            fill.setColor(walkway); fill.setAlpha(245); canvas.drawRoundRect(scratch, dp(4) / scale, dp(4) / scale, fill); fill.setAlpha(255);
+            Bitmap icon = facilityIcons.get(facility.type);
+            if (icon != null) canvas.drawBitmap(icon, null, scratch, bitmapPaint);
+            else { text.setColor(forest); centredText(canvas, facilitySymbols.get(i), x, y); }
+            remember(scratch);
         }
+    }
+
+    private boolean overlaps(RectF bounds) {
+        for (int i = 0; i < occupiedCount; i++) if (RectF.intersects(occupied[i], bounds)) return true;
+        return false;
+    }
+
+    private void remember(RectF bounds) {
+        if (occupiedCount < occupied.length) occupied[occupiedCount++].set(bounds);
     }
 
     private void drawDecorations(Canvas canvas) {
@@ -280,9 +364,13 @@ final class MapRenderer {
         final Store store;
         final Path path;
         final int color;
+        final Bitmap logo;
+        boolean logoDrawn;
+        float fullNameWidth, lineWidth;
         final String firstLine, secondLine;
-        DrawStore(Store store, Path path, int color) {
+        DrawStore(Store store, Path path, int color, Bitmap logo) {
             this.store = store; this.path = path; this.color = color;
+            this.logo = logo;
             String name = store.name;
             if (name.length() <= 15) { firstLine = name; secondLine = ""; }
             else {

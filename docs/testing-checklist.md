@@ -8,7 +8,7 @@ Nguồn: [đề thi](De_thi_giua_ky_CNTN2024.md), chi tiết case trong §11 [br
 | Interaction 25% | Fit/pan clamp; pinch đúng focal; world-screen round-trip; hit-test rect/polygon sau pan/zoom, gần biên; không tap sau drag/pinch | Viewport 10 + HitTester 6 unit tests PASS; Android regression giữ 6 case Canvas cũ |
 | UX 20% | Legend, active filter/count/clear/empty, animated Reset giữ state, sheet mở/thu/cuộn, locate/remove đồng bộ | Đã triển khai; 5 case UI Android bổ sung PASS, gồm IME search→Locate→Legend |
 | State/architecture 15% | Data/state/render riêng; rotation giữ selected/favorites/filter/sheet; dọc/ngang/keyboard còn map | MapState 8 unit tests PASS; Android recreate/landscape giữ scene/filter/favorites/selection/sheet, map không bị sheet che |
-| Stability/code 10% | Lặp pan/pinch/tap/filter; unavailable; xóa favorite đang chọn; rỗng; không crash/stale item | 24 unit + 11 Android tests PASS; build PASS, lint 0 errors/7 warnings; còn audit cuối Phase 5 |
+| Stability/code 10% | Lặp pan/pinch/tap/filter; unavailable; xóa favorite đang chọn; rỗng; không crash/stale item | 28 unit + 13 Android tests PASS (Phase 4); build PASS, lint 0 errors/7 warnings; còn audit cuối Phase 5 |
 | Submission 5% | Git milestones, README/AI log, repo/video 1–5 phút truy cập được | Git đang ghi nhận; video sinh viên phụ trách, chưa có |
 
 ## Lệnh

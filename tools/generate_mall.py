@@ -9,6 +9,7 @@ from shapely.geometry import Polygon,Point
 from shapely.ops import unary_union, polylabel
 from floor_plan import build_geometry,shape,LOOP,directory_details,SOURCE
 from mall_geometry import rectangle
+from retail_clusters import assign_tenants
 
 ROOT=Path(__file__).resolve().parents[1]
 DATA=ROOT/"app/src/main/assets/data"
@@ -22,14 +23,6 @@ CATEGORIES=[
     ("ENTERTAINMENT","Entertainment",8,"#B6ACC7"),
     ("SERVICES_SPECIALTY","Services & Specialty",10,"#C1C5BD"),
 ]
-PREFERENCES={
-    "A":["FASHION_SPORTS","JEWELRY_ACCESSORIES","BEAUTY_WELLNESS"],
-    "B":["FASHION_SPORTS","ENTERTAINMENT","SERVICES_SPECIALTY","HOME_LIFESTYLE"],
-    "C":["BEAUTY_WELLNESS","JEWELRY_ACCESSORIES","FASHION_SPORTS","SERVICES_SPECIALTY"],
-    "D":["TECHNOLOGY","HOME_LIFESTYLE","FASHION_SPORTS","ENTERTAINMENT"],
-    "E":["HOME_LIFESTYLE","SERVICES_SPECIALTY","ENTERTAINMENT","FASHION_SPORTS"],
-    "F":["FOOD_BEVERAGE","FOOD_BEVERAGE","BEAUTY_WELLNESS"],
-}
 
 
 def frontage(polygon,public,walkways,obstacles):
@@ -56,30 +49,7 @@ def frontage(polygon,public,walkways,obstacles):
 def generate():
     floor,public,garden,blocks,lots=build_geometry()
     catalog=json.loads((ROOT/"tools/tenant_catalog.json").read_text(encoding="utf-8"))["stores"]
-    pool={s["name"]:dict(s) for s in catalog}
-    assigned=[]
-    # Anchors have deliberate destinations around the loop; other large-format
-    # tenants receive larger parcels instead of arbitrary narrow slivers.
-    for lot in lots:
-        if lot["anchor"]:
-            assigned.append((lot,pool.pop(lot["anchor"])))
-    regular=sorted([lot for lot in lots if lot["kind"]=="SHOP"],key=lambda l:-l["polygon"].area)
-    large=["Timezone","tiNiWorld","Decathlon","MINISO","JYSK","Nitori","Index Living Mall",
-           "BAYA","MyKingdom","LEGO","Watsons","Guardian","GoGi House","Haidilao","Manwah"]
-    for name in large:
-        # Large-format destinations get large source footprints before zoning;
-        # a restaurant is not squeezed into a tiny Food Court counter by category.
-        assigned.append((regular.pop(0),pool.pop(name)))
-    # Dining terraces get food operators before the remaining mixed galleries.
-    ordered=sorted(regular,key=lambda lot:(lot["zoneId"]!="F",lot["polygon"].centroid.y,lot["polygon"].centroid.x))
-    for index,lot in enumerate(ordered):
-        prefs=PREFERENCES[lot["zoneId"]]
-        if lot["zoneId"]!="F":
-            offset=index%len(prefs);prefs=prefs[offset:]+prefs[:offset]
-        category=next((c for c in prefs if any(s["category"]==c for s in pool.values())),None)
-        tenant=next((s for s in pool.values() if s["category"]==category),next(iter(pool.values())))
-        assigned.append((lot,pool.pop(tenant["name"])))
-    assert not pool and len(assigned)==180
+    assigned=assign_tenants(lots,catalog)
 
     zones,facilities,decorations=directory_details(public,garden)
     from mall_geometry import vertices

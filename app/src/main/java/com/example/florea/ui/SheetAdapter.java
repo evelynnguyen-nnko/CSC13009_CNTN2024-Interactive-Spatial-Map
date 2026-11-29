@@ -7,10 +7,12 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageButton;
+import android.widget.ImageView;
 import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 import com.example.florea.R;
+import com.example.florea.data.BrandAssets;
 import com.example.florea.model.MallData;
 import com.example.florea.model.Store;
 import com.example.florea.state.MapState;
@@ -29,6 +31,7 @@ public final class SheetAdapter extends RecyclerView.Adapter<SheetAdapter.Holder
     private static final int EMPTY = 0, STORE = 1, DETAILS = 2;
     private final Actions actions;
     private MallData data;
+    private BrandAssets artwork;
     private MapState.Snapshot state;
     private List<Store> rows = Collections.emptyList();
 
@@ -36,7 +39,7 @@ public final class SheetAdapter extends RecyclerView.Adapter<SheetAdapter.Holder
         this.actions = actions;
         setStateRestorationPolicy(StateRestorationPolicy.PREVENT_WHEN_EMPTY);
     }
-    public void setData(MallData data) { this.data = data; }
+    public void setData(MallData data, BrandAssets artwork) { this.data = data; this.artwork = artwork; }
 
     public boolean submit(MapState.Snapshot next) {
         boolean modeChanged = state == null || state.mode != next.mode;
@@ -64,6 +67,7 @@ public final class SheetAdapter extends RecyclerView.Adapter<SheetAdapter.Holder
         Context context = holder.itemView.getContext();
         if (getItemViewType(position) == DETAILS) {
             Store store = data.storesById.get(state.selectedId);
+            bindLogo(holder.itemView.findViewById(R.id.detail_logo), store);
             holder.text(R.id.detail_name, store.name);
             holder.text(R.id.detail_meta, context.getString(R.string.detail_meta,
                     data.categories.get(store.categoryId).name, store.id, store.zoneId, statusText(context, store)));
@@ -76,9 +80,7 @@ public final class SheetAdapter extends RecyclerView.Adapter<SheetAdapter.Holder
             holder.text(R.id.row_name, store.name);
             holder.text(R.id.row_meta, context.getString(R.string.row_meta, store.id,
                     data.categories.get(store.categoryId).name, statusText(context, store)));
-            TextView initial = holder.itemView.findViewById(R.id.row_initial);
-            initial.setText(store.name.substring(0, 1));
-            initial.setBackgroundTintList(ColorStateList.valueOf(Color.parseColor(data.categories.get(store.categoryId).color)));
+            bindLogo(holder.itemView.findViewById(R.id.row_logo), store);
             holder.itemView.setOnClickListener(v -> actions.locate(store.id));
             View locate = holder.itemView.findViewById(R.id.row_locate);
             locate.setContentDescription(context.getString(R.string.locate_store, store.name));
@@ -98,6 +100,12 @@ public final class SheetAdapter extends RecyclerView.Adapter<SheetAdapter.Holder
             button.setText(results ? R.string.clear_all_filters : R.string.explore_map);
             button.setOnClickListener(v -> { if (results) actions.clearFilters(); else actions.explore(); });
         }
+    }
+
+    private void bindLogo(ImageView view, Store store) {
+        android.graphics.Bitmap logo = artwork == null ? null : artwork.get(store.id);
+        // The neighbouring full brand name is always visible, including fallback.
+        view.setImageBitmap(logo); view.setVisibility(logo == null ? View.GONE : View.VISIBLE);
     }
 
     public static String statusText(Context context, Store store) {

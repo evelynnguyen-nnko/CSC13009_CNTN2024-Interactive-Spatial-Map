@@ -8,8 +8,11 @@ import android.view.GestureDetector;
 import android.view.MotionEvent;
 import android.view.ScaleGestureDetector;
 import android.view.View;
+import android.view.InputDevice;
+import android.view.PointerIcon;
 import android.view.animation.AccelerateDecelerateInterpolator;
 import com.example.florea.R;
+import com.example.florea.data.BrandAssets;
 import com.example.florea.model.MallData;
 import com.example.florea.model.Store;
 import java.util.Objects;
@@ -23,6 +26,7 @@ public final class MallMapView extends View {
     private MapRenderer renderer;
     private Viewport viewport;
     private String selectedId;
+    private String hoveredId;
     private Set<String> matchingIds, favoriteIds = Collections.emptySet();
     private OnStoreTapListener storeTapListener;
     private final GestureDetector gestures;
@@ -77,10 +81,10 @@ public final class MallMapView extends View {
         gestures.setOnDoubleTapListener(null);
     }
 
-    public void setScene(MallData scene, Viewport retainedViewport) {
+    public void setScene(MallData scene, Viewport retainedViewport, BrandAssets artwork) {
         if (data == scene && viewport == retainedViewport) return;
         data = scene; viewport = retainedViewport;
-        renderer = new MapRenderer(getContext(), scene);
+        renderer = new MapRenderer(getContext(), scene, artwork);
         viewport.resize(getWidth(), getHeight(), getResources().getDimension(R.dimen.map_padding));
         invalidate();
     }
@@ -95,6 +99,7 @@ public final class MallMapView extends View {
     public Viewport getViewport() { return viewport; }
     public MallData getMapData() { return data; }
     public String getSelectedId() { return selectedId; }
+    public String getHoveredId() { return hoveredId; }
     public Set<String> getFavoriteIds() { return favoriteIds; }
     public Set<String> getMatchingIds() { return matchingIds; }
 
@@ -102,25 +107,42 @@ public final class MallMapView extends View {
         if (Objects.equals(selectedId, selection) && favoriteIds.equals(favorites)
                 && Objects.equals(matchingIds, matching)) return;
         selectedId = selection; favoriteIds = favorites; matchingIds = matching;
+        if (hoveredId != null && matching != null && !matching.contains(hoveredId)) hoveredId = null;
         invalidate();
     }
 
     @Override protected void onSizeChanged(int width, int height, int oldWidth, int oldHeight) {
         super.onSizeChanged(width, height, oldWidth, oldHeight);
         cancelCamera();
+        hoveredId = null;
         if (viewport != null) viewport.resize(width, height, getResources().getDimension(R.dimen.map_padding));
     }
 
     @Override protected void onDraw(Canvas canvas) {
         super.onDraw(canvas);
-        if (renderer != null && viewport.isReady()) renderer.draw(canvas, viewport, selectedId,
+        if (renderer != null && viewport.isReady()) renderer.draw(canvas, viewport, selectedId, hoveredId,
                 favoriteIds, matchingIds, getWidth(), getHeight());
+    }
+
+    @Override public boolean onHoverEvent(MotionEvent event) {
+        if (!event.isFromSource(InputDevice.SOURCE_MOUSE) || data == null || viewport == null || !viewport.isReady())
+            return super.onHoverEvent(event);
+        Store store = event.getActionMasked() == MotionEvent.ACTION_HOVER_EXIT ? null : HitTester.find(data.stores,
+                matchingIds, viewport.worldX(event.getX()), viewport.worldY(event.getY()));
+        String next = store == null ? null : store.id;
+        if (!Objects.equals(hoveredId, next)) {
+            hoveredId = next;
+            setPointerIcon(PointerIcon.getSystemIcon(getContext(), next == null ? PointerIcon.TYPE_DEFAULT : PointerIcon.TYPE_HAND));
+            invalidate();
+        }
+        return true;
     }
 
     @Override public boolean onTouchEvent(MotionEvent event) {
         if (data == null || viewport == null || !viewport.isReady()) return false;
         int action = event.getActionMasked();
         if (action == MotionEvent.ACTION_DOWN) {
+            if (hoveredId != null) { hoveredId = null; invalidate(); }
             cancelCamera(); multiTouch = false; dragged = false;
             pinchActive = false; previousPointerCount = 0;
             getParent().requestDisallowInterceptTouchEvent(true);
