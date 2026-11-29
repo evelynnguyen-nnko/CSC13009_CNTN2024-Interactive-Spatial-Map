@@ -45,4 +45,4 @@ Các ảnh đính kèm ngày 29/11/2026 nằm tại máy sinh viên trong `OneDr
 | `Screenshot 2026-11-29 145432.png` | Bottom Sheet thu gọn/mở rộng, giữ phần bản đồ tương tác |
 | `Screenshot 2026-11-29 145439.png` | Canvas ↔ sheet/saved: chọn, bỏ chọn, favorite, locate/remove và giữ state khi xoay |
 
-Dùng chúng để làm rõ hành vi và vị trí UI. Grid minh họa, bốn màu category và mã MUJI A-025 trong ảnh không thay thế mặt bằng revision 3 đã duyệt, tám category và mã MUJI E-001 trong dataset. Phase 2 chỉ có summary để kiểm tra chọn; sheet/search/filter/favorites/Legend đầy đủ thuộc Phase 3.
+Dùng chúng để làm rõ hành vi và vị trí UI. Grid minh họa, bốn màu category và mã MUJI A-025 trong ảnh không thay thế mặt bằng revision 4 Katy Mills đã duyệt, tám category và mã MUJI E-001 trong dataset. Phase 3 đã triển khai sheet/search/filter/favorites/Legend theo hướng này; ảnh draft không phải ảnh kết quả app.

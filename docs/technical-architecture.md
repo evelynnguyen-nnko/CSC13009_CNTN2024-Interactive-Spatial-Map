@@ -5,9 +5,9 @@ Giữ project native hiện tại, một MainActivity; không thêm framework ho
 | Phần | Trách nhiệm |
 |---|---|
 | model/data | Đọc JSON assets một lần; store/category/zone/facility và geometry read-only |
-| state | Phase 2: MapViewModel giữ scene, selection ID và numeric Viewport qua rotation; favorites/query/sheet thêm Phase 3 |
+| state | MapState xử lý actions và snapshot immutable; MapViewModel giữ scene, selection/favorites/filter/sheet và numeric Viewport qua rotation |
 | map | Một MallMapView; cache Paint/Path/RectF và nhãn; viewport/gesture/hit-test tách helper khi cần |
-| ui | Phase 2: MainActivity + XML, Reset và selection summary; adapter/BottomSheetBehavior thêm Phase 3 |
+| ui | MainActivity + XML, BottomSheetBehavior và RecyclerView SheetAdapter; LegendDialog mở theo yêu cầu |
 
 ## Schema v1
 
@@ -30,7 +30,7 @@ Pinch lưu world dưới focal cũ rồi đặt nó dưới focal mới ở scal
 
 Sau review pinch-out: ScaleGestureDetector nhận diện bắt đầu pinch và tính span/focus. Khi đã nhận diện, MallMapView dùng tỷ lệ hai span liên tiếp để tiếp tục zoom trong cùng cử chỉ, kể cả khi span xuống dưới minimum span của detector. Kết thúc/rebase khi nhấc, thêm ngón hoặc cancel; không chặn phần cuối khiến người dùng mắc ở trên fit. Đây vẫn dùng phép focal zoom/clamp của Viewport, không ép tỷ lệ nhảy về 1×.
 Rectangle kiểm tra bounds, polygon kiểm tra point-on-segment + ray casting chính shape. Biên chung chọn theo ID tăng dần; không thêm tolerance khiến chọn nhầm gian bên cạnh. Paint border không làm thay đổi footprint.
-Reset dùng ValueAnimator 300ms, hủy khi gesture mới bắt đầu, resize hoặc View detach. Locate sẽ thêm Phase 3 để đưa shape vào phần map còn nhìn thấy. Geometry tạo Path/cache trước onDraw; idle không có vòng invalidate.
+Reset và Locate dùng ValueAnimator 300ms, hủy khi gesture mới bắt đầu, resize hoặc View detach. Locate đưa label point vào tâm vùng MapView đang nhìn thấy, chọn scale theo bounds rồi clamp trong 1,5–8 lần fit. Reset chỉ đổi camera và hủy Locate đang chờ; giữ selection/filter/favorites. Geometry tạo Path/cache trước onDraw; idle không có vòng invalidate.
 
 ### Các lớp đã triển khai
 
@@ -39,14 +39,20 @@ Reset dùng ValueAnimator 300ms, hủy khi gesture mới bắt đầu, resize ho
 - `map/Viewport`, `HitTester`: pure Java, không phụ thuộc Android; phép biến đổi, clamp và tìm store theo shape.
 - `map/MallMapView`: một Canvas, GestureDetector + ScaleGestureDetector, animation Reset; không tạo View riêng cho gian hàng.
 - `map/MapRenderer`: cache Paths, Paints, RectF, FontMetrics, màu và dòng nhãn; cull gian ngoài viewport, tăng chi tiết nhãn theo mức zoom. Rectangle dùng clipRect; các polygon của mẫu dùng clipPath theo shape thật.
-- `state/MapViewModel`: selection là overlay ID, không ghi đè OPEN/CLOSED/UNAVAILABLE. Activity mới nối lại scene/selection/viewport khi xoay; không giữ View/Activity trong ViewModel.
+- `state/MapState`, `MapViewModel`: selection/favorites là overlay ID, không ghi đè OPEN/CLOSED/UNAVAILABLE. Activity mới nối lại scene/UI snapshot/viewport khi xoay; không giữ View/Activity trong ViewModel.
 
 Biên chung được giải quyết bằng thứ tự ID ổn định. Tolerance chỉ 1e-6 world unit cho sai số số học, không mở rộng vùng chạm sang gian lân cận. Pinch có bước clamp nên focal có thể dịch ở biên hoặc khi một trục nhỏ hơn viewport; đây là ràng buộc giữ bản đồ trong màn hình.
 
 ## State và rotation (Phase 3)
 
-SheetMode = DEFAULT/DETAILS/SAVED/SEARCH_RESULTS; expanded/collapsed độc lập mode. State actions được xử lý tập trung rồi Canvas, count, list, details cùng observe. Lưu ViewModel qua Activity recreation; SavedStateHandle chỉ thêm nếu cần phục hồi process, không dùng để trì hoãn yêu cầu rotation. Không khóa orientation hoặc chặn recreate bằng configChanges.
+SheetMode = DEFAULT/DETAILS/SAVED/RESULTS; expanded/collapsed độc lập mode. MapState xử lý actions rồi xuất snapshot read-only, Canvas/count/list/details cùng observe một LiveData trong MapViewModel. Favorites là tập ID duy nhất, danh sách hiển thị theo ID ổn định. ViewModel giữ state qua Activity recreation; chưa lưu qua process death/đóng app. Không khóa orientation hoặc chặn recreate bằng configChanges.
 Resize tính lại fit, giữ tâm world và hệ số zoom tương đối nếu còn hợp lệ, rồi clamp. Keyboard/sheet/insets thay đổi vùng map nhìn được; không hardcode pixel màn hình.
+
+- Query tên/mã không phân biệt hoa/dấu, kết hợp AND với category. Không khớp được làm mờ, không nhận tap. Nếu filter loại store đang chọn thì bỏ selection, giữ favorites/base status; điều kiện và số kết quả hiển thị cùng nút Clear. X trong ô tìm kiếm chỉ xóa query.
+- Saved hiển thị toàn bộ favorites dù có filter. Locate từ saved ngoài filter sẽ xóa điều kiện không tương thích và báo Snackbar; Locate kết quả đang khớp giữ điều kiện. Remove favorite chỉ đổi tập ID/heart/count, không bỏ selection.
+- Sheet thu gọn có tên/category/mã/status; mở rộng có details hoặc danh sách cuộn, Locate và Remove. Native BottomSheetBehavior hỗ trợ kéo và nút chevron hỗ trợ mở/thu. Chiều cao mở rộng 58% vùng body, vùng Canvas luôn ở phía trên sheet.
+- CoordinatorLayout tạm bố trí sheet ở y=0 trước khi Behavior offset. Callback layout đọc top bằng post sau lượt bố trí, rồi resize Canvas. Locate chờ sheet collapsed, IME đóng và map height khớp sheet top; chạy lại sau layout/insets để tránh bỏ sót camera action.
+- Renderer nhận selectedId/favoriteIds/matchingIds cùng snapshot; category fill giữ nguyên, base status và heart vẽ riêng. Path heart được cache một lần. Sheet dùng các row RecyclerView, không dùng View thay 180 gian Canvas.
 
 ## Kiểm tra dữ liệu (Phase 1)
 

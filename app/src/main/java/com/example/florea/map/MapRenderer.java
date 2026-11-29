@@ -17,11 +17,13 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 
 /** Cached graphics only: no JSON, Path construction, fonts or text layouts in draw(). */
 final class MapRenderer {
     private final MallData data;
     private final Path outline, publicSpace = new Path();
+    private final Path heart = new Path();
     private final List<Path> gardens = new ArrayList<>();
     private final List<DrawStore> stores = new ArrayList<>();
     private final Map<String, DrawStore> byId = new HashMap<>();
@@ -70,10 +72,17 @@ final class MapRenderer {
             }
         }
         stroke.setStyle(Paint.Style.STROKE);
+        heart.moveTo(0, 3);
+        heart.cubicTo(-4, -2, -9, 1, -6, 6);
+        heart.cubicTo(-4, 9, 0, 11, 0, 11);
+        heart.cubicTo(0, 11, 4, 9, 6, 6);
+        heart.cubicTo(9, 1, 4, -2, 0, 3);
+        heart.close();
         text.setTextAlign(Paint.Align.CENTER);
     }
 
-    void draw(Canvas canvas, Viewport viewport, String selectedId, int width, int height) {
+    void draw(Canvas canvas, Viewport viewport, String selectedId, Set<String> favorites,
+              Set<String> matching, int width, int height) {
         float scale = (float) viewport.getScale();
         float relativeZoom = (float) (viewport.getScale() / viewport.getFitScale());
         canvas.drawColor(paper);
@@ -89,12 +98,15 @@ final class MapRenderer {
         stroke.setColor(boundary); stroke.setStrokeWidth(dp(.6f) / scale);
         for (DrawStore cached : stores) {
             if (!visible(cached.store.geometry, viewport, width, height)) continue;
+            boolean included = matching == null || matching.contains(cached.store.id);
             fill.setColor(cached.color);
-            fill.setAlpha(cached.store.status == Store.Status.OPEN ? 255 : 160);
+            fill.setAlpha(included ? (cached.store.status == Store.Status.OPEN ? 255 : 160) : 40);
+            stroke.setAlpha(included ? 255 : 45);
             canvas.drawPath(cached.path, fill);
             canvas.drawPath(cached.path, stroke);
         }
         fill.setAlpha(255);
+        stroke.setAlpha(255);
         DrawStore selected = byId.get(selectedId);
         if (selected != null) {
             stroke.setColor(forest); stroke.setStrokeWidth(dp(3) / scale);
@@ -102,8 +114,9 @@ final class MapRenderer {
         }
         for (DrawStore cached : stores) {
             if (!visible(cached.store.geometry, viewport, width, height)) continue;
-            drawStoreLabel(canvas, cached, scale);
-            drawStatus(canvas, cached.store, scale);
+            boolean included = matching == null || matching.contains(cached.store.id);
+            if (included) { drawStoreLabel(canvas, cached, scale); drawStatus(canvas, cached.store, scale); }
+            if (favorites.contains(cached.store.id)) drawFavorite(canvas, cached.store, scale, included ? 255 : 70);
         }
         drawZones(canvas, scale, relativeZoom);
         drawFacilities(canvas, scale, relativeZoom);
@@ -169,6 +182,22 @@ final class MapRenderer {
                 canvas.drawLine(x + size, y - size, x - size, y + size, stroke);
                 break;
         }
+    }
+
+    private void drawFavorite(Canvas canvas, Store store, float scale, int alpha) {
+        float radius = (float) Math.min(dp(6) / scale, store.labelRadius * .3);
+        if (radius < .01f) return;
+        float x = (float) store.geometry.left + radius * 2, y = (float) store.geometry.top + radius * 2;
+        if (!store.geometry.contains(x - radius, y - radius) || !store.geometry.contains(x + radius, y + radius)) {
+            x = (float) (store.labelX - store.labelRadius * .45);
+            y = (float) (store.labelY + store.labelRadius * .45);
+        }
+        int saved = canvas.save();
+        canvas.translate(x, y - radius * .7f); canvas.scale(radius / 7, radius / 7);
+        fill.setColor(paper); fill.setAlpha(alpha); canvas.drawPath(heart, fill);
+        stroke.setColor(forest); stroke.setAlpha(alpha); stroke.setStrokeWidth(dp(1) / scale * 7 / radius);
+        canvas.drawPath(heart, stroke);
+        canvas.restoreToCount(saved); fill.setAlpha(255); stroke.setAlpha(255);
     }
 
     private void drawZones(Canvas canvas, float scale, float relativeZoom) {

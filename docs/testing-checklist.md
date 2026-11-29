@@ -4,11 +4,11 @@ Nguồn: [đề thi](De_thi_giua_ky_CNTN2024.md), chi tiết case trong §11 [br
 
 | Nhóm / điểm | Kiểm tra | Bằng chứng hiện tại |
 |---|---|---|
-| Canvas/layout/performance 25% | 180 stores, zone/lối đi/legend, 3 states; một Canvas; cache đồ họa | Phase 2 có một MapView/renderer cache và 3 base states + selection; chưa đo FPS, Legend đầy đủ Phase 3 |
-| Interaction 25% | Fit/pan clamp; pinch đúng focal; world-screen round-trip; hit-test rect/polygon sau pan/zoom, gần biên; không tap sau drag/pinch | 14 unit tests PASS; Android MotionEvents và giới hạn xem biên bản Phase 2 |
-| UX 20% | Legend, active filter/count/clear/empty, animated Reset giữ state, sheet mở/thu/cuộn, locate/remove đồng bộ | Reset 300ms giữ selection đã làm; phần còn lại Phase 3 |
-| State/architecture 15% | Data/state/render riêng; rotation giữ selected/favorites/filter/sheet; dọc/ngang/keyboard còn map | ViewModel giữ scene/selection/viewport; recreation/landscape có test; favorites/filter/sheet/keyboard Phase 3 |
-| Stability/code 10% | Lặp pan/pinch/tap/filter; unavailable; xóa favorite đang chọn; rỗng; không crash/stale item | Chờ MVP |
+| Canvas/layout/performance 25% | 180 stores, zone/lối đi/legend, 3 states; một Canvas; cache đồ họa | Một MapView/renderer cache, 3 base states + selection/favorite/faded và Legend; chưa đo FPS |
+| Interaction 25% | Fit/pan clamp; pinch đúng focal; world-screen round-trip; hit-test rect/polygon sau pan/zoom, gần biên; không tap sau drag/pinch | Viewport 10 + HitTester 6 unit tests PASS; Android regression giữ 6 case Canvas cũ |
+| UX 20% | Legend, active filter/count/clear/empty, animated Reset giữ state, sheet mở/thu/cuộn, locate/remove đồng bộ | Đã triển khai; 5 case UI Android bổ sung PASS, gồm IME search→Locate→Legend |
+| State/architecture 15% | Data/state/render riêng; rotation giữ selected/favorites/filter/sheet; dọc/ngang/keyboard còn map | MapState 8 unit tests PASS; Android recreate/landscape giữ scene/filter/favorites/selection/sheet, map không bị sheet che |
+| Stability/code 10% | Lặp pan/pinch/tap/filter; unavailable; xóa favorite đang chọn; rỗng; không crash/stale item | 24 unit + 11 Android tests PASS; build PASS, lint 0 errors/7 warnings; còn audit cuối Phase 5 |
 | Submission 5% | Git milestones, README/AI log, repo/video 1–5 phút truy cập được | Git đang ghi nhận; video sinh viên phụ trách, chưa có |
 
 ## Lệnh
@@ -26,7 +26,8 @@ Phase 2 có test Java cho phép biến đổi/hit-test/clamp và test Android; P
 
 ## Kết quả đã chạy 29/11/2026
 
-- **Revision 4 Katy Mills hiện tại:** validator + 10 Python tests + build + 14 Java unit tests + 6 Android tests PASS. Giữ catalog/palette; 180/180 label points hit đúng, các cửa cùng mạng public. [Review](floor-plan-review-notes.md), [log Android](testing/katy-layout-android.txt). Font/cỡ chữ/resources UI không đổi; chưa làm Phase 3.
+- **Phase 3 hiện tại:** build + 24 Java unit tests + 11 Android tests PASS; lint 0 errors/7 warnings. Search/filter/empty/clear, native Legend, saved Locate/Remove, sheet và rotate/IME đã kiểm tra. [Biên bản và giới hạn](phase-3-verification.md), [log](testing/phase-3-android.txt). Dừng review trước Phase 4; chưa có video/điện thoại thật/FPS.
+- **Checkpoint revision 4 Katy Mills:** validator + 10 Python tests + build + 14 Java unit tests + 6 Android tests PASS. Giữ catalog/palette; 180/180 label points hit đúng, các cửa cùng mạng public. [Review](floor-plan-review-notes.md), [log Android](testing/katy-layout-android.txt). Phase 3 không sửa geometry/assets.
 - Preview/ảnh và các bản nháp nằm trong `artifacts/` được Git bỏ qua. Phần dưới ghi lại các mốc trước khi đổi layout.
 
 - Phase 0 baseline build: PASS; Phase 1 build APK kèm JSON assets: PASS.

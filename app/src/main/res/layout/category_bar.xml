@@ -1,0 +1,5 @@
+<HorizontalScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/category_scroll" android:layout_width="match_parent" android:layout_height="48dp" android:scrollbars="none">
+    <com.google.android.material.chip.ChipGroup android:id="@+id/category_chips" android:layout_width="wrap_content" android:layout_height="48dp"
+        app:singleLine="true" app:singleSelection="true" app:selectionRequired="true" app:chipSpacingHorizontal="4dp" />
+</HorizontalScrollView>

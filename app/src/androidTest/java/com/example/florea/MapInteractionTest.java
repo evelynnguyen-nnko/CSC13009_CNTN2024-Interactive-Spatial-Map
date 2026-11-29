@@ -7,6 +7,11 @@ import android.graphics.Canvas;
 import android.os.SystemClock;
 import android.view.InputDevice;
 import android.view.MotionEvent;
+import android.view.View;
+import android.widget.EditText;
+import android.widget.TextView;
+import androidx.lifecycle.ViewModelProvider;
+import androidx.recyclerview.widget.RecyclerView;
 import androidx.test.core.app.ActivityScenario;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 import androidx.test.platform.app.InstrumentationRegistry;
@@ -15,6 +20,11 @@ import com.example.florea.map.HitTester;
 import com.example.florea.map.Viewport;
 import com.example.florea.model.MallData;
 import com.example.florea.model.Store;
+import com.example.florea.state.MapState;
+import com.example.florea.state.MapViewModel;
+import com.google.android.material.bottomsheet.BottomSheetBehavior;
+import com.google.android.material.chip.Chip;
+import com.google.android.material.chip.ChipGroup;
 import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
@@ -23,6 +33,14 @@ import java.io.File;
 import java.io.FileOutputStream;
 import java.util.concurrent.atomic.AtomicBoolean;
 import static org.junit.Assert.*;
+import static androidx.test.espresso.Espresso.onView;
+import static androidx.test.espresso.action.ViewActions.click;
+import static androidx.test.espresso.action.ViewActions.replaceText;
+import static androidx.test.espresso.action.ViewActions.pressImeActionButton;
+import static androidx.test.espresso.matcher.ViewMatchers.withId;
+import static androidx.test.espresso.matcher.ViewMatchers.withText;
+import static androidx.test.espresso.matcher.ViewMatchers.isDisplayed;
+import static androidx.test.espresso.assertion.ViewAssertions.matches;
 
 /** Real Android MotionEvents exercise detectors + map-local coordinate conversion. */
 @RunWith(AndroidJUnit4.class)
@@ -36,7 +54,10 @@ public class MapInteractionTest {
             AtomicBoolean ready = new AtomicBoolean();
             scenario.onActivity(a -> {
                 MallMapView map = a.findViewById(R.id.mall_map);
-                ready.set(map.getMapData() != null && map.getViewport().isReady() && map.getHeight() > 0);
+                View panel = a.findViewById(R.id.bottom_sheet);
+                ready.set(map.getMapData() != null && map.getViewport().isReady() && map.getHeight() > 0
+                        && map.getHeight() == panel.getTop() && panel.getHeight() == panel.getLayoutParams().height
+                        && sheetState(a) == BottomSheetBehavior.STATE_COLLAPSED);
             });
             return ready.get();
         });
@@ -200,6 +221,169 @@ public class MapInteractionTest {
         screenshot("phase-2-landscape.png");
     }
 
+    @Test public void searchFilterEmptyAndClearStaySynchronizedWithCanvasAndSavedIds() {
+        tapStore("A-033"); clickView(R.id.favorite_button);
+        query("MUJI"); assertSelected(null);
+        scenario.onActivity(a -> {
+            MapState.Snapshot ui = ui(a);
+            assertEquals(1, ui.results.size()); assertEquals("E-001", ui.results.get(0).id);
+            assertEquals(1, map(a).getMatchingIds().size()); assertTrue(map(a).getFavoriteIds().contains("A-033"));
+        });
+        tapStore("A-033"); assertSelected(null); // filtered footprint cannot be selected
+        query("zz_no_store_123"); clickView(R.id.expand_sheet); awaitExpanded();
+        assertFirstRowText(R.id.empty_title, "No stores found");
+        uiScreenshot("phase-3-empty.png");
+        clickFirstRow(R.id.empty_action); awaitCollapsed();
+        scenario.onActivity(a -> {
+            assertEquals(180, map(a).getMatchingIds().size()); assertEquals(1, ui(a).favoriteIds.size());
+            assertEquals("", ((EditText) a.findViewById(R.id.search_input)).getText().toString());
+        });
+        tapStore("A-033"); category("FOOD_BEVERAGE"); assertSelected(null);
+        scenario.onActivity(a -> assertEquals(42, ui(a).results.size()));
+        clickView(R.id.clear_filters);
+        scenario.onActivity(a -> { assertEquals(180, ui(a).results.size()); assertEquals(1, ui(a).favoriteIds.size()); });
+    }
+
+    @Test public void favoriteSavedLocateAndRemoveSynchronizeInBothDirections() {
+        tapStore("A-033"); clickView(R.id.favorite_button);
+        scenario.onActivity(a -> {
+            assertEquals("1", ((TextView) a.findViewById(R.id.saved_button)).getText().toString());
+            assertTrue(map(a).getFavoriteIds().contains("A-033"));
+        });
+        clickView(R.id.expand_sheet); awaitExpanded(); uiScreenshot("phase-3-details.png");
+        clickView(R.id.saved_button); awaitExpanded();
+        assertFirstRowText(R.id.row_name, "Tommy Hilfiger"); uiScreenshot("phase-3-saved.png");
+        clickFirstRow(R.id.row_locate); awaitLocated("A-033");
+        clickView(R.id.saved_button); awaitExpanded(); clickFirstRow(R.id.row_remove);
+        scenario.onActivity(a -> {
+            assertTrue(ui(a).favoriteIds.isEmpty()); assertTrue(map(a).getFavoriteIds().isEmpty());
+            assertEquals("A-033", ui(a).selectedId); assertEquals("A-033", map(a).getSelectedId());
+            assertEquals(MapState.SheetMode.SAVED, ui(a).mode);
+            assertEquals("0", ((TextView) a.findViewById(R.id.saved_button)).getText().toString());
+        });
+        assertFirstRowText(R.id.empty_title, "Your favorite places will appear here");
+    }
+
+    @Test public void locatingSavedOutsideFilterClearsConditionsAndResetPreservesNewState() {
+        tapStore("E-001"); clickView(R.id.favorite_button); category("FASHION_SPORTS");
+        assertSelected(null); clickView(R.id.saved_button); awaitExpanded();
+        assertFirstRowText(R.id.row_name, "MUJI"); clickFirstRow(R.id.row_locate); awaitLocated("E-001");
+        scenario.onActivity(a -> { assertFalse(ui(a).filtered); assertEquals(1, ui(a).favoriteIds.size()); });
+        category("HOME_LIFESTYLE"); query("MUJI"); assertSelected("E-001");
+        pinch(false); clickView(R.id.reset_view); awaitFit();
+        scenario.onActivity(a -> {
+            assertEquals("MUJI", ui(a).query); assertEquals("HOME_LIFESTYLE", ui(a).categoryId);
+            assertEquals(1, ui(a).favoriteIds.size()); assertEquals("E-001", ui(a).selectedId);
+            assertEquals(1, ui(a).results.size()); assertTrue(map(a).getViewport().isAtFit());
+        });
+    }
+
+    @Test public void recreationAndLandscapeRetainFilterFavoritesSelectionAndExpandedSavedSheet() {
+        query("mu"); category("HOME_LIFESTYLE"); tapStore("E-001"); clickView(R.id.favorite_button);
+        clickView(R.id.saved_button); awaitExpanded();
+        MallData[] original = new MallData[1];
+        scenario.onActivity(a -> original[0] = map(a).getMapData());
+        scenario.recreate(); awaitExpanded();
+        scenario.onActivity(a -> a.setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE));
+        await(() -> {
+            AtomicBoolean ready = new AtomicBoolean();
+            scenario.onActivity(a -> ready.set(a.getResources().getConfiguration().orientation == Configuration.ORIENTATION_LANDSCAPE
+                    && sheetState(a) == BottomSheetBehavior.STATE_EXPANDED && map(a).getHeight() > 0));
+            return ready.get();
+        });
+        scenario.onActivity(a -> {
+            MapState.Snapshot ui = ui(a);
+            assertSame(original[0], map(a).getMapData()); assertEquals("mu", ui.query);
+            assertEquals("HOME_LIFESTYLE", ui.categoryId); assertEquals("E-001", ui.selectedId);
+            assertEquals(1, ui.favoriteIds.size()); assertEquals(1, ui.savedStores.size());
+            assertEquals(MapState.SheetMode.SAVED, ui.mode); assertTrue(ui.expanded);
+            assertTrue(map(a).getBottom() <= a.findViewById(R.id.bottom_sheet).getTop());
+            assertEquals("mu", ((EditText) a.findViewById(R.id.search_input)).getText().toString());
+        });
+        uiScreenshot("phase-3-landscape.png");
+    }
+
+    @Test public void keyboardSearchResultsLocateAndLegendWorkThroughNativeControls() {
+        onView(withId(R.id.search_input)).perform(click(), replaceText("MUJI"));
+        scenario.onActivity(a -> { assertEquals(1, ui(a).results.size()); assertTrue(map(a).getHeight() > 0); });
+        onView(withId(R.id.search_input)).perform(pressImeActionButton()); awaitExpanded();
+        assertFirstRowText(R.id.row_name, "MUJI"); clickFirstRow(R.id.row_locate); awaitLocated("E-001");
+        onView(withId(R.id.legend_button)).perform(click());
+        onView(withText(R.string.legend_title)).check(matches(isDisplayed()));
+        onView(withText("Fashion & Sports")).check(matches(isDisplayed()));
+        onView(withText(R.string.done)).perform(click());
+        assertSelected("E-001");
+        scenario.onActivity(a -> assertEquals("MUJI", ui(a).query));
+    }
+
+    private MallMapView map(MainActivity a) { return a.findViewById(R.id.mall_map); }
+    private MapState.Snapshot ui(MainActivity a) { return new ViewModelProvider(a).get(MapViewModel.class).getUi().getValue(); }
+    private int sheetState(MainActivity a) { return BottomSheetBehavior.from(a.findViewById(R.id.bottom_sheet)).getState(); }
+    private void clickView(int id) {
+        scenario.onActivity(a -> {
+            View view = a.findViewById(id); assertTrue("Control must be visible", view.isShown()); assertTrue(view.performClick());
+        });
+    }
+    private void query(String value) { scenario.onActivity(a -> ((EditText) a.findViewById(R.id.search_input)).setText(value)); }
+    private void category(String id) {
+        scenario.onActivity(a -> {
+            ChipGroup group = a.findViewById(R.id.category_chips);
+            for (int i = 0; i < group.getChildCount(); i++) {
+                Chip chip = (Chip) group.getChildAt(i);
+                if (java.util.Objects.equals(chip.getTag(), id)) {
+                    chip.requestRectangleOnScreen(new android.graphics.Rect(0, 0, chip.getWidth(), chip.getHeight()), true);
+                    assertTrue(chip.performClick()); return;
+                }
+            }
+            fail("Missing category " + id);
+        });
+    }
+    private void awaitExpanded() { awaitSheetState(BottomSheetBehavior.STATE_EXPANDED); }
+    private void awaitCollapsed() { awaitSheetState(BottomSheetBehavior.STATE_COLLAPSED); }
+    private void awaitSheetState(int expected) {
+        await(() -> {
+            AtomicBoolean ready = new AtomicBoolean();
+            scenario.onActivity(a -> ready.set(sheetState(a) == expected && map(a).getHeight() == a.findViewById(R.id.bottom_sheet).getTop()));
+            return ready.get();
+        });
+    }
+    private void clickFirstRow(int id) {
+        awaitFirstRow();
+        scenario.onActivity(a -> {
+            RecyclerView.ViewHolder holder = ((RecyclerView) a.findViewById(R.id.sheet_list)).findViewHolderForAdapterPosition(0);
+            View action = holder.itemView.findViewById(id); assertTrue(action.isShown()); assertTrue(action.performClick());
+        });
+    }
+    private void assertFirstRowText(int id, String expected) {
+        awaitFirstRow();
+        scenario.onActivity(a -> {
+            RecyclerView.ViewHolder holder = ((RecyclerView) a.findViewById(R.id.sheet_list)).findViewHolderForAdapterPosition(0);
+            assertEquals(expected, ((TextView) holder.itemView.findViewById(id)).getText().toString());
+        });
+    }
+    private void awaitFirstRow() {
+        await(() -> {
+            AtomicBoolean ready = new AtomicBoolean();
+            scenario.onActivity(a -> ready.set(((RecyclerView) a.findViewById(R.id.sheet_list)).findViewHolderForAdapterPosition(0) != null));
+            return ready.get();
+        });
+    }
+    private void awaitLocated(String id) {
+        awaitCollapsed();
+        await(() -> {
+            AtomicBoolean ready = new AtomicBoolean();
+            scenario.onActivity(a -> ready.set(id.equals(ui(a).selectedId) && ui(a).locateTargetId == null));
+            return ready.get();
+        });
+        SystemClock.sleep(350);
+        scenario.onActivity(a -> {
+            Store store = map(a).getMapData().storesById.get(id); Viewport v = map(a).getViewport();
+            assertTrue(v.getScale() > v.getFitScale());
+            assertTrue(v.screenX(store.labelX) >= 0 && v.screenX(store.labelX) <= map(a).getWidth());
+            assertTrue(v.screenY(store.labelY) >= 0 && v.screenY(store.labelY) <= map(a).getHeight());
+        });
+    }
+
     private void pinch(boolean continueOneFinger) {
         float[] focus = new float[2], halfSpan = new float[2]; double[] worldFocus = new double[2];
         scenario.onActivity(a -> {
@@ -337,5 +521,20 @@ public class MapInteractionTest {
             assertTrue(bitmap.compress(Bitmap.CompressFormat.PNG, 100, output));
         } catch (Exception error) { throw new AssertionError(error); }
         finally { bitmap.recycle(); }
+    }
+
+    private void uiScreenshot(String name) {
+        InstrumentationRegistry.getInstrumentation().waitForIdleSync();
+        Bitmap[] result = new Bitmap[1];
+        scenario.onActivity(a -> {
+            View decor = a.getWindow().getDecorView();
+            result[0] = Bitmap.createBitmap(decor.getWidth(), decor.getHeight(), Bitmap.Config.ARGB_8888);
+            decor.draw(new Canvas(result[0]));
+        });
+        File directory = InstrumentationRegistry.getInstrumentation().getTargetContext().getExternalFilesDir(null);
+        try (FileOutputStream output = new FileOutputStream(new File(directory, name))) {
+            assertTrue(result[0].compress(Bitmap.CompressFormat.PNG, 100, output));
+        } catch (Exception error) { throw new AssertionError(error); }
+        finally { result[0].recycle(); }
     }
 }

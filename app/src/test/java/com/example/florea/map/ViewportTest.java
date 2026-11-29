@@ -90,4 +90,17 @@ public class ViewportTest {
         assertEquals(scale, v.getScale(), 0);
         assertTrue(v.isAtFit());
     }
+
+    @Test public void locateUsesAvailableViewportAndKeepsAnEdgeTargetVisibleWithinZoomLimits() {
+        Viewport v = viewport();
+        double[] middle = v.focusTransform(500, 500, 100, 80);
+        v.setTransform(middle[0], middle[1], middle[2]);
+        assertEquals(250, v.screenX(500), 1e-6); assertEquals(250, v.screenY(500), 1e-6);
+        assertTrue(v.getScale() > v.getFitScale());
+        double[] edge = v.focusTransform(950, 50, 40, 40);
+        v.setTransform(edge[0], edge[1], edge[2]);
+        assertTrue(v.screenX(950) >= 0 && v.screenX(950) <= 500);
+        assertTrue(v.screenY(50) >= 0 && v.screenY(50) <= 500);
+        assertTrue(v.getScale() <= v.getFitScale() * 8);
+    }
 }

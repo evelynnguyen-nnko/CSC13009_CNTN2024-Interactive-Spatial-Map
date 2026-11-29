@@ -49,6 +49,13 @@ public class HitTesterTest {
         assertSame(b, HitTester.find(data.stores, 100.01, 50));
     }
 
+    @Test public void filteredBorderCanSelectMatchingNeighborButNeverExcludedFootprints() {
+        Store a = store("A", MapShape.rectangle(0, 0, 100, 100));
+        Store b = store("B", MapShape.rectangle(100, 0, 100, 100));
+        assertSame(b, HitTester.find(Arrays.asList(a, b), Collections.singleton("B"), 100, 50));
+        assertNull(HitTester.find(Arrays.asList(a, b), Collections.singleton("B"), 50, 50));
+    }
+
     @Test public void transformedTapSelectsSameActualGeometryIncludingEdges() {
         Viewport viewport = new Viewport(60, 60, 2940, 1940);
         viewport.resize(1080, 1600, 32);

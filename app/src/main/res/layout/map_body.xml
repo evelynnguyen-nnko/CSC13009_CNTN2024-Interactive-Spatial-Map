@@ -1,0 +1,5 @@
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/map_body" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:minHeight="48dp">
+    <com.example.florea.map.MallMapView android:id="@+id/mall_map" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/ivory_paper" />
+    <include layout="@layout/map_sheet" />
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

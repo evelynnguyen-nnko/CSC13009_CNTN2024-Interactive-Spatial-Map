@@ -7,7 +7,7 @@
 | 0 | Đọc đề/ref, baseline build, scope/schema/state, Git/README | Hoàn thành |
 | 1 | 180 stores, floor plan, validator, preview từ cùng JSON | Hoàn thành; sinh viên chốt revision 4 và phân khu địa lý, yêu cầu commit |
 | 2 | Một Canvas; fit/pan/pinch/tap/Reset; test coordinate/hit-test | Hoàn thành; đã kiểm tra lại với revision 4 |
-| 3 | Shared state, sheet, favorites, search/filter/Legend, rotation | Được sinh viên cho phép bắt đầu |
+| 3 | Shared state, sheet, favorites, search/filter/Legend, rotation | Hoàn thành; build + 24 unit tests + 11 Android tests PASS, dừng review |
 | 4 | Botanical styling, nhãn/icon, landscape; regression | Chưa làm |
 | 5 | Audit đề, build/test, README/AI log; sinh viên làm video | Chưa làm |
 
@@ -28,10 +28,12 @@
 - Revision 3: regenerate 7 artifacts byte-identical; SVG hợp lệ đủ 180 IDs; `:app:assembleDebug --offline --console=plain` BUILD SUCCESSFUL với assets cuối.
 - Git theo Conventional Commits có scope phase. Git ownership đã xử lý bằng safe.directory cho đúng repo dưới tài khoản Admin; không mở ngoại lệ mọi thư mục.
 
-## Phase 2 và điểm dừng
+## Phase 3 và điểm dừng
 
 Sinh viên đã chốt Phase 1 Katy Mills với các khu địa lý hiện tại, yêu cầu commit checkpoint và bắt đầu Phase 3. Không sắp tenant lại theo phân khu chức năng. Phase 3 gồm shared state, search/category filter, saved stores, expandable sheet, Legend và Locate, giữ nguyên geometry và style direction. Chỉ commit khi hoàn thành phase; không auto commit từng sửa/test/preview. Preview ở `artifacts/previews/`, bản cũ ở `artifacts/archive/`, đều được ignore.
 
 Đã thêm MallRepository/models, MapViewModel, Viewport/HitTester, một MallMapView và renderer cache Paint/Path/RectF/FontMetrics. Fit/pan clamp, focal pinch, tap chính shape, ba base states và selection overlay, Reset 300ms giữ selection. ViewModel giữ scene/selection/viewport khi recreate/xoay; summary native giúp kiểm tra state.
 
-Build PASS, 14 unit tests PASS, 5 Android tests PASS, lint 0 errors/5 warnings. Bằng chứng, lệnh Android và giới hạn được ghi trong [Phase 2 verification](phase-2-verification.md). Dừng sau Phase 2 để sinh viên review thao tác. Phase 3 mới thêm search/filter/favorites/Legend và expandable Bottom Sheet theo bốn ảnh draft bổ sung; không tự mở rộng phạm vi.
+Phase 2: build PASS, sau review pinch-out có 14 unit tests và 6 Android tests PASS; lint 0 errors/5 warnings. Bằng chứng và giới hạn tại [Phase 2 verification](phase-2-verification.md).
+
+Phase 3 đã thêm MapState/snapshot dùng chung, native search/category/Legend, favorite/saved/Locate và BottomSheetBehavior/RecyclerView. Filter/Reset/rotation/IME giữ state nhất quán; MapView chỉ chiếm vùng phía trên sheet. Build PASS, 24 unit tests và 11 Android tests PASS, lint 0 errors/7 warnings. Xem [Phase 3 verification](phase-3-verification.md). Checkpoint Phase 1 revision 4 là `ff675ce`; Phase 3 gom một commit khi hoàn thành. Dừng để review, chưa làm Phase 4/5.

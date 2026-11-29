@@ -50,6 +50,14 @@ public final class Viewport {
         return changed;
     }
 
+    /** Target camera for the actual unobscured MapView, clamped when applied. */
+    public double[] focusTransform(double worldX, double worldY, double objectWidth, double objectHeight) {
+        double target = Math.min((width - 2 * padding) * .65 / Math.max(1, objectWidth),
+                (height - 2 * padding) * .65 / Math.max(1, objectHeight));
+        target = clamp(target, fitScale * 1.5, fitScale * MAX_ZOOM);
+        return new double[]{target, width / 2 - worldX * target, height / 2 - worldY * target};
+    }
+
     private double clampAxis(double translation, double start, double end, double size, double zoom) {
         if ((end - start) * zoom <= size - 2 * padding + 1e-7) return size / 2 - (start + end) / 2 * zoom;
         return clamp(translation, size - padding - end * zoom, padding - start * zoom);

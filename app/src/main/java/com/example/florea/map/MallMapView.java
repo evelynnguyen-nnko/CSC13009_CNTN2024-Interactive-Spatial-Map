@@ -13,6 +13,8 @@ import com.example.florea.R;
 import com.example.florea.model.MallData;
 import com.example.florea.model.Store;
 import java.util.Objects;
+import java.util.Collections;
+import java.util.Set;
 
 /** The only map surface. Native controls live outside this View. */
 public final class MallMapView extends View {
@@ -21,13 +23,14 @@ public final class MallMapView extends View {
     private MapRenderer renderer;
     private Viewport viewport;
     private String selectedId;
+    private Set<String> matchingIds, favoriteIds = Collections.emptySet();
     private OnStoreTapListener storeTapListener;
     private final GestureDetector gestures;
     private final ScaleGestureDetector scales;
     private boolean multiTouch, dragged, pinchActive;
     private float previousFocusX, previousFocusY, previousSpan;
     private int previousPointerCount;
-    private ValueAnimator resetAnimator;
+    private ValueAnimator cameraAnimator;
 
     public MallMapView(Context context) { this(context, null); }
 
@@ -38,7 +41,7 @@ public final class MallMapView extends View {
         scales = new ScaleGestureDetector(context, new ScaleGestureDetector.SimpleOnScaleGestureListener() {
             @Override public boolean onScaleBegin(ScaleGestureDetector detector) {
                 multiTouch = true; pinchActive = true;
-                cancelReset();
+                cancelCamera();
                 return true;
             }
             @Override public boolean onScale(ScaleGestureDetector detector) {
@@ -58,7 +61,10 @@ public final class MallMapView extends View {
             }
             @Override public boolean onSingleTapUp(MotionEvent event) {
                 if (!multiTouch && !dragged && viewport != null && data != null) {
-                    Store store = HitTester.find(data.stores, viewport.worldX(event.getX()), viewport.worldY(event.getY()));
+                    Store store = HitTester.find(data.stores, matchingIds, viewport.worldX(event.getX()), viewport.worldY(event.getY()));
+                    // Excluded footprints are dimmed, not selectable or treated as empty walkways.
+                    if (store == null && matchingIds != null && HitTester.find(data.stores,
+                            viewport.worldX(event.getX()), viewport.worldY(event.getY())) != null) return true;
                     if (storeTapListener != null) storeTapListener.onStoreTap(store == null ? null : store.id);
                     performClick();
                 }
@@ -89,23 +95,33 @@ public final class MallMapView extends View {
     public Viewport getViewport() { return viewport; }
     public MallData getMapData() { return data; }
     public String getSelectedId() { return selectedId; }
+    public Set<String> getFavoriteIds() { return favoriteIds; }
+    public Set<String> getMatchingIds() { return matchingIds; }
+
+    public void setPresentation(String selection, Set<String> favorites, Set<String> matching) {
+        if (Objects.equals(selectedId, selection) && favoriteIds.equals(favorites)
+                && Objects.equals(matchingIds, matching)) return;
+        selectedId = selection; favoriteIds = favorites; matchingIds = matching;
+        invalidate();
+    }
 
     @Override protected void onSizeChanged(int width, int height, int oldWidth, int oldHeight) {
         super.onSizeChanged(width, height, oldWidth, oldHeight);
-        cancelReset();
+        cancelCamera();
         if (viewport != null) viewport.resize(width, height, getResources().getDimension(R.dimen.map_padding));
     }
 
     @Override protected void onDraw(Canvas canvas) {
         super.onDraw(canvas);
-        if (renderer != null && viewport.isReady()) renderer.draw(canvas, viewport, selectedId, getWidth(), getHeight());
+        if (renderer != null && viewport.isReady()) renderer.draw(canvas, viewport, selectedId,
+                favoriteIds, matchingIds, getWidth(), getHeight());
     }
 
     @Override public boolean onTouchEvent(MotionEvent event) {
         if (data == null || viewport == null || !viewport.isReady()) return false;
         int action = event.getActionMasked();
         if (action == MotionEvent.ACTION_DOWN) {
-            cancelReset(); multiTouch = false; dragged = false;
+            cancelCamera(); multiTouch = false; dragged = false;
             pinchActive = false; previousPointerCount = 0;
             getParent().requestDisallowInterceptTouchEvent(true);
         }
@@ -138,22 +154,35 @@ public final class MallMapView extends View {
 
     /** Only the camera changes. Selection/base operating states remain untouched. */
     public void resetView() {
-        if (viewport == null || !viewport.isReady() || viewport.isAtFit()) return;
-        cancelReset();
+        if (viewport == null || !viewport.isReady()) return;
+        if (viewport.isAtFit()) { cancelCamera(); return; }
+        animateCamera(viewport.getFitScale(), viewport.getDefaultX(), viewport.getDefaultY());
+    }
+
+    public void locateStore(String id) {
+        if (data == null || viewport == null || !viewport.isReady()) return;
+        Store store = data.storesById.get(id);
+        if (store == null) return;
+        double[] target = viewport.focusTransform(store.labelX, store.labelY,
+                store.geometry.right - store.geometry.left, store.geometry.bottom - store.geometry.top);
+        animateCamera(target[0], target[1], target[2]);
+    }
+
+    private void animateCamera(double targetScale, double targetX, double targetY) {
+        cancelCamera();
         double fromScale = viewport.getScale(), fromX = viewport.getTranslationX(), fromY = viewport.getTranslationY();
-        double targetScale = viewport.getFitScale(), targetX = viewport.getDefaultX(), targetY = viewport.getDefaultY();
-        resetAnimator = ValueAnimator.ofFloat(0, 1);
-        resetAnimator.setDuration(300);
-        resetAnimator.setInterpolator(new AccelerateDecelerateInterpolator());
-        resetAnimator.addUpdateListener(animation -> {
+        cameraAnimator = ValueAnimator.ofFloat(0, 1);
+        cameraAnimator.setDuration(300);
+        cameraAnimator.setInterpolator(new AccelerateDecelerateInterpolator());
+        cameraAnimator.addUpdateListener(animation -> {
             float fraction = (float) animation.getAnimatedValue();
             viewport.setTransform(fromScale + (targetScale - fromScale) * fraction,
                     fromX + (targetX - fromX) * fraction, fromY + (targetY - fromY) * fraction);
             invalidate();
         });
-        resetAnimator.start();
+        cameraAnimator.start();
     }
 
-    private void cancelReset() { if (resetAnimator != null) { resetAnimator.cancel(); resetAnimator = null; } }
-    @Override protected void onDetachedFromWindow() { cancelReset(); super.onDetachedFromWindow(); }
+    private void cancelCamera() { if (cameraAnimator != null) { cameraAnimator.cancel(); cameraAnimator = null; } }
+    @Override protected void onDetachedFromWindow() { cancelCamera(); super.onDetachedFromWindow(); }
 }

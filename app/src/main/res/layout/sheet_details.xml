@@ -1,0 +1,8 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+    <TextView android:id="@+id/detail_name" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="22sp" android:textStyle="bold" android:textColor="@color/forest_green" />
+    <TextView android:id="@+id/detail_meta" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:textSize="14sp" android:textColor="@color/olive_green" android:lineSpacingExtra="3dp" />
+    <TextView android:id="@+id/detail_hours" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:textSize="14sp" android:textColor="@color/forest_green" />
+    <TextView android:id="@+id/detail_description" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:textSize="14sp" android:textColor="@color/forest_green" android:lineSpacingExtra="4dp" />
+    <com.google.android.material.button.MaterialButton android:id="@+id/detail_locate" android:layout_width="match_parent" android:layout_height="52dp" android:layout_marginTop="14dp" android:text="@string/locate_on_map" app:icon="@drawable/ic_locate" app:iconTint="@color/ivory_paper" app:iconGravity="textStart" />
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="@string/mock_notice" android:textSize="12sp" android:textColor="@color/olive_green" />
+</LinearLayout>
