@@ -9,7 +9,7 @@ from mall_geometry import bounds, vertices
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "app/src/main/assets/data"
-DOCS = ROOT / "docs"
+DOCS = ROOT / "artifacts/previews"
 
 
 def store_labels(store,width):
@@ -37,11 +37,12 @@ def load():
 
 
 def render():
+    DOCS.mkdir(parents=True,exist_ok=True)
     layout, stores_doc, zones_doc, facilities_doc = load()
     stores, zones, facilities = stores_doc["stores"],zones_doc["zones"],facilities_doc["facilities"]
     colors = {c["id"]:c["color"] for c in layout["categories"]}
-    svg = ['<svg xmlns="http://www.w3.org/2000/svg" width="3180" height="2450" viewBox="0 0 3180 2450">',
-           '<rect width="3180" height="2450" fill="#F5F1E6"/>',
+    svg = ['<svg xmlns="http://www.w3.org/2000/svg" width="3180" height="1740" viewBox="0 0 3180 1740">',
+           '<rect width="3180" height="1740" fill="#F5F1E6"/>',
            '<style>text{fill:#294536;font-family:Arial,sans-serif}.brand{font-family:Georgia,serif}.small{font-size:18px}</style>']
 
     def text(x,y,value,size=16,extra="",anchor="middle"):
@@ -109,15 +110,15 @@ def render():
         svg.append(f'<text x="{x}" y="{y+5}" text-anchor="middle" font-family="Arial" font-size="12" style="fill:#FFFCF5">{symbols[f["type"]]}</text>')
     svg.append('</g>')
     for i,c in enumerate(layout["categories"]):
-        x,y=90+(i%4)*800,2220+(i//4)*45
+        x,y=90+(i%4)*800,1510+(i//4)*45
         svg.append(f'<rect x="{x}" y="{y-18}" width="24" height="24" rx="3" fill="{c["color"]}" stroke="#88907F"/>')
         text(x+38,y,c["name"]+f'  /  {c["expectedCount"]}',18,anchor="start")
-    svg.append('<circle cx="94" cy="2314" r="3" fill="#294536"/><circle cx="204" cy="2314" r="7" fill="none" stroke="#52684B"/><path d="M 200 2314 h 8 M 320 2309 l 10 10 M 330 2309 l -10 10" stroke="#52684B" stroke-width="2"/>')
-    text(107,2320,"Open",18,anchor="start")
-    text(220,2320,"Closed",18,anchor="start")
-    text(344,2320,"Unavailable   |   IN Entrance · WC Restroom · i Information · ATM · R Rest area",18,anchor="start")
-    text(90,2360,"Original fictional floor plan · All hours and states are mock data · Zoom SVG or use directory to inspect every unit.",17,anchor="start")
-    text(90,2400,"PHASE 1 REVIEW  /  Canvas, touch gestures, favorites and filters follow in Phases 2–3.",16,anchor="start")
+    svg.append('<circle cx="94" cy="1604" r="3" fill="#294536"/><circle cx="204" cy="1604" r="7" fill="none" stroke="#52684B"/><path d="M 200 1604 h 8 M 320 1599 l 10 10 M 330 1599 l -10 10" stroke="#52684B" stroke-width="2"/>')
+    text(107,1610,"Open",18,anchor="start")
+    text(220,1610,"Closed",18,anchor="start")
+    text(344,1610,"Unavailable   |   IN Entrance · WC Restroom · i Information · ATM · R Rest area",18,anchor="start")
+    text(90,1650,"Katy Mills layout adaptation · Floréa tenants and styling · All hours and states are mock data.",17,anchor="start")
+    text(90,1690,"PHASE 1 UPDATE REVIEW  /  Canvas interaction retained; functional UI follows in Phase 3.",16,anchor="start")
     svg.append('</svg>')
     (DOCS/"floor-plan-preview.svg").write_text("\n".join(svg)+"\n",encoding="utf-8")
     rows=[]
@@ -148,7 +149,7 @@ def render_png(layout,stores,zones,facilities,colors):
     except ImportError:
         print("Pillow unavailable; SVG/HTML generated, PNG skipped.")
         return
-    image=Image.new("RGB",(3180,2450),"#F5F1E6")
+    image=Image.new("RGB",(3180,1740),"#F5F1E6")
     draw=ImageDraw.Draw(image)
     def font(size,serif=False):
         path=Path("C:/Windows/Fonts")/("georgia.ttf" if serif else "arial.ttf")
@@ -217,19 +218,19 @@ def render_png(layout,stores,zones,facilities,colors):
         draw.rounded_rectangle((x-19,y-16,x+19,y+16),radius=8,fill="#294536")
         draw.text((x,y),symbols[f["type"]],font=font(12),anchor="mm",fill="#FFFCF5")
     for i,c in enumerate(layout["categories"]):
-        x,y=90+(i%4)*800,2220+(i//4)*45
+        x,y=90+(i%4)*800,1510+(i//4)*45
         draw.rounded_rectangle((x,y-17,x+24,y+7),radius=3,fill=c["color"],outline="#88907F")
         text(x+38,y-4,c["name"]+f'  /  {c["expectedCount"]}',18,anchor="lm")
-    draw.ellipse((91,2317,97,2323),fill="#294536")
-    draw.ellipse((197,2313,211,2327),outline="#52684B",width=2)
-    draw.line((200,2320,208,2320),fill="#52684B",width=2)
-    draw.line((320,2315,330,2325),fill="#52684B",width=2)
-    draw.line((330,2315,320,2325),fill="#52684B",width=2)
-    text(107,2320,"Open",18,anchor="lm")
-    text(220,2320,"Closed",18,anchor="lm")
-    text(344,2320,"Unavailable   |   IN Entrance · WC Restroom · i Information · ATM · R Rest area",18,anchor="lm")
-    text(90,2360,"Original fictional floor plan · All hours and states are mock data · Full names in SVG and review directory.",17,anchor="lm")
-    text(90,2400,"PHASE 1 REVIEW  /  Canvas and interaction follow in Phases 2–3.",16,anchor="lm")
+    draw.ellipse((91,1607,97,1613),fill="#294536")
+    draw.ellipse((197,1603,211,1617),outline="#52684B",width=2)
+    draw.line((200,1610,208,1610),fill="#52684B",width=2)
+    draw.line((320,1605,330,1615),fill="#52684B",width=2)
+    draw.line((330,1605,320,1615),fill="#52684B",width=2)
+    text(107,1610,"Open",18,anchor="lm")
+    text(220,1610,"Closed",18,anchor="lm")
+    text(344,1610,"Unavailable   |   IN Entrance · WC Restroom · i Information · ATM · R Rest area",18,anchor="lm")
+    text(90,1650,"Katy Mills layout adaptation · Floréa tenants and styling · All hours and states are mock data.",17,anchor="lm")
+    text(90,1690,"PHASE 1 UPDATE REVIEW  /  Canvas interaction retained; functional UI follows in Phase 3.",16,anchor="lm")
     image.save(DOCS/"floor-plan-preview.png",optimize=True)
 
 

@@ -11,6 +11,7 @@ import androidx.test.core.app.ActivityScenario;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 import androidx.test.platform.app.InstrumentationRegistry;
 import com.example.florea.map.MallMapView;
+import com.example.florea.map.HitTester;
 import com.example.florea.map.Viewport;
 import com.example.florea.model.MallData;
 import com.example.florea.model.Store;
@@ -48,19 +49,26 @@ public class MapInteractionTest {
         }
     }
 
-    @Test public void localAssetsLoadAll180AndConcaveForecourtIsNotAStore() {
+    @Test public void localAssetsLoadAll180AndConcaveCourtyardIsNotAStore() {
+        double[] courtyard = new double[2];
         scenario.onActivity(a -> {
             MallMapView map = a.findViewById(R.id.mall_map);
             assertEquals(180, map.getMapData().stores.size());
             assertEquals(8, map.getMapData().categories.size());
             long rectangles = map.getMapData().stores.stream().filter(s -> s.geometry.rectangle).count();
-            assertEquals(178, rectangles);
+            assertTrue(rectangles > 0 && rectangles < 180);
             assertTrue(map.getViewport().isAtFit());
-            assertFalse(map.getMapData().storesById.get("A-001").geometry.contains(715, 325));
+            for (Store store : map.getMapData().stores) {
+                assertSame(store, HitTester.find(map.getMapData().stores, store.labelX, store.labelY));
+            }
+            com.example.florea.model.MapShape garden = map.getMapData().gardens.get(0);
+            courtyard[0] = (garden.left + garden.right) / 2;
+            courtyard[1] = (garden.top + garden.bottom) / 2;
+            assertFalse(map.getMapData().storesById.get("B-013").geometry.contains(courtyard[0], courtyard[1]));
         });
-        tapWorld(420, 225);
-        assertSelected("A-001");
-        tapWorld(715, 325);
+        tapStore("B-013");
+        assertSelected("B-013");
+        tapWorld(courtyard[0], courtyard[1]);
         assertSelected(null);
         screenshot("phase-2-fit.png");
     }
@@ -70,14 +78,45 @@ public class MapInteractionTest {
         assertSelected(null);
         drag(-80, -40);
         assertSelected(null);
-        tapStore("E-004");
-        assertSelected("E-004");
+        tapStore("A-033");
+        assertSelected("A-033");
         screenshot("phase-2-zoom-selected.png");
-        tapStore("E-004");
+        tapStore("A-033");
         assertSelected(null);
-        tapStore("E-004");
-        tapWorld(1360, 1000);
+        tapStore("A-033");
+        tapPublicWalkway();
         assertSelected(null);
+    }
+
+    @Test public void inwardPinchReturnsToOriginalFitWithoutResetAndKeepsSelection() {
+        pinch(false);
+        tapStore("A-033");
+        float[] focus = new float[2], span = new float[2];
+        scenario.onActivity(a -> {
+            MallMapView map = a.findViewById(R.id.mall_map);
+            focus[0] = map.getWidth() * .5f; focus[1] = map.getHeight() * .5f;
+            // Start with separated fingers, then close them. Starting at the centre
+            // gives no inward distance and cannot express zooming out on an emulator.
+            span[0] = map.getWidth() * .43f; span[1] = map.getWidth() * .02f;
+        });
+        long down = SystemClock.uptimeMillis();
+        touch(down, MotionEvent.ACTION_DOWN, focus[0] - span[0], focus[1]);
+        touch(down, MotionEvent.ACTION_POINTER_DOWN | (1 << MotionEvent.ACTION_POINTER_INDEX_SHIFT),
+                focus[0] - span[0], focus[1], focus[0] + span[0], focus[1]);
+        for (int i = 1; i <= 20; i++) {
+            float half = span[0] + (span[1] - span[0]) * i / 20;
+            touch(down, MotionEvent.ACTION_MOVE, focus[0] - half, focus[1], focus[0] + half, focus[1]);
+        }
+        touch(down, MotionEvent.ACTION_POINTER_UP | (1 << MotionEvent.ACTION_POINTER_INDEX_SHIFT),
+                focus[0] - span[1], focus[1], focus[0] + span[1], focus[1]);
+        touch(down, MotionEvent.ACTION_UP, focus[0] - span[1], focus[1]);
+        scenario.onActivity(a -> {
+            Viewport v = ((MallMapView) a.findViewById(R.id.mall_map)).getViewport();
+            assertEquals("Inward pinch must reach fit without Reset", 1,
+                    v.getScale() / v.getFitScale(), 1e-6);
+            assertTrue(v.isAtFit());
+        });
+        assertSelected("A-033");
     }
 
     @Test public void deselectionRestoresExactBaseAppearanceAndResetKeepsSelection() {
@@ -98,12 +137,12 @@ public class MapInteractionTest {
         });
         assertTrue("Unselected map must return to its original pixels", before[0].sameAs(after[0]));
         before[0].recycle(); after[0].recycle();
-        pinch(false); tapStore("E-004");
+        pinch(false); tapStore("A-033");
         scenario.onActivity(a -> {
             a.findViewById(R.id.reset_view).performClick();
             assertFalse(((MallMapView) a.findViewById(R.id.mall_map)).getViewport().isAtFit());
         });
-        awaitFit(); assertSelected("E-004");
+        awaitFit(); assertSelected("A-033");
     }
 
     @Test public void pointerTransitionPansWithoutJumpAndNewGestureCancelsReset() {
@@ -127,7 +166,7 @@ public class MapInteractionTest {
     }
 
     @Test public void recreationAndRealLandscapeKeepSelectionDataAndValidViewport() {
-        pinch(false); tapStore("E-004");
+        pinch(false); tapStore("A-033");
         MallData[] original = new MallData[1]; double[] ratio = new double[1];
         scenario.onActivity(a -> {
             MallMapView map = a.findViewById(R.id.mall_map);
@@ -135,7 +174,7 @@ public class MapInteractionTest {
             ratio[0] = map.getViewport().getScale() / map.getViewport().getFitScale();
         });
         scenario.recreate();
-        assertSelected("E-004");
+        assertSelected("A-033");
         scenario.onActivity(a -> {
             MallMapView map = a.findViewById(R.id.mall_map);
             assertSame(original[0], map.getMapData());
@@ -150,14 +189,14 @@ public class MapInteractionTest {
                     > ((MallMapView) a.findViewById(R.id.mall_map)).getHeight()));
             return landscape.get();
         });
-        assertSelected("E-004");
+        assertSelected("A-033");
         scenario.onActivity(a -> {
             MallMapView map = a.findViewById(R.id.mall_map);
             assertTrue(map.getHeight() > 0);
             assertEquals(180, map.getMapData().stores.size());
             a.findViewById(R.id.reset_view).performClick();
         });
-        awaitFit(); assertSelected("E-004");
+        awaitFit(); assertSelected("A-033");
         screenshot("phase-2-landscape.png");
     }
 
@@ -185,8 +224,10 @@ public class MapInteractionTest {
             // ScaleGestureDetector first consumes platform minimum-span/touch slop.
             // Assert actual zoom, rather than assuming every initial span is applied.
             assertTrue("Pinch must change scale; observed ratio=" + ratio, ratio > 1.2);
-            assertEquals(worldFocus[0], v.worldX(focus[0]), 1e-3);
-            assertEquals(worldFocus[1], v.worldY(focus[1]), 1e-3);
+            // MotionEvent/detector coordinates use float precision. Measure focal
+            // drift in screen pixels; pure Java tests cover the exact inverse math.
+            assertEquals(focus[0], v.screenX(worldFocus[0]), .01);
+            assertEquals(focus[1], v.screenY(worldFocus[1]), .01);
         });
         touch(down, MotionEvent.ACTION_POINTER_UP | (1 << MotionEvent.ACTION_POINTER_INDEX_SHIFT),
                 focus[0] - halfSpan[1], focus[1], focus[0] + halfSpan[1], focus[1]);
@@ -218,6 +259,16 @@ public class MapInteractionTest {
         scenario.onActivity(a -> {
             Store store = ((MallMapView) a.findViewById(R.id.mall_map)).getMapData().storesById.get(id);
             point[0] = store.labelX; point[1] = store.labelY;
+        });
+        tapWorld(point[0], point[1]);
+    }
+
+    private void tapPublicWalkway() {
+        double[] point = new double[2];
+        scenario.onActivity(a -> {
+            MallData.Label zone = ((MallMapView) a.findViewById(R.id.mall_map)).getMapData().zones.stream()
+                    .filter(z -> "North Arcade".equals(z.text)).findFirst().get();
+            point[0] = zone.x; point[1] = zone.y;
         });
         tapWorld(point[0], point[1]);
     }

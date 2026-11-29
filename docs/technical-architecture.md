@@ -18,15 +18,17 @@ Giữ project native hiện tại, một MainActivity; không thêm framework ho
 
 Geometry rectangle có x/y/width/height; polygon có vertices [[x,y],...], không lặp điểm cuối. Chỉ một geometry gốc; bounds được suy ra. Đơn vị world trừu tượng, gốc trên trái, X sang phải/Y xuống dưới. Frontage có segment hai điểm trên biên và accessPoint ngay ngoài cửa trong walkway. Kiosk nằm trên corridor nhưng không chắn phần đường còn lại.
 
-Revision 3: world 3000×2000; 178 rectangle và hai anchor chữ L (6 đỉnh) ôm sảnh vào. Hit-test dùng bounds cho rectangle, point-in-polygon cho anchor chữ L; không dùng bounding box thay shape lõm. `labelPoint/labelRadius/statusPoint` tính trước offline. Store ID giữ nguyên; zoneId là thuộc tính vị trí riêng, không suy ra từ tiền tố ID.
+Revision 4: world 3000×1280; 40 rectangle và 140 polygon từ mẫu Katy Mills, tối đa 31 đỉnh ở anchor. Hit-test bounds cho rectangle, point-on-segment + ray casting cho polygon, không dùng bounding box thay shape lõm/chéo. `labelPoint/labelRadius/statusPoint` tính offline. Giữ 180 ID/tên/category/status; zoneId là vị trí mới, không suy ra từ tiền tố ID. Category palette và toàn bộ font/cỡ chữ/resources UI giữ nguyên.
 
-`tools/tenant_catalog.json` là input tenant giữ nguyên ID/tên/category/trạng thái; `tools/floor_plan.py` chỉ định từng block và chiều rộng/depth của từng hàng gian. Không dùng Voronoi, random seed hoặc quota diện tích. Shapely chỉ ghép/kiểm tra các hình đã định và xuất vertices cố định. Android không chạy boolean/GIS. Public polygon được phân rã không có hole; ghép các subpath vào một Path cache để vẽ nền lối đi, không tạo các Views riêng.
+`tools/tenant_catalog.json` là tenant input; `tools/katy_geometry.json` giữ footprint và source ID đã trích từ PDF, không giữ ảnh/logo/font/màu PDF. `tools/import_katy.py` là công cụ import một lần (cần PyMuPDF); build/generate thường ngày không cần PDF hoặc PyMuPDF. `tools/floor_plan.py` chuyển source tọa độ sang world, gắn anchor/court/facilities. Ba cặp gian liền kề được ghép và một quầy nguồn dùng làm information service để có đúng 180 retail units. Android không chạy GIS; 982 public subpaths được cache thành một Path.
 
 ## Tọa độ và gesture (Phase 2)
 
 `screen = world * scale + translation`; `world = (screen - translation) / scale`, dùng tọa độ local của MapView.
 Fit có padding 16dp trên **vùng map nhìn được**, minScale = fit, maxScale = fit * 8 (điều chỉnh nếu kiểm tra nhãn cần). Axis nhỏ hơn viewport thì căn giữa; axis lớn thì clamp translation để mép map không vượt mép viewport vào trong. Không kéo bản đồ mất khỏi màn hình.
 Pinch lưu world dưới focal cũ rồi đặt nó dưới focal mới ở scale mới, sau đó clamp. Dùng touchSlop và theo dõi multi-touch để không phát sinh tap sau drag/pinch.
+
+Sau review pinch-out: ScaleGestureDetector nhận diện bắt đầu pinch và tính span/focus. Khi đã nhận diện, MallMapView dùng tỷ lệ hai span liên tiếp để tiếp tục zoom trong cùng cử chỉ, kể cả khi span xuống dưới minimum span của detector. Kết thúc/rebase khi nhấc, thêm ngón hoặc cancel; không chặn phần cuối khiến người dùng mắc ở trên fit. Đây vẫn dùng phép focal zoom/clamp của Viewport, không ép tỷ lệ nhảy về 1×.
 Rectangle kiểm tra bounds, polygon kiểm tra point-on-segment + ray casting chính shape. Biên chung chọn theo ID tăng dần; không thêm tolerance khiến chọn nhầm gian bên cạnh. Paint border không làm thay đổi footprint.
 Reset dùng ValueAnimator 300ms, hủy khi gesture mới bắt đầu, resize hoặc View detach. Locate sẽ thêm Phase 3 để đưa shape vào phần map còn nhìn thấy. Geometry tạo Path/cache trước onDraw; idle không có vòng invalidate.
 
@@ -36,7 +38,7 @@ Reset dùng ValueAnimator 300ms, hủy khi gesture mới bắt đầu, resize ho
 - `model/MapShape`, `Store`, `MallData`: dữ liệu immutable; rectangle bounds và ray casting có kiểm tra cạnh cho polygon lõm.
 - `map/Viewport`, `HitTester`: pure Java, không phụ thuộc Android; phép biến đổi, clamp và tìm store theo shape.
 - `map/MallMapView`: một Canvas, GestureDetector + ScaleGestureDetector, animation Reset; không tạo View riêng cho gian hàng.
-- `map/MapRenderer`: cache Paths, Paints, RectF, FontMetrics, màu và dòng nhãn; cull gian ngoài viewport, tăng chi tiết nhãn theo mức zoom. Rectangle dùng clipRect; hai anchor lõm dùng clipPath.
+- `map/MapRenderer`: cache Paths, Paints, RectF, FontMetrics, màu và dòng nhãn; cull gian ngoài viewport, tăng chi tiết nhãn theo mức zoom. Rectangle dùng clipRect; các polygon của mẫu dùng clipPath theo shape thật.
 - `state/MapViewModel`: selection là overlay ID, không ghi đè OPEN/CLOSED/UNAVAILABLE. Activity mới nối lại scene/selection/viewport khi xoay; không giữ View/Activity trong ViewModel.
 
 Biên chung được giải quyết bằng thứ tự ID ổn định. Tolerance chỉ 1e-6 world unit cho sai số số học, không mở rộng vùng chạm sang gian lân cận. Pinch có bước clamp nên focal có thể dịch ở biên hoặc khi một trục nhỏ hơn viewport; đây là ràng buộc giữ bản đồ trong màn hình.
@@ -48,4 +50,4 @@ Resize tính lại fit, giữ tâm world và hệ số zoom tương đối nếu
 
 ## Kiểm tra dữ liệu (Phase 1)
 
-Offline Python/Shapely kiểm tra schema/count/reference/bounds/simple polygon/overlap/frontage và phủ kín mặt bằng, bắt khoảng vát bỏ trống. Public Paths đã trừ garden/bàn ghế; flood-fill tiếp tục trừ kiosk theo ô 10 world units. Với cửa ở cạnh chéo, kiểm tra đoạn nối nhìn thấy trong public space tới ô grid gần nhất. Đây không phải chứng nhận kiến trúc/tiếp cận xe lăn. Không xây graph routing trong app.
+Offline Python/Shapely kiểm tra schema/count/reference/bounds/polygon/overlap/frontage và phủ kín mặt bằng. Public Paths trừ garden/bàn ghế; exact polygon topology xác nhận mọi accessPoint cùng thành phần nối entrance, tolerance 1e-4 world unit chỉ cho sai số export. Grid 10 world units giữ làm diagnostic: 4-neighbour sampling có thể bỏ sót tuyến chéo/hẹp của mẫu. Đây không phải chứng nhận kiến trúc/tiếp cận xe lăn. Không xây graph routing trong app.

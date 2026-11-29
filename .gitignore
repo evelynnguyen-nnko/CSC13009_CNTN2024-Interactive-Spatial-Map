@@ -19,3 +19,11 @@ local.properties
 **/__pycache__/
 *.pyc
 /.kotlin/
+
+# Local references, drafts and generated previews (never stage these)
+/ref/
+/artifacts/
+/docs/floor-plan-preview.*
+/docs/floor-plan-review.html
+/docs/testing/*.png
+*.pdf

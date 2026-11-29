@@ -2,153 +2,192 @@
   "schemaVersion": 1,
   "facilities": [
     {
-      "id": "ENTRY-N",
+      "id": "ENTRY-1",
       "type": "ENTRANCE",
-      "name": "North entrance",
+      "name": "Entrance 1",
       "position": [
-        1250,
-        90
+        568.374,
+        558.858
       ],
       "accessPoint": [
-        1250,
-        90
+        568.374,
+        558.858
       ]
     },
     {
-      "id": "ENTRY-S",
+      "id": "ENTRY-2",
       "type": "ENTRANCE",
-      "name": "South entrance",
+      "name": "Entrance 2",
       "position": [
-        1900,
-        1910
+        1132.0140000000001,
+        569.838
       ],
       "accessPoint": [
-        1900,
-        1910
+        1132.0140000000001,
+        569.838
       ]
     },
     {
-      "id": "ENTRY-W",
+      "id": "ENTRY-3",
       "type": "ENTRANCE",
-      "name": "West entrance",
+      "name": "Entrance 3",
       "position": [
-        90,
-        740
+        1857.914,
+        560.078
       ],
       "accessPoint": [
-        90,
-        740
+        1857.914,
+        560.078
       ]
     },
     {
-      "id": "ENTRY-E",
+      "id": "ENTRY-4",
       "type": "ENTRANCE",
-      "name": "East entrance",
+      "name": "Entrance 4",
       "position": [
-        2910,
-        990
+        2498.414,
+        575.938
       ],
       "accessPoint": [
-        2910,
-        990
+        2498.414,
+        575.938
       ]
     },
     {
-      "id": "ENTRY-SW",
+      "id": "ENTRY-5",
       "type": "ENTRANCE",
-      "name": "Southwest entrance",
+      "name": "Entrance 5",
       "position": [
-        450,
-        1910
+        2351.6797761134876,
+        897.3402032382337
       ],
       "accessPoint": [
-        450,
-        1910
+        2351.6797761134876,
+        897.3402032382337
       ]
     },
     {
-      "id": "ENTRY-NE",
+      "id": "ENTRY-6",
       "type": "ENTRANCE",
-      "name": "Northeast entrance",
+      "name": "Entrance 6",
       "position": [
-        2150,
-        90
+        1580.974,
+        945.062
       ],
       "accessPoint": [
-        2150,
-        90
+        1580.974,
+        945.062
+      ]
+    },
+    {
+      "id": "ENTRY-6B",
+      "type": "ENTRANCE",
+      "name": "Entrance 6B",
+      "position": [
+        999.034,
+        1084.6779999999999
+      ],
+      "accessPoint": [
+        999.034,
+        1084.6779999999999
+      ]
+    },
+    {
+      "id": "ENTRY-7",
+      "type": "ENTRANCE",
+      "name": "Entrance 7",
+      "position": [
+        691.18,
+        1041.442
+      ],
+      "accessPoint": [
+        691.18,
+        1041.442
+      ]
+    },
+    {
+      "id": "ENTRY-8",
+      "type": "ENTRANCE",
+      "name": "Entrance 8",
+      "position": [
+        359.7540000000001,
+        743.078
+      ],
+      "accessPoint": [
+        359.7540000000001,
+        743.078
       ]
     },
     {
       "id": "WC-W",
       "type": "RESTROOM",
-      "name": "West restrooms",
+      "name": "WC W",
       "position": [
-        450,
-        1170
+        942.914,
+        643.038
+      ]
+    },
+    {
+      "id": "WC-C",
+      "type": "RESTROOM",
+      "name": "WC C",
+      "position": [
+        1196.162,
+        749.178
       ]
     },
     {
       "id": "WC-E",
       "type": "RESTROOM",
-      "name": "East restrooms",
+      "name": "WC E",
       "position": [
-        2550,
-        680
+        1766.4691525297635,
+        718.2194955352409
+      ]
+    },
+    {
+      "id": "WC-NE",
+      "type": "RESTROOM",
+      "name": "WC NE",
+      "position": [
+        2323.808,
+        687.8359999999999
       ]
     },
     {
       "id": "INFO",
       "type": "INFORMATION",
-      "name": "Information desk",
+      "name": "INFO",
       "position": [
-        1360,
-        1000
+        952.6740000000001,
+        689.3979999999999
       ]
     },
     {
-      "id": "ATM-N",
+      "id": "ATM-W",
       "type": "ATM",
-      "name": "North ATM",
+      "name": "ATM W",
       "position": [
-        1250,
-        240
+        583.892,
+        743.078
       ]
     },
     {
-      "id": "ATM-S",
+      "id": "ATM-C",
       "type": "ATM",
-      "name": "South ATM",
+      "name": "ATM C",
       "position": [
-        1900,
-        1810
+        1132.0140000000001,
+        572.2779999999999
       ]
     },
     {
-      "id": "REST",
-      "type": "REST_AREA",
-      "name": "Garden seating",
+      "id": "ATM-E",
+      "type": "ATM",
+      "name": "ATM E",
       "position": [
-        1440,
-        1080
-      ]
-    },
-    {
-      "id": "LOBBY-NW",
-      "type": "REST_AREA",
-      "name": "Northwest anchor foyer",
-      "position": [
-        715,
-        325
-      ]
-    },
-    {
-      "id": "LOBBY-SE",
-      "type": "REST_AREA",
-      "name": "Southeast anchor foyer",
-      "position": [
-        2680,
-        1570
+        1845.714,
+        826.038
       ]
     }
   ]

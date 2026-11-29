@@ -2,7 +2,7 @@
 import copy
 import unittest
 
-from validate_mall import load_bundle, validate, connected_grid
+from validate_mall import load_bundle, validate, connected_grid,connected_public_region
 from shapely.geometry import box
 from shapely.ops import unary_union
 
@@ -16,7 +16,8 @@ class MallValidationTest(unittest.TestCase):
         self.assertEqual([],errors)
         self.assertEqual(180,stats["total"])
         self.assertGreater(stats["walkableCells"],0)
-        self.assertEqual(stats["walkableCells"],stats["reachableCells"])
+        self.assertEqual(1,stats['connectedPublicComponents'])
+        self.assertEqual(180,stats['reachableStorefronts'])
 
     def test_missing_store_fails(self):
         self.bundle[1]["stores"].pop()
@@ -43,14 +44,19 @@ class MallValidationTest(unittest.TestCase):
 
     def test_door_inside_store_fails(self):
         s=self.bundle[1]["stores"][0]
-        s["frontage"]["segment"]=[[400,200],[420,200]]
+        x,y=s['labelPoint']
+        s["frontage"]["segment"]=[[x-1,y],[x+1,y]]
         errors,_=validate(self.bundle)
         self.assertTrue(any("Door not on actual shape edge:" in e for e in errors))
 
     def test_disconnected_walkway_fails(self):
+        from shapely.geometry import Point
         public=unary_union([box(0,0,40,40),box(70,0,100,40)])
         cells,reached=connected_grid(public,[],(0,0,100,50),(0,0))
         self.assertGreater(len(cells),len(reached))
+        region,components=connected_public_region(public,[5,5])
+        self.assertEqual(2,components)
+        self.assertFalse(region.covers(Point(80,20)))
 
     def test_semantic_catalog_preserved(self):
         import json
@@ -71,18 +77,18 @@ class MallValidationTest(unittest.TestCase):
         errors,_=validate(self.bundle)
         self.assertIn('Unallocated gaps/corner cutouts in floor',errors)
 
-    def test_revision3_regular_shops_are_rectangular(self):
-        from mall_geometry import vertices
+    def test_imported_katy_footprints_and_existing_palette_are_preserved(self):
+        from floor_plan import SOURCE,imported
+        from validate_mall import polygon
         layout,sd,_,_=self.bundle
-        outline=vertices(layout['outline'])
-        self.assertEqual(4,len(outline))
-        for a,b in zip(outline,outline[1:]+outline[:1]):
-            self.assertTrue(a[0]==b[0] or a[1]==b[1])
-        stores=sd['stores']
-        self.assertEqual(178,sum(s['geometry']['type']=='rectangle' for s in stores))
-        for s in stores:
-            self.assertLessEqual(len(vertices(s['geometry'])),6)
-            if s['kind']=='SHOP':self.assertEqual('rectangle',s['geometry']['type'])
+        self.assertEqual(4,layout['layoutRevision'])
+        self.assertEqual(SOURCE['sha256'],layout['layoutSource']['sha256'])
+        originals={p['sourceId']:imported(p['vertices']) for p in SOURCE['parcels']}
+        self.assertEqual(180,len(originals))
+        for s in sd['stores']:
+            self.assertLess(polygon(s['geometry']).symmetric_difference(originals[s['templateParcel']]).area,.05)
+        self.assertEqual(['#CBBDD6','#DFC5A6','#DEC0CD','#DDCEA1','#BFCEB0','#B8CDD6','#B6ACC7','#C1C5BD'],
+                         [c['color'] for c in layout['categories']])
 
 
 if __name__=="__main__":

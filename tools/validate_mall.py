@@ -52,6 +52,16 @@ def connected_grid(public,obstacles,bounds,seed):
     return cells,reached
 
 
+def connected_public_region(traversable,seed):
+    # Exact topology is authoritative for narrow/diagonal source corridors.
+    # Bridge only 1e-4-unit export rounding seams, never a real passage or wall.
+    snapped=traversable.buffer(DIST_TOL)
+    parts=list(snapped.geoms) if snapped.geom_type=='MultiPolygon' else [snapped]
+    significant=[p for p in parts if p.area>AREA_TOL]
+    region=next((p for p in significant if p.distance(Point(seed))<=DIST_TOL),Polygon())
+    return region,len(significant)
+
+
 def validate(bundle):
     layout,sd,zd,fd=bundle
     stores,zones,facilities=sd["stores"],zd["zones"],fd["facilities"]
@@ -85,7 +95,7 @@ def validate(bundle):
         check(all(isinstance(s[k],str) and s[k].strip() for k in ("name","openingHours","description")),f"Empty metadata: {sid}")
         geometry=s["geometry"]
         points=vertices(geometry)
-        check(geometry["type"] in ("rectangle","polygon") and 3<=len(points)<=10,f"Invalid/overcomplicated geometry: {sid}")
+        check(geometry["type"] in ("rectangle","polygon") and 3<=len(points)<=32,f"Invalid/overcomplicated geometry: {sid}")
         check(all(len(p)==2 and all(isinstance(v,(float,int)) and math.isfinite(v) for v in p) for p in points),f"Nonfinite geometry: {sid}")
         p=polygon(geometry);polys[sid]=p
         check(p.is_valid and p.area>0,f"Invalid store geometry: {sid}")
@@ -146,24 +156,13 @@ def validate(bundle):
     cell=lambda point:(math.floor(point[0]/STEP),math.floor(point[1]/STEP))
     cells,reached=connected_grid(public,[polys[s["id"]] for s in stores if s["kind"]=="KIOSK"],
                                  world.bounds,cell(entrances[0]["accessPoint"]))
-    check(len(cells)==len(reached),"Disconnected public walkway cells")
     traversable=public.difference(unary_union([polys[s["id"]] for s in stores if s["kind"]=="KIOSK"]))
-    def visible_reached(point):
-        # A point 5 units from a diagonal facade can quantize into a store cell.
-        # Require an actual visible public-space connector to a nearby grid cell.
-        cx,cy=cell(point)
-        for dx in (-1,0,1):
-            for dy in (-1,0,1):
-                candidate=(cx+dx,cy+dy)
-                if candidate not in reached:continue
-                centre=[candidate[0]*STEP+STEP/2,candidate[1]*STEP+STEP/2]
-                if LineString([point,centre]).difference(traversable.buffer(DIST_TOL)).length<DIST_TOL:
-                    return True
-        return False
+    region,components=connected_public_region(traversable,entrances[0]['accessPoint'])
+    check(components==1,"Disconnected public walkway geometry")
     for s in stores:
-        check(visible_reached(s["frontage"]["accessPoint"]),f"Unreachable storefront: {s['id']}")
+        check(region.distance(Point(s['frontage']['accessPoint']))<=DIST_TOL,f"Unreachable storefront: {s['id']}")
     for f in entrances:
-        check(visible_reached(f["accessPoint"]),f"Unreachable entrance: {f['id']}")
+        check(region.distance(Point(f['accessPoint']))<=DIST_TOL,f"Unreachable entrance: {f['id']}")
     normal=[polys[s["id"]] for s in stores if s["kind"]=="SHOP"]
     ratios=[]
     for p in normal:
@@ -175,15 +174,19 @@ def validate(bundle):
                        kinds=dict(Counter(s["kind"] for s in stores)),states=dict(Counter(s["status"] for s in stores)),
                        nameOrigins=dict(Counter(s["nameOrigin"] for s in stores)),
                        walkableCells=len(cells),reachableCells=len(reached),gridStep=STEP,
+                       connectedPublicComponents=components,reachableStorefronts=len(stores) if not errors else None,
                        unallocatedArea=round(unallocated,5),gardenArea=round(sum(g.area for g in gardens)),
                        shopAreaMin=round(min(g.area for g in normal)),shopAreaMax=round(max(g.area for g in normal)),
                        shopsAspectOver3=sum(r>3 for r in ratios),maxStoreVertices=max(len(vertices(s["geometry"])) for s in stores))
 
 
 def main():
-    try:errors,stats=validate(load_bundle())
+    revision='?'
+    try:
+        bundle=load_bundle();revision=bundle[0].get('layoutRevision','?')
+        errors,stats=validate(bundle)
     except (KeyError,ValueError,TypeError,OSError) as error:errors,stats=[str(error)],{}
-    lines=["# Kiểm tra mặt bằng — revision 3","",f"**{'FAIL' if errors else 'PASS'}** — `python tools/validate_mall.py`.",""]
+    lines=[f"# Kiểm tra mặt bằng — revision {revision}","",f"**{'FAIL' if errors else 'PASS'}** — `python tools/validate_mall.py`.",""]
     if errors:lines += [f"- {error}" for error in errors]
     else:
         lines += ["Kiểm tra trực tiếp 4 JSON assets; không phải test Canvas/gesture Android.","",
@@ -194,14 +197,15 @@ def main():
                   "| Overlap / outside / shop chặn corridor | Không có vượt tolerance làm tròn tọa độ |",
                   f"| Khoảng hở chưa phân bổ | {stats['unallocatedArea']} world units²; tolerance tổng <2 world units² |",
                   "| Frontage | Cửa trên biên shape thật; accessPoint trong public Path, không bị gian khác chắn |",
-                  f"| Connectivity | {stats['reachableCells']} / {stats['walkableCells']} ô nối entrance, grid {STEP}; tất cả storefront/entrance tới được |",
+                  f"| Connectivity chính xác | {stats['connectedPublicComponents']} thành phần public; {stats['reachableStorefronts']}/180 storefront và mọi entrance cùng mạng lối đi |",
+                  f"| Grid tham khảo | {stats['reachableCells']}/{stats['walkableCells']} ô, bước {STEP}; grid 4 hướng bỏ sót một số đoạn chéo/hẹp, không dùng để kết luận topology |",
                   f"| SHOP diện tích min–max | {stats['shopAreaMin']}–{stats['shopAreaMax']} world units² |",
-                  f"| SHOP có tỷ lệ dài/ngắn >3 | {stats['shopsAspectOver3']} / 164; đo minimum rotated rectangle |",
-                  f"| Garden Court | {stats['gardenArea']} world units²; bản trước 184.000 |","",
+                  f"| SHOP có tỷ lệ dài/ngắn >3 | {stats['shopsAspectOver3']} / {stats['kinds']['SHOP']}; đo minimum rotated rectangle |",
+                  f"| Garden Court | {stats['gardenArea']} world units² |","",
                   "## Phạm vi kiểm tra","",
                   "Exact polygon intersection dùng cho overlap, bounds và phủ kín floor: không chừa các góc vát trang trí trống. Tolerance từng giao diện tích 0,05 world units²; tọa độ xuất 5 chữ số thập phân. Public Paths đã trừ garden và footprint bàn/ghế; grid connectivity tiếp tục trừ kiosk.","",
-                  "Grid 10 world units không phải chứng nhận clearance/accessibility công trình. Các tiện ích WC/ATM là ký hiệu directory. Preview cần sinh viên duyệt; app còn scaffold, chưa test gesture, hit-test Java, animation, Bottom Sheet hoặc rotation.","",
-                  "SVG/PNG/HTML đều đọc cùng JSON. Tên đầy đủ ở tooltip SVG và bảng HTML; nhãn được clip trong shape. GIS chỉ chạy offline; APK không cần Python/Shapely.","",
+                  "Topology public dùng union polygon chính xác với tolerance 1e-4 world unit để ghép sai số export; mọi accessPoint phải thuộc thành phần nối entrance. Grid chỉ là số liệu tham khảo; cả hai không phải chứng nhận clearance/accessibility công trình. WC/ATM là ký hiệu directory. Kết quả gesture Android ghi riêng trong docs/testing/katy-layout-android.txt.","",
+                  "SVG/PNG/HTML đều đọc cùng JSON, nằm trong artifacts/previews được Git bỏ qua. Geometry lấy từ mẫu Katy Mills sinh viên cung cấp, tenant và style Floréa giữ nguyên. Tên đầy đủ ở tooltip SVG/bảng HTML. GIS chỉ chạy offline; APK không cần Python/Shapely/PDF.","",
                   "## SHA-256 dữ liệu đã kiểm tra","","```text"]
         lines += [f"{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.name}" for p in sorted(DATA.glob("*.json"))]
         lines += ["```"]

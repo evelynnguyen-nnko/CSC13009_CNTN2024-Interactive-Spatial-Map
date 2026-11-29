@@ -5,9 +5,9 @@
 | Phase | Kết quả / gate | Trạng thái |
 |---|---|---|
 | 0 | Đọc đề/ref, baseline build, scope/schema/state, Git/README | Hoàn thành |
-| 1 | 180 stores, floor plan, validator, preview từ cùng JSON | Revision 3 đã được sinh viên duyệt |
-| 2 | Một Canvas; fit/pan/pinch/tap/Reset; test coordinate/hit-test | Hoàn thành; dừng để sinh viên review trước Phase 3 |
-| 3 | Shared state, sheet, favorites, search/filter/Legend, rotation | Chưa làm |
+| 1 | 180 stores, floor plan, validator, preview từ cùng JSON | Hoàn thành; sinh viên chốt revision 4 và phân khu địa lý, yêu cầu commit |
+| 2 | Một Canvas; fit/pan/pinch/tap/Reset; test coordinate/hit-test | Hoàn thành; đã kiểm tra lại với revision 4 |
+| 3 | Shared state, sheet, favorites, search/filter/Legend, rotation | Được sinh viên cho phép bắt đầu |
 | 4 | Botanical styling, nhãn/icon, landscape; regression | Chưa làm |
 | 5 | Audit đề, build/test, README/AI log; sinh viên làm video | Chưa làm |
 
@@ -15,8 +15,8 @@
 
 - Java/XML/Custom View; giữ cấu hình scaffold Android Studio. Một ViewModel làm nguồn state, không backend/pathfinding.
 - 180 tenant giữ nguyên ID/tên/category/state. `tools/tenant_catalog.json` là input semantic; `tools/floor_plan.py` chỉ định geometry theo khối và mặt tiền.
-- Revision 1 bị phản hồi quá đều và vát góc vô nghĩa; revision 2 dùng chia polygon vẫn quá méo. **Revision 3 bỏ Voronoi/seed/quota**, dùng 178 rectangle và 2 anchor chữ L có sảnh vào, tối đa 6 đỉnh.
-- Main loop vuông góc có hai bậc đổi hướng; gallery có độ sâu khác nhau. Garden nhỏ, Dining Terrace có quầy, nhà hàng và bàn chung. Xem [ghi chú duyệt](floor-plan-review-notes.md).
+- Revision 1–3 là các mặt bằng tự dựng trước đây. Sinh viên đổi sang mẫu `MIDTERM/ref/katy mills.pdf`: revision 4 lấy ranh vector/vách ngăn của mẫu, giữ 180 tenant và palette/font/cỡ chữ/UI Floréa. Xem [ghi chú duyệt](floor-plan-review-notes.md).
+- Runtime vẫn là JSON → Canvas, không dùng ảnh/PDF làm nền thay thế bản đồ. Nguồn geometry nhẹ ở `tools/katy_geometry.json`; PDF/ref và mọi preview/nháp không stage vào Git.
 - Không thêm logo/font/artwork thương mại vào app trong phase này. Preview là artifact duyệt dữ liệu, không thay thế Canvas.
 
 ## Bằng chứng thực tế 29/11/2026
@@ -29,6 +29,8 @@
 - Git theo Conventional Commits có scope phase. Git ownership đã xử lý bằng safe.directory cho đúng repo dưới tài khoản Admin; không mở ngoại lệ mọi thư mục.
 
 ## Phase 2 và điểm dừng
+
+Sinh viên đã chốt Phase 1 Katy Mills với các khu địa lý hiện tại, yêu cầu commit checkpoint và bắt đầu Phase 3. Không sắp tenant lại theo phân khu chức năng. Phase 3 gồm shared state, search/category filter, saved stores, expandable sheet, Legend và Locate, giữ nguyên geometry và style direction. Chỉ commit khi hoàn thành phase; không auto commit từng sửa/test/preview. Preview ở `artifacts/previews/`, bản cũ ở `artifacts/archive/`, đều được ignore.
 
 Đã thêm MallRepository/models, MapViewModel, Viewport/HitTester, một MallMapView và renderer cache Paint/Path/RectF/FontMetrics. Fit/pan clamp, focal pinch, tap chính shape, ba base states và selection overlay, Reset 300ms giữ selection. ViewModel giữ scene/selection/viewport khi recreate/xoay; summary native giúp kiểm tra state.
 

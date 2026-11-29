@@ -1,6 +1,8 @@
 # Kiểm tra Phase 2 — 29/11/2026
 
-Phạm vi: một Custom Canvas View vẽ trực tiếp 180 geometry từ assets revision 3 đã duyệt. Không dùng preview bitmap làm bản đồ, không thay đổi JSON mặt bằng. UI hiện chỉ có header, Reset và summary lựa chọn; chưa phải UI/sheet hoàn chỉnh của Phase 3.
+Hiện tại đã đổi geometry sang **revision 4 Katy Mills** theo yêu cầu mới. Build, 14 unit tests và 6 Android tests đã chạy lại PASS trên đúng dữ liệu mới; [log mới](testing/katy-layout-android.txt), [ghi chú](floor-plan-review-notes.md). Các fixture Android đã đổi từ tọa độ revision 3 sang courtyard cạnh CGV và Tommy Hilfiger A-033 ở vùng giữa. Kiểm tra đủ 180 label points hit đúng store. Preview/snapshot nằm trong `artifacts/previews/`, được Git bỏ qua.
+
+Phần dưới ghi bằng chứng lịch sử của Phase 2 trên revision 3: một Custom Canvas View vẽ trực tiếp 180 geometry, không dùng preview bitmap làm bản đồ. UI có header, Reset và summary lựa chọn; chưa phải UI/sheet hoàn chỉnh của Phase 3.
 
 ## Build và unit tests
 
@@ -24,7 +26,7 @@ adb install -r app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
 adb shell am instrument -w -r -e class com.example.florea.MapInteractionTest com.example.florea.test/androidx.test.runner.AndroidJUnitRunner
 ```
 
-Kết quả cuối: **5/5 PASS**, runner `OK (5 tests)`, 91,545 giây. [Log](testing/phase-2-instrumentation.txt). Chỉ coi thành công khi cuối log có `OK (5 tests)`; exit code adb riêng lẻ không đủ.
+Mốc Phase 2 ban đầu: **5/5 PASS**, runner `OK (5 tests)`, 91,545 giây. [Log ban đầu](testing/phase-2-instrumentation.txt). Sau review thu nhỏ bên dưới: **6/6 PASS**. Exit code adb riêng lẻ không đủ để coi test thành công.
 
 Năm case: load đủ 180/8 và không chọn nhầm sảnh lõm UNIQLO; pinch/pan rồi tap đúng JBL E-004 và bỏ chọn; deselect trả chính xác pixels/base CLOSED; chuyển hai ngón sang một ngón và hủy Reset bằng gesture mới; Activity recreation + xoay landscape thật giữ scene/selection/zoom hợp lệ, Reset vẫn giữ selection.
 
@@ -35,6 +37,12 @@ Các ảnh `phase-2-fit.png`, `phase-2-zoom-selected.png`, `phase-2-landscape.pn
 Sinh viên ban đầu báo thấy hai điểm chạm nhưng không zoom. Agent dùng một instrumentation probe tạm, chỉ gắn OnTouchListener trả false để quan sát; không tự phát MotionEvents và không thay đổi code xử lý pinch. Sinh viên thử lại và xác nhận zoom được. Log ngày 29/11/2026 ghi nhận hai pointer từ emulator, tỷ lệ tăng từ 1,0 lên 2,9014 lần fit (15:30:41–15:30:43). Probe đã được gỡ sau chẩn đoán. Đây là xác nhận thao tác chuột qua emulator; chưa phải kiểm tra điện thoại thật, và chưa xác định chắc nguyên nhân lần thử ban đầu.
 
 Để thử: đặt chuột trong vùng bản đồ, giữ Ctrl để hiện hai điểm chạm, giữ chuột trái rồi kéo tăng khoảng cách hai điểm để phóng to, giảm khoảng cách để thu nhỏ. Cần kéo đủ khoảng cách để Android nhận cử chỉ; ở min zoom, kéo thu nhỏ thêm sẽ không đổi hình. Tỷ lệ phần trăm ở góc Running Devices là kích thước hiển thị điện thoại trong IDE, không phải zoom của bản đồ. Hướng dẫn emulator: https://developer.android.com/studio/run/emulator#common-actions.
+
+### Sửa phần cuối pinch thu nhỏ
+
+Sinh viên tiếp tục báo pinch không thu nhỏ hết nhưng Reset vẫn về được. Test mới tái hiện chính xác: zoom dừng ở **1,0509067×** thay vì fit 1×. Framework kết thúc onScale khi span nhỏ hơn mMinSpan dù hai ngón còn chạm; đối chiếu [mã nguồn Android](https://android.googlesource.com/platform/frameworks/base/+/refs/heads/main/core/java/android/view/ScaleGestureDetector.java).
+
+Sửa MallMapView để sau khi nhận diện pinch vẫn xử lý span/focus liên tiếp đến khi kết thúc cử chỉ, gồm phần span nhỏ; pointer changes rebase, tỷ lệ vẫn clamp trong Viewport. Không đổi dataset và không dùng Reset thay cho pinch. Sau sửa, build PASS, 14 unit tests PASS, lint 0 errors/5 warnings; **6/6 Android tests PASS**, 13,923 giây. [Log review pinch-out](testing/phase-2-pinch-out.txt). Test focal kiểm tra drift <=0,01 pixel màn hình vì MotionEvent/span/focus là float; phép đổi tọa độ pure Java vẫn kiểm tra sai số chặt. Bản sửa review để chưa commit theo yêu cầu sinh viên.
 
 ## Lỗi đã xử lý và giới hạn
 

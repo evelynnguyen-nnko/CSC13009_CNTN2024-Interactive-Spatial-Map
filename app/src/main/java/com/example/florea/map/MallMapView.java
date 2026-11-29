@@ -24,8 +24,9 @@ public final class MallMapView extends View {
     private OnStoreTapListener storeTapListener;
     private final GestureDetector gestures;
     private final ScaleGestureDetector scales;
-    private boolean multiTouch, dragged;
-    private float previousFocusX, previousFocusY;
+    private boolean multiTouch, dragged, pinchActive;
+    private float previousFocusX, previousFocusY, previousSpan;
+    private int previousPointerCount;
     private ValueAnimator resetAnimator;
 
     public MallMapView(Context context) { this(context, null); }
@@ -36,15 +37,13 @@ public final class MallMapView extends View {
         setContentDescription(context.getString(R.string.map_accessibility));
         scales = new ScaleGestureDetector(context, new ScaleGestureDetector.SimpleOnScaleGestureListener() {
             @Override public boolean onScaleBegin(ScaleGestureDetector detector) {
-                multiTouch = true;
+                multiTouch = true; pinchActive = true;
                 cancelReset();
-                previousFocusX = detector.getFocusX(); previousFocusY = detector.getFocusY();
                 return true;
             }
             @Override public boolean onScale(ScaleGestureDetector detector) {
-                if (viewport != null && viewport.zoom(detector.getScaleFactor(), previousFocusX, previousFocusY,
-                        detector.getFocusX(), detector.getFocusY())) invalidate();
-                previousFocusX = detector.getFocusX(); previousFocusY = detector.getFocusY();
+                // Apply each span in updatePinch, including motion after Android's
+                // minimum-span threshold ends onScale while both fingers remain down.
                 return true;
             }
         });
@@ -107,15 +106,32 @@ public final class MallMapView extends View {
         int action = event.getActionMasked();
         if (action == MotionEvent.ACTION_DOWN) {
             cancelReset(); multiTouch = false; dragged = false;
+            pinchActive = false; previousPointerCount = 0;
             getParent().requestDisallowInterceptTouchEvent(true);
         }
         if (event.getPointerCount() > 1) multiTouch = true;
         scales.onTouchEvent(event);
+        updatePinch(event);
         gestures.onTouchEvent(event);
         if (action == MotionEvent.ACTION_UP || action == MotionEvent.ACTION_CANCEL) {
             getParent().requestDisallowInterceptTouchEvent(false);
         }
         return true;
+    }
+
+    private void updatePinch(MotionEvent event) {
+        int action = event.getActionMasked();
+        int pointers = event.getPointerCount() - (action == MotionEvent.ACTION_POINTER_UP ? 1 : 0);
+        if (action == MotionEvent.ACTION_UP || action == MotionEvent.ACTION_CANCEL) pointers = 0;
+        float span = scales.getCurrentSpan(), focusX = scales.getFocusX(), focusY = scales.getFocusY();
+        if (action == MotionEvent.ACTION_MOVE && pinchActive && pointers > 1
+                && pointers == previousPointerCount && previousSpan > .001f && span > .001f) {
+            if (viewport.zoom((double) span / previousSpan, previousFocusX, previousFocusY, focusX, focusY)) invalidate();
+        }
+        // Pointer changes rebase the gesture, rather than turning a new finger into zoom.
+        previousSpan = span; previousFocusX = focusX; previousFocusY = focusY;
+        previousPointerCount = pointers;
+        if (pointers < 2) pinchActive = false;
     }
 
     @Override public boolean performClick() { super.performClick(); return true; }

@@ -4,10 +4,10 @@ Bài giữa kỳ Phát triển phần mềm cho thiết bị di động: bản �
 
 ## Tiến độ
 
-Phase 0–2 hoàn thành, dừng để sinh viên review trước Phase 3. Mặt bằng revision 3 đã được sinh viên duyệt. Phase 2 có Canvas, fit/pan/pinch/tap, animated Reset và giữ selection khi xoay. Chưa triển khai Phase 3: search/filter/favorites, Legend đầy đủ và expandable Bottom Sheet; summary hiện tại chỉ phục vụ kiểm tra chọn. [Kế hoạch](docs/implementation-plan.md) · [Đề gốc](docs/De_thi_giua_ky_CNTN2024.md) · [Brief](docs/project-brief.md).
+**Phase 1 revision 4 Katy Mills đã được sinh viên chốt**, gồm phân khu địa lý hiện tại; Phase 2 Canvas/core interaction đã chạy và kiểm tra lại. Sinh viên yêu cầu commit checkpoint và bắt đầu Phase 3: search/filter/favorites, Legend, expandable Bottom Sheet đồng bộ. Giữ geometry, tenant, palette, typography và hướng thiết kế Floréa. [Kế hoạch](docs/implementation-plan.md) · [Đề gốc](docs/De_thi_giua_ky_CNTN2024.md) · [Brief](docs/project-brief.md).
 
-**Review sơ đồ:** [PNG tổng quan](docs/floor-plan-preview.png) · [SVG phóng to](docs/floor-plan-preview.svg) · [HTML + directory đủ 180 ID/tên](docs/floor-plan-review.html) · [Báo cáo validation](docs/data-validation.md).
-Tải/clone rồi mở HTML trong trình duyệt; đây chỉ là artifact duyệt dữ liệu, không phải app web.
+**Review local:** chạy `python tools/generate_mall.py`, mở `artifacts/previews/floor-plan-review.html` (kèm PNG/SVG cùng thư mục). [Báo cáo validation](docs/data-validation.md) · [Ghi chú mặt bằng](docs/floor-plan-review-notes.md). Đây là artifact duyệt dữ liệu, không phải app web.
+`artifacts/` và `ref/` được ignore: không stage/commit ảnh, PDF, nháp, preview. Các preview cũ chuyển vào `artifacts/archive/`; các đường dẫn ảnh cũ trong Git được xóa ở lần chốt phase tới. Không viết lại lịch sử Git. Chỉ commit khi chốt phase hoặc sinh viên yêu cầu rõ, không commit rải rác từng sửa/test.
 
 ## Build và chạy
 
@@ -21,7 +21,7 @@ $env:GRADLE_USER_HOME = "$env:USERPROFILE\.gradle"
 .\gradlew.bat :app:assembleDebug --offline --console=plain
 ```
 
-`--offline` dùng cache sẵn; máy mới cần mạng để Gradle tải dependencies/SDK. APK: `app/build/outputs/apk/debug/app-debug.apk`. Phase 2: build PASS, 14 unit tests PASS, 5 Android tests PASS; lint 0 errors/5 warnings. Xem [biên bản kiểm tra](docs/phase-2-verification.md).
+`--offline` dùng cache sẵn; máy mới cần mạng để Gradle tải dependencies/SDK. APK: `app/build/outputs/apk/debug/app-debug.apk`. Phase 2 sau review pinch-out: build PASS, 14 unit tests PASS, 6 Android tests PASS; lint 0 errors/5 warnings. Xem [biên bản kiểm tra](docs/phase-2-verification.md).
 
 Test nhanh trên emulator Windows: đặt chuột trong bản đồ, giữ **Ctrl** để hiện hai điểm, giữ chuột trái và kéo **tăng khoảng cách hai điểm** để phóng to, kéo lại gần để thu nhỏ. Phóng to rồi kéo một ngón để test pan; chạm gian hàng để chọn/bỏ chọn; Reset giữ selection, xoay dọc/ngang vẫn giữ selection. Phần trăm ở góc Running Devices chỉ là tỷ lệ hiển thị màn hình điện thoại trong IDE. Phase 2 hiện có summary tĩnh; search/filter/favorites và Bottom Sheet mở rộng sẽ làm Phase 3.
 
@@ -29,7 +29,7 @@ Test nhanh trên emulator Windows: đặt chuột trong bản đồ, giữ **Ctr
 
 [Kiến trúc ngắn](docs/technical-architecture.md): `MallRepository` đọc JSON → immutable models → `MapViewModel` → `MallMapView`/`MapRenderer` và Activity. `Viewport`/`HitTester` tách riêng để kiểm thử toán tọa độ. Sheet và các state mở rộng sẽ thêm Phase 3.
 180 stores: Fashion 45, F&B 42, Beauty 20, Jewelry/Accessories 18, Home 25, Technology 12, Entertainment 8, Services 10. Geometry rectangle/polygon dùng cùng tọa độ cho renderer và hit-test.
-`app/src/main/assets/data/` có `mall_layout.json`, `stores.json`, `zones.json`, `facilities.json`: 5 anchors, 164 shops, 11 kiosks. **Revision 3** dùng các khối retail vuông góc với kích thước mặt tiền/depth chỉ định rõ: 178 rectangle và hai anchor chữ L ôm sảnh vào có ghế nghỉ, tối đa 6 đỉnh. Không dùng Voronoi/seed/quota hay chia polygon thành các gian méo. Vòng chính có hai bậc đổi hướng, gallery phụ, Garden Court nhỏ và Dining Terrace có bàn chung.
+`app/src/main/assets/data/` có `mall_layout.json`, `stores.json`, `zones.json`, `facilities.json`. **Revision 4:** 5 anchors, 175 shops/counter bays; 40 rectangle, 140 polygon, tối đa 31 đỉnh ở anchor. Footprint, vách ngăn và vòng hành lang lấy từ mẫu Katy Mills sinh viên cung cấp (directory ghi 11/07), không phải dữ liệu mall hiện hành. Ghép ba cặp gian liền nhau và dùng một quầy làm information service để giữ đúng 180 retail units. Garden Court gọn trong court phía tây, Dining Terrace dùng food-court của mẫu.
 Tenant mix giữ nguyên 180 ID/tên/category/trạng thái từ bản đầu: 154 tên thương hiệu thật và 26 tên hư cấu; chỉ các `referenceIds` đã ghi mới là tên quan sát trong directory. 144 OPEN / 24 CLOSED / 12 UNAVAILABLE; selected là viền overlay riêng, favorite thêm Phase 3. ID là mã ổn định, zoneId là vị trí hiện tại, không suy ra zone từ tiền tố ID.
 
 ## Tọa độ, hit-testing và trạng thái (thiết kế đã chốt)
@@ -50,10 +50,9 @@ python tools/validate_mall.py
 python -m unittest discover -s tools -p 'test_*.py' -v
 ```
 
-Revision 3, 29/11/2026: validator PASS; 10 tests PASS, gồm giữ nguyên catalog, bắt khoảng bỏ trống và kiểm tra regular shops chữ nhật/biên ngoài vuông góc. Corridor sau khi trừ garden/bàn ghế/kiosk nối 19.809/19.809 ô (grid 10 world units); mọi storefront có đoạn nối công cộng tới vùng đã flood-fill. Không có diện tích chưa phân bổ. Số SHOP có tỷ lệ dài/ngắn >3 giảm từ 95 xuống 3/164; diện tích SHOP 4.900–55.800 world units². Garden từ 184.000 còn 16.800 world units². Đây là kiểm tra dữ liệu offline; kiểm thử Android ghi riêng ở Phase 2. Không cần Python/Shapely/Pillow để build hoặc chạy APK.
+Revision 4, 29/11/2026: validator + 10 tests dữ liệu PASS, gồm bảo toàn catalog/palette, footprint khớp template, bắt overlap/gap/frontage sai. Exact public topology có một thành phần, đủ 180 storefront và mọi entrance nối được; không có diện tích chưa phân bổ. Grid 4 hướng chỉ để tham khảo vì bỏ sót một số đoạn chéo/hẹp. Không phải xác minh kiến trúc công trình. Không cần Python/Shapely/Pillow/PDF để build hoặc chạy APK.
 
-Input geometry nằm trong `tools/floor_plan.py`, tenant input ở `tools/tenant_catalog.json`; assets và preview được generate lại từ hai input này. Xem [lý do đổi bố cục](docs/floor-plan-review-notes.md) và [kết quả kiểm tra](docs/data-validation.md).
-Revision 3 đã build `:app:assembleDebug` thành công. Regenerate 7 artifacts cho kết quả ổn định; SVG hợp lệ đủ 180 IDs. Agent đã xem PNG và điều chỉnh nhãn nhỏ để ID còn đọc được khi zoom; tên đầy đủ ở directory/tooltip.
+Input geometry ở `tools/katy_geometry.json` và `tools/floor_plan.py`, tenant input ở `tools/tenant_catalog.json`. `tools/import_katy.py` dùng một lần để đọc PDF (cần PyMuPDF riêng); JSON geometry nhẹ đã đủ để regenerate, clone/build không cần `ref/`. Preview đọc cùng JSON runtime; tên đầy đủ ở directory/tooltip. Font/cỡ chữ/UI Android không thay đổi trong lần đổi mặt bằng.
 
 ## Demo video
 
@@ -70,3 +69,5 @@ Revision 3 đã build `:app:assembleDebug` thành công. Regenerate 7 artifacts 
 | 29/11/2026 — p1 revision 3 | OpenAI Codex: bỏ Voronoi, chỉ định khối và mặt tiền retail vuông vắn, giữ 180 tenant; sửa Git decorations | Geometry/preview/validator/tests và docs; safe.directory giới hạn đúng repo dưới tài khoản Admin | Bản trước quá nhiều góc méo; sửa bằng 178 rectangle + 2 anchor chữ L có sảnh; UI mobile chưa làm | Validator, 10 tests và deterministic outputs PASS; assembleDebug PASS; agent xem PNG, chờ sinh viên duyệt revision 3. Git status dưới Admin đã đọc được repo |
 | 29/11/2026 — p2 | OpenAI Codex: sau khi sinh viên duyệt mặt bằng, làm Canvas/core interaction và test Android | model/data/state/map Java; MainActivity/XML/resources; unit/Android tests; docs verification | Fixture pinch ban đầu sai giả định minimum span; phát hiện tap nhanh bị double-tap nuốt, đã tắt listener. Emulator crash libhwui và thiếu service sau reboot, cold boot để chạy lại. UI chưa có sheet/filter/favorites; chưa đo FPS/điện thoại thật | Build + 14 unit tests + 5 Android tests PASS; lint 0 errors/5 warnings; agent xem ba snapshot Canvas dọc/zoom/ngang. Log và giới hạn tại docs/phase-2-verification.md; sinh viên cần review thao tác trước Phase 3 |
 | 29/11/2026 — p2 manual review | OpenAI Codex: kiểm tra phản ánh không zoom bằng Ctrl + kéo | Probe instrumentation tạm đã gỡ; README, verification | Test trước phát MotionEvents trực tiếp nên chưa chứng minh thao tác chuột qua emulator; chưa rõ nguyên nhân lần thử ban đầu | Sinh viên thao tác và xác nhận zoom được; log nhận 2 pointer, zoom 1,0 → 2,9014 lần fit; không thay đổi code pinch production |
+| 29/11/2026 — p2 pinch-out review | OpenAI Codex: tái hiện và sửa pinch không thu nhỏ hết | MallMapView, Android regression test và docs; AGENTS ghi quy tắc chỉ commit khi chốt phase | Test mới tái hiện dừng 1,0509× do detector ngừng callback ở span nhỏ; test cũ mới phủ zoom vào/Reset | Tiếp tục span/focus cho đến hết cử chỉ; build PASS, 14 unit tests PASS, 6 Android tests PASS. Bản sửa chưa commit/push theo yêu cầu sinh viên |
+| 29/11/2026 — p1 revision 4 | OpenAI Codex: đổi layout sang PDF Katy Mills theo yêu cầu; giữ tenant và style Floréa | import_katy.py, katy_geometry.json, floor_plan.py, generator/validator/preview, 4 assets, Android data fixtures và docs | PDF có nét viền kép/lớp màu chồng; chuẩn hóa stroke và shared edges. Ba cặp gian được ghép; một counter làm information service. Grid thô bỏ sót đường chéo nên dùng exact topology | 10 Python tests, 14 Java unit tests, 6 Android tests PASS; build PASS; preview/ảnh nguồn ở artifacts được ignore. Dừng review mặt bằng mới trước Phase 3; chưa commit |

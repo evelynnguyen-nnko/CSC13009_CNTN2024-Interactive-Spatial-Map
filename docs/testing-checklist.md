@@ -21,10 +21,13 @@ python tools/validate_mall.py
 python -m unittest discover -s tools -p 'test_*.py' -v
 ```
 
-Validator phải fail nếu dữ liệu sai. Báo cáo connectivity chỉ là flood-fill grid (10 world units), không thay test gesture hay đánh giá bố cục trực quan.
+Validator phải fail nếu dữ liệu sai. Revision 4 dùng exact polygon topology cho connectivity; grid 10 world units là diagnostic vì có hành lang chéo/hẹp. Không thay test gesture hay đánh giá bố cục trực quan.
 Phase 2 có test Java cho phép biến đổi/hit-test/clamp và test Android; Phase 3 mở rộng kiểm tra rotation/synchronization khi có favorites/filter/sheet. Không tính các ExampleUnitTest của scaffold là test chức năng Floréa.
 
 ## Kết quả đã chạy 29/11/2026
+
+- **Revision 4 Katy Mills hiện tại:** validator + 10 Python tests + build + 14 Java unit tests + 6 Android tests PASS. Giữ catalog/palette; 180/180 label points hit đúng, các cửa cùng mạng public. [Review](floor-plan-review-notes.md), [log Android](testing/katy-layout-android.txt). Font/cỡ chữ/resources UI không đổi; chưa làm Phase 3.
+- Preview/ảnh và các bản nháp nằm trong `artifacts/` được Git bỏ qua. Phần dưới ghi lại các mốc trước khi đổi layout.
 
 - Phase 0 baseline build: PASS; Phase 1 build APK kèm JSON assets: PASS.
 - Dataset validator: PASS; [báo cáo](data-validation.md) ghi chi tiết, checksum và giới hạn grid.
