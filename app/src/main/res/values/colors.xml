@@ -2,4 +2,10 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <color name="ivory_paper">#F5F1E6</color>
+    <color name="forest_green">#294536</color>
+    <color name="olive_green">#52684B</color>
+    <color name="soft_botanical">#CED8C4</color>
+    <color name="map_boundary">#7A8575</color>
+    <color name="map_walkway">#FFFCF5</color>
 </resources>

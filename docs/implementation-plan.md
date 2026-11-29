@@ -5,8 +5,8 @@
 | Phase | Kết quả / gate | Trạng thái |
 |---|---|---|
 | 0 | Đọc đề/ref, baseline build, scope/schema/state, Git/README | Hoàn thành |
-| 1 | 180 stores, floor plan, validator, preview từ cùng JSON | Revision 3 hoàn thành; chờ sinh viên duyệt |
-| 2 | Một Canvas; fit/pan/pinch/tap/Reset; test coordinate/hit-test | Chưa làm; chờ duyệt mặt bằng |
+| 1 | 180 stores, floor plan, validator, preview từ cùng JSON | Revision 3 đã được sinh viên duyệt |
+| 2 | Một Canvas; fit/pan/pinch/tap/Reset; test coordinate/hit-test | Hoàn thành; dừng để sinh viên review trước Phase 3 |
 | 3 | Shared state, sheet, favorites, search/filter/Legend, rotation | Chưa làm |
 | 4 | Botanical styling, nhãn/icon, landscape; regression | Chưa làm |
 | 5 | Audit đề, build/test, README/AI log; sinh viên làm video | Chưa làm |
@@ -24,10 +24,12 @@
 - Baseline `:app:assembleDebug --offline --console=plain` đã PASS. Dùng JBR Android Studio và cache Gradle thật; không cần sửa phiên bản Gradle/SDK. Lần đầu sandbox không truy cập được cache không phải lỗi biên dịch.
 - Python validator revision 3 PASS; 10 tests PASS, gồm giữ nguyên catalog, phát hiện gap/overlap/frontage sai và kiểm tra regular shops chữ nhật/outline vuông góc.
 - Đúng 180 stores/8 category counts, 3 base states; không overlap/outside/unallocated gap. 19.809/19.809 ô public nối entrance, mọi storefront có đoạn nối public tới grid; grid không phải chứng nhận kiến trúc.
-- Agent đã xem preview PNG và PDF/web references. Các giới hạn/nguồn được ghi đúng; sinh viên chưa duyệt revision 3. Chưa chạy UI/device hoặc test gesture/rotation.
+- Agent đã xem preview PNG và PDF/web references. Sinh viên đã duyệt revision 3 và cho phép Phase 2; giữ nguyên các JSON geometry đã duyệt.
 - Revision 3: regenerate 7 artifacts byte-identical; SVG hợp lệ đủ 180 IDs; `:app:assembleDebug --offline --console=plain` BUILD SUCCESSFUL với assets cuối.
 - Git theo Conventional Commits có scope phase. Git ownership đã xử lý bằng safe.directory cho đúng repo dưới tài khoản Admin; không mở ngoại lệ mọi thư mục.
 
-## Việc tiếp theo sau khi duyệt
+## Phase 2 và điểm dừng
 
-Phase 2 triển khai renderer từ JSON và cache Paint/Path/RectF, transform/inverse, bounded pan, focal pinch, tap chính shape và animated Reset. Kiểm tra pure coordinate math bằng unit test và gesture/rotation trên emulator/device khi có thể. Không thêm polish nặng trước khi các yêu cầu kỹ thuật chạy được.
+Đã thêm MallRepository/models, MapViewModel, Viewport/HitTester, một MallMapView và renderer cache Paint/Path/RectF/FontMetrics. Fit/pan clamp, focal pinch, tap chính shape, ba base states và selection overlay, Reset 300ms giữ selection. ViewModel giữ scene/selection/viewport khi recreate/xoay; summary native giúp kiểm tra state.
+
+Build PASS, 14 unit tests PASS, 5 Android tests PASS, lint 0 errors/5 warnings. Bằng chứng, lệnh Android và giới hạn được ghi trong [Phase 2 verification](phase-2-verification.md). Dừng sau Phase 2 để sinh viên review thao tác. Phase 3 mới thêm search/filter/favorites/Legend và expandable Bottom Sheet theo bốn ảnh draft bổ sung; không tự mở rộng phạm vi.

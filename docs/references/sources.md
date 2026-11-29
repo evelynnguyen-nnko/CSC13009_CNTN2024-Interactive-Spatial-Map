@@ -32,3 +32,16 @@ Diễn giải áp dụng: Dolphin gợi ý các tuyến chuyển hướng, cụm
 
 Ảnh dùng để tham khảo tại máy, không đóng gói ảnh thương mại vào app/repo. Không cản build nếu thiếu thư mục ref khi clone.
 `referenceIds` trong store chỉ ghi nguồn đã quan sát tên tương ứng; tên thật khác là curated example, không tuyên bố đã xác minh tenant. `nameOrigin=FICTIONAL` đánh dấu tên hư cấu. Giữ category Floréa nhất quán dù directory nguồn có thể phân nhóm khác.
+
+## Draft UI sinh viên bổ sung cho Phase 3
+
+Các ảnh đính kèm ngày 29/11/2026 nằm tại máy sinh viên trong `OneDrive/Pictures/Screenshots 1`; không phải ảnh app đã triển khai.
+
+| Screenshot | Ý nghĩa tham khảo |
+|---|---|
+| `Screenshot 2026-11-29 145356.png` | Header, search, category chips, Legend, Reset và thẻ thông tin ở đáy |
+| `Screenshot 2026-11-29 145405.png` | Legend đầy đủ; lọc làm mờ đối tượng khác; Reset chỉ đổi góc nhìn |
+| `Screenshot 2026-11-29 145432.png` | Bottom Sheet thu gọn/mở rộng, giữ phần bản đồ tương tác |
+| `Screenshot 2026-11-29 145439.png` | Canvas ↔ sheet/saved: chọn, bỏ chọn, favorite, locate/remove và giữ state khi xoay |
+
+Dùng chúng để làm rõ hành vi và vị trí UI. Grid minh họa, bốn màu category và mã MUJI A-025 trong ảnh không thay thế mặt bằng revision 3 đã duyệt, tám category và mã MUJI E-001 trong dataset. Phase 2 chỉ có summary để kiểm tra chọn; sheet/search/filter/favorites/Legend đầy đủ thuộc Phase 3.

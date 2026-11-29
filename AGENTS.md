@@ -5,7 +5,7 @@
 - The student prioritizes mobile knowledge and a working, attractive app. Keep planning short and architecture practical; avoid unrelated process, backend, routing and frameworks.
 - Native Android Java + XML + one Custom View Canvas. Never replace map objects with individual Views or a floor-plan bitmap.
 - Exactly 180 interactive stores; separate data, shared UI state and rendering. Preserve selection/favorites on rotation. Verify gestures and inverse coordinates in later phases.
-- User authorized Phase 0 and Phase 1 on 2026-11-29. Stop at the geometry-derived preview before Phase 2.
+- User approved floor-plan revision 3 and authorized Phase 2 on 2026-11-29. Implement Canvas/core interaction only; stop for review before Phase 3 functional UI.
 - Geometry should vary in size and include simple polygons; use the actual shape for both drawing and hit-testing.
 - Floor-plan revision 3 replaces the rejected polygon subdivision. Use authored orthogonal retail blocks and explicit frontage dimensions; no Voronoi/random/area-quota subdivision. Ordinary shops are rectangles; the only two L shapes are anchors around usable entrance foyers. Keep the loop legible, use connected shopping alleys, fill shared walls, and keep Garden Court compact.
 - Vietnamese communication/documentation; English application UI, code and commit messages.

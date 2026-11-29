@@ -1,3 +1,14 @@
 <resources>
-    <string name="app_name">FLOREA</string>
+    <string name="app_name">Floréa</string>
+    <string name="reset_view">Reset view</string>
+    <string name="map_loading">Loading ground floor…</string>
+    <string name="map_subtitle">GROUND FLOOR · %1$d STORES</string>
+    <string name="map_hint">Explore the gallery\nDrag to pan · Pinch to zoom · Tap a store</string>
+    <string name="map_state_key">● Open   ⊖ Closed   × Unavailable   ·   Bold outline: selected</string>
+    <string name="map_accessibility">Shopping gallery map. Drag to pan, pinch to zoom, tap a store to inspect it.</string>
+    <string name="selection_summary">%1$s · %2$s\n%3$s · %4$s</string>
+    <string name="status_open">Open</string>
+    <string name="status_closed">Closed</string>
+    <string name="status_unavailable">Unavailable</string>
+    <string name="map_load_error">Unable to load the local mall map.</string>
 </resources>
