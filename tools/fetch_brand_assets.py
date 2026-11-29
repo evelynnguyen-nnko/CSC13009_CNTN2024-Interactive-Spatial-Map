@@ -93,7 +93,7 @@ def main():
     used={e['asset'].split('/')[-1] for e in entries if e['asset']}
     for p in OUT.glob('*.png'):
         if p.name not in used:p.unlink()
-    lines=['# Nguồn logo thương hiệu — Floréa','','Ngày đối chiếu: '+sources['retrievedOn']+'. Logo nhận diện tenant mock; không thể hiện tài trợ/liên kết thương mại.',
+    lines=['# Nguồn logo thương hiệu — Onni','','Ngày đối chiếu: '+sources['retrievedOn']+'. Logo nhận diện tenant mock; không thể hiện tài trợ/liên kết thương mại.',
            '','Ảnh được lưu local trong `app/src/main/assets/brand_logos/`; manifest `data/brand_logos.json` có nguồn, SHA-256, kích thước và biến đổi cho từng file. Không tải ảnh khi chạy app.',
            '','Nguồn AEON là directory chính thức; không suy diễn giấy phép mở cho nhãn hiệu. Với Commons, giữ license/attribution được ghi trên trang file. Simple Icons là bộ sưu tập CC0; quyền nhãn hiệu vẫn thuộc chủ sở hữu. Chưa xác minh quyền cho mục đích thương mại.',
            '','SVG được rasterize giữ alpha; ảnh directory có nền trắng được bỏ matte gần-trắng nối với biên, giữ trắng nằm kín trong logo. Không vẽ lại, đổi màu logo nhiều màu hoặc tạo logo giả cho tên hư cấu. File dài nhất 256 px, thêm lề alpha; giữ tỷ lệ. Raw/reference/contact sheets ở artifacts được ignore.',

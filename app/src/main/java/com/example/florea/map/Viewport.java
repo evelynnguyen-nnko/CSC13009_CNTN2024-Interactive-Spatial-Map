@@ -5,7 +5,7 @@ public final class Viewport {
     private final double left, top, right, bottom;
     private double width, height, padding, fitScale, scale = 1, translationX, translationY;
     private boolean ready;
-    public static final double MAX_ZOOM = 8;
+    public static final double MAX_ZOOM = 12;
 
     public Viewport(double left, double top, double right, double bottom) {
         if (right <= left || bottom <= top) throw new IllegalArgumentException("Invalid map bounds");

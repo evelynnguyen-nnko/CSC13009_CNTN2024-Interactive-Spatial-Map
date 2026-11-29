@@ -52,7 +52,7 @@ def render():
         coords=" ".join(f"{x},{y}" for x,y in vertices(shape))
         svg.append(f'<polygon points="{coords}" fill="{fill}" stroke="{stroke}" stroke-width="{width}" {extra}/>')
 
-    text(90,88,"Floréa",70,'class="brand"',"start")
+    text(90,88,"Onni",70,'class="brand"',"start")
     text(94,126,"S H O P P I N G   G A L L E R Y",17,anchor="start")
     text(3090,80,"GROUND FLOOR  /  180 STORES",22,anchor="end")
     text(3090,116,"Loop promenade · Botanical court · Six neighbourhoods",18,anchor="end")
@@ -117,7 +117,7 @@ def render():
     text(107,1610,"Open",18,anchor="start")
     text(220,1610,"Closed",18,anchor="start")
     text(344,1610,"Unavailable   |   IN Entrance · WC Restroom · i Information · ATM · R Rest area",18,anchor="start")
-    text(90,1650,"Katy Mills layout adaptation · Floréa tenants and styling · All hours and states are mock data.",17,anchor="start")
+    text(90,1650,"Katy Mills layout adaptation · Onni tenants and styling · All hours and states are mock data.",17,anchor="start")
     text(90,1690,"FUNCTIONAL CLUSTER REVIEW  /  Existing Katy Mills footprints and geographic zones unchanged.",16,anchor="start")
     svg.append('</svg>')
     (DOCS/"floor-plan-preview.svg").write_text("\n".join(svg)+"\n",encoding="utf-8")
@@ -126,14 +126,14 @@ def render():
         rows.append('<tr>'+''.join(f'<td>{html.escape(str(value))}</td>' for value in
                                   (s["id"],s["name"],s["category"].replace("_"," "),s["zoneId"],s["status"],s["kind"],s["shapeStyle"]))+'</tr>')
     page='''<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Floréa · Floor plan review</title><style>
+<title>Onni · Floor plan review</title><style>
 body{margin:0;background:#F5F1E6;color:#294536;font:15px Arial,sans-serif}main{max-width:1500px;margin:auto;padding:32px}
 h1{font:48px Georgia,serif;margin:0 0 8px}p{line-height:1.5}a{color:inherit}section{background:#fffcf5;border:1px solid #c9cebe;padding:20px;margin:24px 0}
 img{display:block;width:100%;height:auto}table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;padding:10px;border-bottom:1px solid #ddd}
 thead{background:#dce3d2}input{padding:12px;width:min(90%,450px);border:1px solid #8b9d7c;background:#fffdf8;font:inherit}.scroll{overflow:auto}
-</style><main><h1>Floréa</h1><p>Functional clusters · 180 stores · One floor · 5 fixed anchors · Unchanged Katy Mills footprints</p>
+</style><main><h1>Onni</h1><p>Functional clusters · 180 stores · One floor · 5 fixed anchors · Unchanged Katy Mills footprints</p>
 <p>This is a review artifact generated from Android JSON assets, not the submitted app. <a href="floor-plan-preview.svg">Open full SVG to zoom into labels</a>.</p>
-<section><img src="floor-plan-preview.svg" alt="Floréa floor plan with category colors, unit labels, walkways and gardens"></section>
+<section><img src="floor-plan-preview.svg" alt="Onni floor plan with category colors, unit labels, walkways and gardens"></section>
 <h2>Store directory</h2><p>All unit IDs and full names. Search this table to review a tenant, category, zone or shape.</p>
 <input id="query" placeholder="Search ID, name, category, zone…" aria-label="Search store directory"><p id="count">180 stores</p>
 <div class="scroll"><table><thead><tr><th>ID</th><th>Name</th><th>Category</th><th>Zone</th><th>State</th><th>Kind</th><th>Shape</th></tr></thead><tbody>'''+"\n".join(rows)+'''</tbody></table></div>
@@ -159,7 +159,7 @@ def render_png(layout,stores,zones,facilities,colors):
     def poly(shape,fill,stroke="#7A8575",width=2):
         points=[(x+90,y+170) for x,y in vertices(shape)]
         draw.polygon(points,fill=fill,outline=stroke,width=width)
-    text(90,80,"Floréa",70,True,"lm")
+    text(90,80,"Onni",70,True,"lm")
     text(94,122,"S H O P P I N G   G A L L E R Y",17,anchor="lm")
     text(3090,80,"GROUND FLOOR  /  180 STORES",22,anchor="rm")
     text(3090,116,"Loop promenade · Botanical court · Six neighbourhoods",18,anchor="rm")
@@ -229,7 +229,7 @@ def render_png(layout,stores,zones,facilities,colors):
     text(107,1610,"Open",18,anchor="lm")
     text(220,1610,"Closed",18,anchor="lm")
     text(344,1610,"Unavailable   |   IN Entrance · WC Restroom · i Information · ATM · R Rest area",18,anchor="lm")
-    text(90,1650,"Katy Mills layout adaptation · Floréa tenants and styling · All hours and states are mock data.",17,anchor="lm")
+    text(90,1650,"Katy Mills layout adaptation · Onni tenants and styling · All hours and states are mock data.",17,anchor="lm")
     text(90,1690,"FUNCTIONAL CLUSTER REVIEW  /  Existing Katy Mills footprints and geographic zones unchanged.",16,anchor="lm")
     image.save(DOCS/"floor-plan-preview.png",optimize=True)
 

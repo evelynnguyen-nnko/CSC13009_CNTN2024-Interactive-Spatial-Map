@@ -1,6 +1,5 @@
 <resources>
-    <string name="app_name">Floréa</string>
-    <string name="brand_descriptor">SHOPPING GALLERY</string>
+    <string name="app_name">Onni</string>
     <string name="reset_view">Reset view</string>
     <string name="map_loading">Loading ground floor…</string>
     <string name="map_subtitle">GROUND FLOOR · %1$d STORES</string>
@@ -9,7 +8,7 @@
     <string name="status_closed">Closed</string>
     <string name="status_unavailable">Unavailable</string>
     <string name="map_load_error">Unable to load the local mall map.</string>
-    <string name="search_hint">Search stores or unit ID</string>
+    <string name="search_hint">Search stores</string>
     <string name="clear_search">Clear search</string>
     <string name="clear_filters">Clear</string>
     <string name="legend">Legend</string>
@@ -26,7 +25,7 @@
     <string name="close_panel">Close panel</string>
     <string name="explore_title">Explore the gallery</string>
     <string name="explore_subtitle">Tap a store · Swipe up for more</string>
-    <string name="explore_body">Find your next favorite place among 180 stores. Drag to pan, pinch to zoom, or search by name and unit ID.</string>
+    <string name="explore_body">Find your next favorite place among 180 stores. Drag to pan, pinch to zoom, or search by store name.</string>
     <string name="result_count">Stores: %1$d / %2$d</string>
     <plurals name="result_title">
         <item quantity="one">%1$d store found</item>
@@ -34,7 +33,7 @@
     </plurals>
     <string name="result_hint">Swipe up to browse results</string>
     <string name="no_results">No stores found</string>
-    <string name="no_results_body">Try another name or unit ID, or clear your filters to explore all stores.</string>
+    <string name="no_results_body">Try another name, or clear your filters to explore all stores.</string>
     <string name="clear_all_filters">Clear all filters</string>
     <string name="saved_empty_title">Your favorite places will appear here</string>
     <string name="saved_empty_body">Explore the mall and save the stores you love.</string>
@@ -42,8 +41,8 @@
     <string name="locate_store">Locate %1$s on map</string>
     <string name="locate_on_map">Locate on map</string>
     <string name="filters_cleared_for_locate">Filters cleared to show this saved store.</string>
-    <string name="row_meta">%1$s · %2$s · %3$s</string>
-    <string name="detail_meta">%1$s · %2$s\nGround floor · Zone %3$s · %4$s</string>
+    <string name="row_meta">%1$s · %2$s</string>
+    <string name="detail_meta">%1$s\nGround floor · Zone %2$s · %3$s</string>
     <string name="opening_hours">Opening hours · %1$s</string>
     <string name="mock_notice">Store information and operating status are illustrative.</string>
     <string name="category_all">All</string>
@@ -55,16 +54,17 @@
     <string name="category_technology">Tech</string>
     <string name="category_entertainment">Entertainment</string>
     <string name="category_services">Services</string>
-    <string name="legend_open">● Open</string>
-    <string name="legend_closed">⊖ Closed</string>
-    <string name="legend_unavailable">× Unavailable</string>
-    <string name="legend_selected">Dark outline · Selected</string>
-    <string name="legend_saved">Heart · Saved</string>
-    <string name="legend_filtered">Faded · Outside filter</string>
-    <string name="legend_hover">Gold outline · Pointer hover</string>
+    <string name="legend_small_store">Small store (zoom in for its icon)</string>
+    <string name="legend_open">Open</string>
+    <string name="legend_closed">Closed</string>
+    <string name="legend_unavailable">Unavailable</string>
+    <string name="legend_selected">Selected</string>
+    <string name="legend_saved">Saved</string>
+    <string name="legend_filtered">Outside filter</string>
+    <string name="legend_hover">Pointer hover</string>
     <string name="facility_entrance">Entrance</string>
     <string name="facility_restroom">Restroom</string>
     <string name="facility_atm">ATM</string>
     <string name="facility_information">Information</string>
-    <string name="legend_facilities">Zoom in for facility icons and store labels.\nGreen court: garden · Blue circle: fountain\nGreen dots: trees · Small tables: dining seats\nA–F: geographic zones</string>
+    <string name="legend_facilities">Round icons show a store\'s category; zoom in for brand logos and names. Facility icons appear as you zoom.\nGreen court: garden · Blue circle: fountain\nGreen dots: trees · Small tables: dining seats\nA–F: geographic zones</string>
 </resources>

@@ -27,3 +27,17 @@ local.properties
 /docs/floor-plan-review.html
 /docs/testing/*.png
 *.pdf
+
+# Local notes, brainstorming, styling and verification logs (kept on disk, not submitted)
+/docs/testing/
+/docs/data-validation.md
+/docs/floor-plan-review-notes.md
+/docs/phase-*-verification.md
+/docs/final-audit.md
+/docs/testing-checklist.md
+/docs/implementation-plan.md
+/docs/design-system.md
+/docs/product-specification.md
+/docs/project-brief.md
+/handoff.md
+/docs/De_thi_giua_ky_CNTN2024.md

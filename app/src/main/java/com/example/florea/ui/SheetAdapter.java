@@ -70,7 +70,7 @@ public final class SheetAdapter extends RecyclerView.Adapter<SheetAdapter.Holder
             bindLogo(holder.itemView.findViewById(R.id.detail_logo), store);
             holder.text(R.id.detail_name, store.name);
             holder.text(R.id.detail_meta, context.getString(R.string.detail_meta,
-                    data.categories.get(store.categoryId).name, store.id, store.zoneId, statusText(context, store)));
+                    data.categories.get(store.categoryId).name, store.zoneId, statusText(context, store)));
             holder.text(R.id.detail_hours, context.getString(R.string.opening_hours, store.openingHours));
             holder.text(R.id.detail_description, store.description);
             holder.itemView.findViewById(R.id.detail_locate).setOnClickListener(v -> actions.locate(store.id));
@@ -78,7 +78,7 @@ public final class SheetAdapter extends RecyclerView.Adapter<SheetAdapter.Holder
             Store store = rows.get(position);
             holder.itemView.setTag(store.id);
             holder.text(R.id.row_name, store.name);
-            holder.text(R.id.row_meta, context.getString(R.string.row_meta, store.id,
+            holder.text(R.id.row_meta, context.getString(R.string.row_meta,
                     data.categories.get(store.categoryId).name, statusText(context, store)));
             bindLogo(holder.itemView.findViewById(R.id.row_logo), store);
             holder.itemView.setOnClickListener(v -> actions.locate(store.id));

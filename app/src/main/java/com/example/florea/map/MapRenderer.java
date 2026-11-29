@@ -12,6 +12,7 @@ import android.util.TypedValue;
 import com.example.florea.R;
 import com.example.florea.data.BrandAssets;
 import com.example.florea.ui.Typography;
+import com.example.florea.ui.CategoryBadges;
 import com.example.florea.ui.FacilityIcons;
 import com.example.florea.model.MallData;
 import com.example.florea.model.MapShape;
@@ -37,6 +38,7 @@ final class MapRenderer {
     private final Paint bitmapPaint = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
     private final Typography fonts;
     private final FacilityIcons facilityIcons;
+    private final CategoryBadges badges;
     private final int gold;
     private final RectF[] occupied = new RectF[256];
     private int occupiedCount;
@@ -52,6 +54,7 @@ final class MapRenderer {
         this.data = data;
         fonts = new Typography(context);
         facilityIcons = new FacilityIcons(context);
+        badges = new CategoryBadges(context);
         gold = context.getColor(R.color.muted_gold);
         for (int i = 0; i < occupied.length; i++) occupied[i] = new RectF();
         density = context.getResources().getDisplayMetrics().density;
@@ -144,7 +147,7 @@ final class MapRenderer {
             boolean included = matching == null || matching.contains(cached.store.id);
             if (included) {
                 drawStoreLabel(canvas, cached, scale, relativeZoom);
-                if (cached.store.labelRadius * scale >= dp(3)) drawStatus(canvas, cached.store, scale, cached.logoDrawn);
+                if (cached.store.labelRadius * scale >= dp(3)) drawStatus(canvas, cached, scale);
             }
             if (favorites.contains(cached.store.id)) drawFavorite(canvas, cached.store, scale, included ? 255 : 70);
         }
@@ -158,74 +161,92 @@ final class MapRenderer {
         float x = (float) store.labelX, y = (float) store.labelY;
         float radiusPixels = (float) store.labelRadius * scale;
         int saved = canvas.save();
-        // Rectangular clip only: labels are already fitted inside the inscribed circle, and
+        // Rectangular clip only: marks are already fitted inside the inscribed circle, and
         // complex clipPath + text triggers a native GPU renderer crash on API 35 emulators.
         MapShape bounds = store.geometry;
         canvas.clipRect((float) bounds.left, (float) bounds.top, (float) bounds.right, (float) bounds.bottom);
         text.setColor(forest);
-        cached.logoDrawn = false;
+        cached.level = LabelPolicy.Level.NONE; cached.badgeRadius = 0;
         double logoScale = cached.logo == null ? 0 : LabelPolicy.logoScale(radiusPixels,
                 cached.logo.getWidth(), cached.logo.getHeight(), store.isAnchor(), relativeZoom, density);
         if (logoScale > 0) {
-            cached.logoDrawn = true;
+            // Logo is the only label: no name and no unit code next to it.
+            cached.level = LabelPolicy.Level.LOGO;
             float halfW = (float) (cached.logo.getWidth() * logoScale / scale / 2);
             float halfH = (float) (cached.logo.getHeight() * logoScale / scale / 2);
             scratch.set(x - halfW, y - halfH, x + halfW, y + halfH);
             canvas.drawBitmap(cached.logo, null, scratch, bitmapPaint);
             remember(scratch);
-            if (radiusPixels > dp(32)) {
-                float offset = halfH + nameText * .9f / scale;
-                float available = (float) Math.sqrt(Math.max(0, store.labelRadius * store.labelRadius * .81 - offset * offset)) * 2;
-                float size = Math.min(nameText / scale, available / Math.max(1, cached.fullNameWidth));
-                if (size * scale >= nameText * .8f) {
-                    text.setTypeface(fonts.semibold); text.setTextSize(size);
-                    centredText(canvas, store.name, x, y + offset);
-                }
-                if (radiusPixels > dp(48)) {
-                    text.setTypeface(fonts.regular); text.setTextSize(idText / scale);
-                    centredText(canvas, store.id, x, y + offset + idText * 1.3f / scale);
-                }
-            }
         } else if (store.isAnchor()) {
             text.setTypeface(fonts.semibold); text.setTextSize(1);
             float unitWidth = text.measureText(store.name);
             float maxWidth = (float) (store.geometry.right - store.geometry.left) - 16;
             text.setTextSize(Math.min(anchorText / scale, maxWidth / unitWidth));
             centredText(canvas, store.name, x, y);
-            if (radiusPixels > nameText * 3) {
-                text.setTextSize(idText / scale); text.setTypeface(fonts.regular);
-                centredText(canvas, store.id, x, y + nameText * 1.7f / scale);
-            }
-        } else if (radiusPixels >= nameText * 2.2f) {
+        } else if (cached.logo == null && radiusPixels >= nameText * 2.2f) {
+            // No artwork for this brand: its name is the only way to identify it once there is room.
             float fontSize = Math.min(nameText / scale, (float) store.labelRadius * 1.65f / Math.max(1, cached.lineWidth));
             text.setTypeface(fonts.regular); text.setTextSize(fontSize);
-            float line = fontSize * 1.25f;
             if (fontSize * scale >= nameText * .8f) {
-                if (cached.secondLine.isEmpty()) centredText(canvas, cached.firstLine, x, y - line / 2);
+                float line = fontSize * 1.25f;
+                if (cached.secondLine.isEmpty()) centredText(canvas, cached.firstLine, x, y);
                 else {
-                    centredText(canvas, cached.firstLine, x, y - line);
-                    centredText(canvas, cached.secondLine, x, y);
+                    centredText(canvas, cached.firstLine, x, y - line / 2);
+                    centredText(canvas, cached.secondLine, x, y + line / 2);
                 }
-                text.setTextSize(idText / scale);
-                centredText(canvas, store.id, x, y + line * 1.2f);
-            } else {
-                text.setTextSize(idText / scale); centredText(canvas, store.id, x, y);
-            }
-        } else if (Math.min(store.geometry.right - store.geometry.left,
-                store.geometry.bottom - store.geometry.top) * scale >= dp(28)) {
-            text.setTypeface(fonts.regular); text.setTextSize(idText / scale);
-            if (text.measureText(store.id) <= store.labelRadius * 1.8f) centredText(canvas, store.id, x, y);
-        }
+            } else drawCategoryMark(canvas, cached, x, y, radiusPixels, scale);
+        } else drawCategoryMark(canvas, cached, x, y, radiusPixels, scale);
         canvas.restoreToCount(saved);
     }
 
-    private void drawStatus(Canvas canvas, Store store, float scale, boolean logoDrawn) {
+    /** Round category badge when there is room for an icon, a plain dot when smaller (like map apps). */
+    private void drawCategoryMark(Canvas canvas, DrawStore cached, float x, float y, float radiusPixels, float scale) {
+        Store store = cached.store;
+        LabelPolicy.Level level = LabelPolicy.level(0, radiusPixels, density);
+        int color = badges.color(store.categoryId);
+        if (level == LabelPolicy.Level.BADGE) {
+            float radius = (float) (LabelPolicy.badgeDiameter(radiusPixels, density) / 2 / scale);
+            cached.level = level; cached.badgeRadius = radius;
+            fill.setColor(color); fill.setAlpha(store.status == Store.Status.OPEN ? 255 : 170);
+            canvas.drawCircle(x, y, radius, fill); fill.setAlpha(255);
+            stroke.setColor(paper); stroke.setStrokeWidth(dp(1.5f) / scale);
+            canvas.drawCircle(x, y, radius, stroke);
+            Bitmap icon = badges.icon(store.categoryId);
+            if (icon != null) {
+                float half = radius * .62f;
+                scratch.set(x - half, y - half, x + half, y + half);
+                canvas.drawBitmap(icon, null, scratch, bitmapPaint);
+            }
+            scratch.set(x - radius, y - radius, x + radius, y + radius);
+            remember(scratch);
+        } else if (level == LabelPolicy.Level.DOT) {
+            float radius = Math.min(dp(3.2f), radiusPixels * .55f) / scale;
+            cached.level = level;
+            if (store.status == Store.Status.CLOSED) {
+                fill.setColor(paper); canvas.drawCircle(x, y, radius, fill);
+                stroke.setColor(color); stroke.setStrokeWidth(dp(1.4f) / scale); canvas.drawCircle(x, y, radius, stroke);
+            } else {
+                fill.setColor(color); fill.setAlpha(store.status == Store.Status.OPEN ? 255 : 120);
+                canvas.drawCircle(x, y, radius, fill); fill.setAlpha(255);
+                stroke.setColor(paper); stroke.setStrokeWidth(dp(1) / scale); canvas.drawCircle(x, y, radius, stroke);
+            }
+        }
+    }
+
+    private void drawStatus(Canvas canvas, DrawStore cached, float scale) {
+        Store store = cached.store;
+        if (cached.level == LabelPolicy.Level.DOT) return; // the dot itself already encodes the state
         float size = (float) Math.min(dp(3) / scale, store.labelRadius * .16);
         float x = (float) store.statusX, y = (float) store.statusY;
-        if (logoDrawn) {
+        if (cached.level == LabelPolicy.Level.LOGO) {
             size = (float) Math.min(dp(3) / scale, store.labelRadius * .06);
             x = (float) (store.labelX + store.labelRadius * .65);
             y = (float) (store.labelY - store.labelRadius * .65);
+        } else if (cached.level == LabelPolicy.Level.BADGE) {
+            size = dp(2.6f) / scale;
+            x = (float) (store.labelX + cached.badgeRadius * .85f);
+            y = (float) (store.labelY - cached.badgeRadius * .85f);
+            fill.setColor(paper); fill.setAlpha(255); canvas.drawCircle(x, y, size * 1.5f, fill);
         }
         fill.setAlpha(255); fill.setColor(forest);
         stroke.setColor(forest); stroke.setStrokeWidth(dp(1) / scale);
@@ -365,8 +386,8 @@ final class MapRenderer {
         final Path path;
         final int color;
         final Bitmap logo;
-        boolean logoDrawn;
-        float fullNameWidth, lineWidth;
+        LabelPolicy.Level level = LabelPolicy.Level.NONE;
+        float badgeRadius, fullNameWidth, lineWidth;
         final String firstLine, secondLine;
         DrawStore(Store store, Path path, int color, Bitmap logo) {
             this.store = store; this.path = path; this.color = color;

@@ -1,4 +1,4 @@
-"""Revision 4: imported Katy Mills footprints; Florea styling stays unchanged.
+"""Revision 4: imported Katy Mills footprints; Onni styling stays unchanged.
 
 Only geometry is imported. Neither the PDF nor its typography/colors are app assets.
 """
@@ -54,7 +54,20 @@ def build_geometry():
     garden=min(candidates,key=lambda item:item[0])[1]
     return floor,public.difference(garden),garden,blocks,lots
 
-def directory_details(public,garden):
+def against_wall(public,lots,p,max_gap=4):
+    """Facilities sit beside a retail lot wall instead of floating mid-corridor."""
+    if not lots:return p
+    pt=Point(p);lot=min(lots,key=lambda l:l["polygon"].distance(pt))["polygon"]
+    if lot.distance(pt)<=max_gap:return p
+    q=nearest_points(lot,pt)[0]
+    dx,dy=p[0]-q.x,p[1]-q.y;n=(dx*dx+dy*dy)**.5
+    if n<1e-9:return p
+    for offset in (7,5,3,1.5):
+        c=Point(q.x+dx/n*offset,q.y+dy/n*offset)
+        if public.buffer(-.5).covers(c) and not lot.covers(c):return [c.x,c.y]
+    return p
+
+def directory_details(public,garden,lots=None):
     def on_public(x,y,clearance=0):
         desired=Point(point(x,y));space=public.buffer(-clearance) if clearance else public
         if space.is_empty:space=public
@@ -74,7 +87,7 @@ def directory_details(public,garden):
                          ('WC-E','RESTROOM',1930,644),('WC-NE','RESTROOM',2390,580),
                          ('INFO','INFORMATION',1263,606),('ATM-W','ATM',934,650),
                          ('ATM-C','ATM',1410,510),('ATM-E','ATM',1995,718)]:
-        facilities.append(dict(id=label,type=t,name=label.replace('-',' '),position=on_public(x,y,1)))
+        facilities.append(dict(id=label,type=t,name=label.replace('-',' '),position=against_wall(public,lots,on_public(x,y,1))))
     decorations=[dict(type='FOUNTAIN',position=[garden.centroid.x,garden.centroid.y],radius=7),
                  dict(type='TREE',position=[garden.bounds[0]+7,garden.bounds[3]-7],radius=4),
                  dict(type='TREE',position=[garden.bounds[2]-7,garden.bounds[1]+7],radius=4)]

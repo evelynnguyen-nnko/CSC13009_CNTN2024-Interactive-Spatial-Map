@@ -113,5 +113,53 @@
     "sha256": "aefb59e01026b0e6ac509395b77cb5add05c6b6b4cdea36e6c54c8f6b5745663",
     "gitBlobSha": "5465df57680520c91f412c736b6b22a832d955bc",
     "transformation": "Lucide Lab SVG to matching VectorDrawable, stroke 1.8; no escalator placed on the single-level map"
+  },
+  {
+    "file": "app\\src\\main\\res\\drawable\\ic_cat_fashion.xml",
+    "url": "https://raw.githubusercontent.com/lucide-icons/lucide/44bfe3f3ba0ec3667e1d282aa639e9f1c9bfb975/icons/shirt.svg",
+    "sha256": "6e7df3e5ab01881bce6e00eebd449c950fd8535de656c7b720e6cba6b5a70602",
+    "transformation": "SVG elements to Android VectorDrawable; stroke 1.8, ivory tint for category badge"
+  },
+  {
+    "file": "app\\src\\main\\res\\drawable\\ic_cat_food.xml",
+    "url": "https://raw.githubusercontent.com/lucide-icons/lucide/44bfe3f3ba0ec3667e1d282aa639e9f1c9bfb975/icons/utensils.svg",
+    "sha256": "9b5eb803bc342b8503b6a154ff63a0f754ba52a13fa24c2e270d2ab89c70f76a",
+    "transformation": "SVG elements to Android VectorDrawable; stroke 1.8, ivory tint for category badge"
+  },
+  {
+    "file": "app\\src\\main\\res\\drawable\\ic_cat_beauty.xml",
+    "url": "https://raw.githubusercontent.com/lucide-icons/lucide/44bfe3f3ba0ec3667e1d282aa639e9f1c9bfb975/icons/sparkles.svg",
+    "sha256": "f5499f33f09d7158151e9bd2ec0faf79ff8fb57292f84fdd7286d96d0f0424d8",
+    "transformation": "SVG elements to Android VectorDrawable; stroke 1.8, ivory tint for category badge"
+  },
+  {
+    "file": "app\\src\\main\\res\\drawable\\ic_cat_jewelry.xml",
+    "url": "https://raw.githubusercontent.com/lucide-icons/lucide/44bfe3f3ba0ec3667e1d282aa639e9f1c9bfb975/icons/gem.svg",
+    "sha256": "377618223555b2847b553a81f6974c76b7ce14d1207bcc0e98baa27a6a36d40e",
+    "transformation": "SVG elements to Android VectorDrawable; stroke 1.8, ivory tint for category badge"
+  },
+  {
+    "file": "app\\src\\main\\res\\drawable\\ic_cat_home.xml",
+    "url": "https://raw.githubusercontent.com/lucide-icons/lucide/44bfe3f3ba0ec3667e1d282aa639e9f1c9bfb975/icons/sofa.svg",
+    "sha256": "f55280bc2720c537adbb3d9758ed9adbbf683cf0bd45239b329e9ccf1c1bf7d6",
+    "transformation": "SVG elements to Android VectorDrawable; stroke 1.8, ivory tint for category badge"
+  },
+  {
+    "file": "app\\src\\main\\res\\drawable\\ic_cat_tech.xml",
+    "url": "https://raw.githubusercontent.com/lucide-icons/lucide/44bfe3f3ba0ec3667e1d282aa639e9f1c9bfb975/icons/smartphone.svg",
+    "sha256": "402b7d0597760b37b84b969f2758a0c687b5da9886faac71ea49f881acd622ed",
+    "transformation": "SVG elements to Android VectorDrawable; stroke 1.8, ivory tint for category badge"
+  },
+  {
+    "file": "app\\src\\main\\res\\drawable\\ic_cat_entertainment.xml",
+    "url": "https://raw.githubusercontent.com/lucide-icons/lucide/44bfe3f3ba0ec3667e1d282aa639e9f1c9bfb975/icons/clapperboard.svg",
+    "sha256": "e4d78946cda7812f13c431c68b6d4d0077a92217c7f468667a203f237e247d7e",
+    "transformation": "SVG elements to Android VectorDrawable; stroke 1.8, ivory tint for category badge"
+  },
+  {
+    "file": "app\\src\\main\\res\\drawable\\ic_cat_services.xml",
+    "url": "https://raw.githubusercontent.com/lucide-icons/lucide/44bfe3f3ba0ec3667e1d282aa639e9f1c9bfb975/icons/concierge-bell.svg",
+    "sha256": "05c69eede907edf363f65ff68932d8f49c875723dbf7a225d649aafd82a9798b",
+    "transformation": "SVG elements to Android VectorDrawable; stroke 1.8, ivory tint for category badge"
   }
 ]

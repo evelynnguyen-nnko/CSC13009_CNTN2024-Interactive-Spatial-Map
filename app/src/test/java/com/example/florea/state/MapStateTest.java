@@ -29,7 +29,7 @@ public class MapStateTest {
         MapState state = new MapState(data());
         state.setQuery("  phuc long  ");
         assertEquals("F-001", state.snapshot().results.get(0).id);
-        state.setQuery("e-001"); assertEquals("MUJI", state.snapshot().results.get(0).name);
+        state.setQuery("e-001"); assertTrue("Unit codes are no longer shown or searchable", state.snapshot().results.isEmpty());
         state.setQuery("mUjI"); assertEquals(1, state.snapshot().results.size());
     }
 

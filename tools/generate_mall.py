@@ -51,7 +51,7 @@ def generate():
     catalog=json.loads((ROOT/"tools/tenant_catalog.json").read_text(encoding="utf-8"))["stores"]
     assigned=assign_tenants(lots,catalog)
 
-    zones,facilities,decorations=directory_details(public,garden)
+    zones,facilities,decorations=directory_details(public,garden,lots)
     from mall_geometry import vertices
     furniture=[Polygon(vertices(d['geometry'])) for d in decorations if 'geometry' in d]
     public=public.difference(unary_union(furniture)).simplify(0,preserve_topology=True)
@@ -81,7 +81,7 @@ def generate():
             tenant["statusPoint"]=[cx,polygon.bounds[1]+6]
         stores.append(tenant)
     stores.sort(key=lambda s:s["id"])
-    layout=dict(schemaVersion=1,layoutRevision=4,layoutSource=dict(name=SOURCE["source"],sha256=SOURCE["sha256"],geometryOnly=True),floorId="G",name="Floréa — Shopping Gallery",
+    layout=dict(schemaVersion=1,layoutRevision=4,layoutSource=dict(name=SOURCE["source"],sha256=SOURCE["sha256"],geometryOnly=True),floorId="G",name="Onni",
                 disclaimer="Fictional mall. All locations, hours and operating states are mock data.",
                 worldBounds=rectangle(0,0,3000,1280),outline=shape(floor),
                 categories=[dict(id=i,name=n,expectedCount=c,color=color) for i,n,c,color in CATEGORIES],

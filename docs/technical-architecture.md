@@ -1,59 +1,66 @@
-# Kiến trúc và quyết định mobile
+# Kiến trúc kỹ thuật
 
-Giữ project native hiện tại, một MainActivity; không thêm framework hoặc nhiều module.
+Ứng dụng native Android (Java + XML), một `MainActivity`, một Custom View vẽ toàn bộ bản đồ bằng Canvas. Không backend, không routing.
 
-| Phần | Trách nhiệm |
-|---|---|
-| model/data | Đọc JSON assets một lần; store/category/zone/facility và geometry read-only |
-| state | MapState xử lý actions và snapshot immutable; MapViewModel giữ scene, selection/favorites/filter/sheet và numeric Viewport qua rotation |
-| map | Một MallMapView; cache Paint/Path/RectF và nhãn; viewport/gesture/hit-test tách helper khi cần |
-| ui | MainActivity + XML, BottomSheetBehavior và RecyclerView SheetAdapter; LegendDialog mở theo yêu cầu |
+## Phân lớp
 
-## Schema v1
+| Lớp | Thành phần | Trách nhiệm |
+|---|---|---|
+| Dữ liệu | `data/MallRepository`, `data/BrandAssets`, `model/*` | Đọc JSON và logo từ `assets/` một lần trên executor nền; model bất biến (`Store`, `MapShape`, `MallData`) |
+| Trạng thái | `state/MapState`, `state/MapViewModel` | Selection, favorites, filter, chế độ Bottom Sheet; xuất snapshot bất biến qua LiveData; sống qua xoay màn hình |
+| Vẽ và tương tác | `map/MallMapView`, `map/MapRenderer`, `map/Viewport`, `map/HitTester`, `map/LabelPolicy` | Canvas, gesture, phép chuyển tọa độ, hit-testing, quy tắc nhãn theo zoom |
+| Giao diện | `MainActivity`, `ui/SheetAdapter`, `ui/LegendDialog`, `ui/WordmarkView`, XML `layout`/`layout-land` | Header, tìm kiếm, chip ngành hàng, Bottom Sheet, Legend |
 
-`mall_layout.json`: version, floorId, worldBounds, outline polygon, walkways, garden/decorations, category styles và disclaimer.
-`stores.json`: version, stores[] gồm id/name/category/zoneId/floorId/status/openingHours/description/kind/geometry/frontage/labelPoint/nameOrigin/referenceIds.
-`zones.json`: ID/tên/labelPoint; zone là vị trí, không phải category.
-`facilities.json`: ID/type/name/position; entrance thêm accessPoint trên mạng corridor.
+`Viewport`, `HitTester` và `LabelPolicy` là Java thuần, không phụ thuộc Android nên kiểm thử được bằng unit test JVM.
 
-Geometry rectangle có x/y/width/height; polygon có vertices [[x,y],...], không lặp điểm cuối. Chỉ một geometry gốc; bounds được suy ra. Đơn vị world trừu tượng, gốc trên trái, X sang phải/Y xuống dưới. Frontage có segment hai điểm trên biên và accessPoint ngay ngoài cửa trong walkway. Kiosk nằm trên corridor nhưng không chắn phần đường còn lại.
+## Dữ liệu
 
-Revision 4: world 3000×1280; 40 rectangle và 140 polygon từ mẫu Katy Mills, tối đa 31 đỉnh ở anchor. Hit-test bounds cho rectangle, point-on-segment + ray casting cho polygon, không dùng bounding box thay shape lõm/chéo. `labelPoint/labelRadius/statusPoint` tính offline. Giữ 180 ID/tên/category/status; zoneId là vị trí mới, không suy ra từ tiền tố ID. Category palette và toàn bộ font/cỡ chữ/resources UI giữ nguyên.
+Bốn tệp JSON trong `app/src/main/assets/data/`:
 
-`tools/tenant_catalog.json` là tenant input; `tools/katy_geometry.json` giữ footprint và source ID đã trích từ PDF, không giữ ảnh/logo/font/màu PDF. `tools/import_katy.py` là công cụ import một lần (cần PyMuPDF); build/generate thường ngày không cần PDF hoặc PyMuPDF. `tools/floor_plan.py` chuyển source tọa độ sang world, gắn anchor/court/facilities. Ba cặp gian liền kề được ghép và một quầy nguồn dùng làm information service để có đúng 180 retail units. Android không chạy GIS; 982 public subpaths được cache thành một Path.
+- `mall_layout.json`: kích thước thế giới (3000×1280), đường viền, hành lang, Garden Court, danh mục và màu.
+- `stores.json`: 180 gian hàng (id, tên, ngành hàng, khu, trạng thái, giờ mở cửa, mô tả, hình học, điểm đặt nhãn, điểm trạng thái).
+- `zones.json`: sáu khu A–F.
+- `facilities.json`: lối vào, nhà vệ sinh, ATM, quầy thông tin.
 
-## Tọa độ và gesture (Phase 2)
+Hình học là `rectangle` (x, y, width, height) hoặc `polygon` (danh sách đỉnh). Chỉ có một nguồn hình học cho cả vẽ lẫn hit-testing. Điểm đặt nhãn, bán kính nhãn và điểm trạng thái được tính sẵn bằng công cụ Python ngoài ứng dụng (`tools/`). Logo thương hiệu là PNG trong `assets/brand_logos/`, tra qua `data/brand_logos.json`; gian không có logo dùng tên thương hiệu thay thế.
 
-`screen = world * scale + translation`; `world = (screen - translation) / scale`, dùng tọa độ local của MapView.
-Fit có padding 16dp trên **vùng map nhìn được**, minScale = fit, maxScale = fit * 8 (điều chỉnh nếu kiểm tra nhãn cần). Axis nhỏ hơn viewport thì căn giữa; axis lớn thì clamp translation để mép map không vượt mép viewport vào trong. Không kéo bản đồ mất khỏi màn hình.
-Pinch lưu world dưới focal cũ rồi đặt nó dưới focal mới ở scale mới, sau đó clamp. Dùng touchSlop và theo dõi multi-touch để không phát sinh tap sau drag/pinch.
+## Chuyển đổi tọa độ
 
-Sau review pinch-out: ScaleGestureDetector nhận diện bắt đầu pinch và tính span/focus. Khi đã nhận diện, MallMapView dùng tỷ lệ hai span liên tiếp để tiếp tục zoom trong cùng cử chỉ, kể cả khi span xuống dưới minimum span của detector. Kết thúc/rebase khi nhấc, thêm ngón hoặc cancel; không chặn phần cuối khiến người dùng mắc ở trên fit. Đây vẫn dùng phép focal zoom/clamp của Viewport, không ép tỷ lệ nhảy về 1×.
-Rectangle kiểm tra bounds, polygon kiểm tra point-on-segment + ray casting chính shape. Biên chung chọn theo ID tăng dần; không thêm tolerance khiến chọn nhầm gian bên cạnh. Paint border không làm thay đổi footprint.
-Reset và Locate dùng ValueAnimator 300ms, hủy khi gesture mới bắt đầu, resize hoặc View detach. Locate đưa label point vào tâm vùng MapView đang nhìn thấy, chọn scale theo bounds rồi clamp trong 1,5–8 lần fit. Reset chỉ đổi camera và hủy Locate đang chờ; giữ selection/filter/favorites. Geometry tạo Path/cache trước onDraw; idle không có vòng invalidate.
+```
+screen = world * scale + translation
+world  = (screen - translation) / scale
+```
 
-### Các lớp đã triển khai
+- Mức fit: bản đồ vừa vùng nhìn thấy, có padding 16dp. `minScale = fit`, `maxScale = 12 × fit` (`Viewport.MAX_ZOOM`).
+- Pan: dịch `translation`, sau đó kẹp biên. Trục nhỏ hơn vùng nhìn thì căn giữa, trục lớn hơn thì mép bản đồ không vào sâu hơn mép vùng nhìn.
+- Pinch: lấy điểm thế giới dưới tâm hai ngón cũ, đặt điểm đó dưới tâm mới ở scale mới rồi kẹp. Tỷ lệ hai khoảng cách liên tiếp giữa hai ngón (span) được dùng trong suốt cử chỉ, kể cả khi `ScaleGestureDetector` ngừng gọi lại ở span nhỏ.
+- Reset và Locate dùng `ValueAnimator` 300 ms, hủy khi có cử chỉ mới, đổi kích thước hoặc View bị gỡ.
 
-- `data/MallRepository`: đọc bốn JSON assets trên executor của ViewModel, một lần cho vòng đời ViewModel.
-- `model/MapShape`, `Store`, `MallData`: dữ liệu immutable; rectangle bounds và ray casting có kiểm tra cạnh cho polygon lõm.
-- `map/Viewport`, `HitTester`: pure Java, không phụ thuộc Android; phép biến đổi, clamp và tìm store theo shape.
-- `map/MallMapView`: một Canvas, GestureDetector + ScaleGestureDetector, animation Reset; không tạo View riêng cho gian hàng.
-- `map/MapRenderer`: cache Paths, Paints, RectF, FontMetrics, màu và dòng nhãn; cull gian ngoài viewport, tăng chi tiết nhãn theo mức zoom. Nhãn/logo dùng clipRect theo bounds và được đặt trong hình tròn nội tiếp của shape; không dùng clipPath cho text vì gây native crash libhwui trên emulator API 35 (Phase 4).
-- `state/MapState`, `MapViewModel`: selection/favorites là overlay ID, không ghi đè OPEN/CLOSED/UNAVAILABLE. Activity mới nối lại scene/UI snapshot/viewport khi xoay; không giữ View/Activity trong ViewModel.
+## Hit-testing
 
-Biên chung được giải quyết bằng thứ tự ID ổn định. Tolerance chỉ 1e-6 world unit cho sai số số học, không mở rộng vùng chạm sang gian lân cận. Pinch có bước clamp nên focal có thể dịch ở biên hoặc khi một trục nhỏ hơn viewport; đây là ràng buộc giữ bản đồ trong màn hình.
+Tọa độ chạm được đổi sang tọa độ thế giới rồi so với hình học thật của từng gian:
 
-## State và rotation (Phase 3)
+- Hình chữ nhật: kiểm tra biên (gồm cả biên).
+- Đa giác (kể cả lõm): kiểm tra điểm nằm trên cạnh, sau đó ray casting.
+- Điểm chạm trên biên chung của hai gian chọn gian có id nhỏ hơn. Sai số chỉ 1e-6 đơn vị thế giới cho lỗi làm tròn, không mở rộng vùng chạm sang gian bên cạnh.
+- Gian không khớp bộ lọc không nhận chạm. Chạm sau khi kéo hoặc pinch không tạo sự kiện chọn.
 
-SheetMode = DEFAULT/DETAILS/SAVED/RESULTS; expanded/collapsed độc lập mode. MapState xử lý actions rồi xuất snapshot read-only, Canvas/count/list/details cùng observe một LiveData trong MapViewModel. Favorites là tập ID duy nhất, danh sách hiển thị theo ID ổn định. ViewModel giữ state qua Activity recreation; chưa lưu qua process death/đóng app. Không khóa orientation hoặc chặn recreate bằng configChanges.
-Resize tính lại fit, giữ tâm world và hệ số zoom tương đối nếu còn hợp lệ, rồi clamp. Keyboard/sheet/insets thay đổi vùng map nhìn được; không hardcode pixel màn hình.
+## Quản lý trạng thái
 
-- Query tên/mã không phân biệt hoa/dấu, kết hợp AND với category. Không khớp được làm mờ, không nhận tap. Nếu filter loại store đang chọn thì bỏ selection, giữ favorites/base status; điều kiện và số kết quả hiển thị cùng nút Clear. X trong ô tìm kiếm chỉ xóa query.
-- Saved hiển thị toàn bộ favorites dù có filter. Locate từ saved ngoài filter sẽ xóa điều kiện không tương thích và báo Snackbar; Locate kết quả đang khớp giữ điều kiện. Remove favorite chỉ đổi tập ID/heart/count, không bỏ selection.
-- Sheet thu gọn có tên/category/mã/status; mở rộng có details hoặc danh sách cuộn, Locate và Remove. Native BottomSheetBehavior hỗ trợ kéo và nút chevron hỗ trợ mở/thu. Chiều cao mở rộng 58% vùng body, vùng Canvas luôn ở phía trên sheet.
-- CoordinatorLayout tạm bố trí sheet ở y=0 trước khi Behavior offset. Callback layout đọc top bằng post sau lượt bố trí, rồi resize Canvas. Locate chờ sheet collapsed, IME đóng và map height khớp sheet top; chạy lại sau layout/insets để tránh bỏ sót camera action.
-- Renderer nhận selectedId/favoriteIds/matchingIds cùng snapshot; category fill giữ nguyên, base status và heart vẽ riêng. Path heart được cache một lần. Sheet dùng các row RecyclerView, không dùng View thay 180 gian Canvas.
+- `MapState` nhận các hành động (chạm gian, đổi truy vấn/ngành hàng, yêu thích, mở Saved, Locate, mở rộng/thu gọn sheet) và xuất `Snapshot` bất biến. Canvas, chip, số lượng, Bottom Sheet và danh sách đều quan sát cùng một snapshot nên luôn đồng bộ hai chiều.
+- Selection là một id (hoặc rỗng); favorites là tập id riêng; cả hai tách khỏi trạng thái vận hành OPEN/CLOSED/UNAVAILABLE.
+- Truy vấn theo tên gian (không phân biệt hoa thường và dấu) kết hợp AND với ngành hàng. Gian không khớp bị làm mờ. Nếu bộ lọc loại gian đang chọn thì bỏ chọn, giữ nguyên favorites.
+- Saved luôn liệt kê toàn bộ favorites. Locate một gian ngoài bộ lọc sẽ xóa điều kiện và báo bằng Snackbar. Remove chỉ bỏ yêu thích, không bỏ selection. Reset chỉ đổi góc nhìn.
+- `MapViewModel` giữ dữ liệu, snapshot và viewport khi xoay màn hình; resize giữ tâm thế giới và mức zoom tương đối. Trạng thái không được lưu khi tiến trình bị hệ thống hủy.
+- Bottom Sheet dùng `BottomSheetBehavior`. Vùng Canvas luôn nằm phía trên sheet (dọc) hoặc bên trái panel (ngang); Locate chờ layout và bàn phím ổn định rồi mới chạy.
 
-## Kiểm tra dữ liệu (Phase 1)
+## Hiệu năng
 
-Offline Python/Shapely kiểm tra schema/count/reference/bounds/polygon/overlap/frontage và phủ kín mặt bằng. Public Paths trừ garden/bàn ghế; exact polygon topology xác nhận mọi accessPoint cùng thành phần nối entrance, tolerance 1e-4 world unit chỉ cho sai số export. Grid 10 world units giữ làm diagnostic: 4-neighbour sampling có thể bỏ sót tuyến chéo/hẹp của mẫu. Đây không phải chứng nhận kiến trúc/tiếp cận xe lăn. Không xây graph routing trong app.
+- `MapRenderer` dựng sẵn `Path`, `Paint`, `RectF`, `FontMetrics`, độ rộng chữ, bitmap logo và icon tiện ích; `onDraw` không tạo đối tượng nặng, không đọc tệp, không giải mã ảnh.
+- Bỏ qua các gian ngoài vùng nhìn. Mỗi gian hiển thị ở một trong ba mức tùy chỗ trống (hình tròn nội tiếp) và mức zoom: logo thương hiệu; huy hiệu tròn theo ngành hàng (màu và biểu tượng riêng, `CategoryBadges`); hoặc chỉ một chấm. `LabelPolicy.level` quyết định mức. Khi có logo thì không vẽ tên; mã gian không được hiển thị ở đâu. Nhãn dùng `clipRect` theo biên gian (tránh `clipPath` cho chữ vì gây lỗi native trên emulator API 35).
+- Một bộ nhớ đệm bitmap duy nhất (`BrandAssets`) dùng chung cho Canvas, Bottom Sheet, Search Results và Saved: 104 logo, khoảng 7,7 MiB.
+- Chỉ gọi `invalidate()` khi viewport, selection, hover hoặc trạng thái thay đổi; không có vòng vẽ lặp khi đứng yên.
+
+## Công cụ dữ liệu (ngoài ứng dụng)
+
+`tools/generate_mall.py` sinh lại bốn JSON từ `tools/katy_geometry.json`, `tools/tenant_catalog.json` và `tools/retail_clusters.py`; `tools/validate_mall.py` kiểm tra số lượng, trùng lặp, tràn ranh giới, mặt tiền và liên thông lối đi bằng hình học chính xác (Shapely); `tools/validate_brand_assets.py` kiểm tra bộ logo. Không cần Python để build hay chạy ứng dụng.

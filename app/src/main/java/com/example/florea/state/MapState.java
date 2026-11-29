@@ -29,7 +29,7 @@ public final class MapState {
 
     public MapState(MallData data) {
         this.data = data;
-        for (Store s : data.stores) searchIndex.put(s.id, normalize(s.name + " " + s.id));
+        for (Store s : data.stores) searchIndex.put(s.id, normalize(s.name));
         rebuildMatches();
     }
 

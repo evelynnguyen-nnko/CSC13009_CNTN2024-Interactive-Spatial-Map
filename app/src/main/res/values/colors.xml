@@ -8,4 +8,13 @@
     <color name="map_walkway">#FFFCF5</color>
     <color name="sage_green">#8B9D7C</color>
     <color name="muted_gold">#B49A73</color>
+    <!-- Deeper tone of each category, used by the round map badges and dots. -->
+    <color name="badge_fashion">#7C5C99</color>
+    <color name="badge_food">#C06A2B</color>
+    <color name="badge_beauty">#B5456F</color>
+    <color name="badge_jewelry">#A8842A</color>
+    <color name="badge_home">#5F8247</color>
+    <color name="badge_tech">#3C7A99</color>
+    <color name="badge_entertainment">#4F5BA6</color>
+    <color name="badge_services">#6F7770</color>
 </resources>

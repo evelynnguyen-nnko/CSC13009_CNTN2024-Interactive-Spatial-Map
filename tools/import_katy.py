@@ -126,7 +126,7 @@ def import_pdf(pdf,output):
         occupied=occupied.union(p)
     result=dict(source='Student-supplied Katy Mills directory, labelled 11/07',
                 sourceFile='katy mills.pdf',sha256=hashlib.sha256(pdf.read_bytes()).hexdigest(),
-                note='Geometry only. Tenant data, category colors, typography and UI remain Florea.',
+                note='Geometry only. Tenant data, category colors, typography and UI remain Onni.',
                 sourceBounds=list(outline.bounds),outline=list(outline.exterior.coords)[:-1],parcels=parcels)
     output.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
     print('Imported',len(parcels),'source retail units into',output)

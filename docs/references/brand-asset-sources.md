@@ -1,4 +1,4 @@
-# Nguồn logo thương hiệu — Floréa
+# Nguồn logo thương hiệu — Onni
 
 Ngày đối chiếu: 2026-11-29. Logo nhận diện tenant mock; không thể hiện tài trợ/liên kết thương mại.
 

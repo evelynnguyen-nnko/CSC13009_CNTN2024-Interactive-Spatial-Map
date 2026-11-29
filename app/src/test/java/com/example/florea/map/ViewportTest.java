@@ -64,7 +64,7 @@ public class ViewportTest {
     @Test public void zoomLimitsAndResetTransformAreExact() {
         Viewport v = viewport();
         v.zoom(1e8, 250, 250, 250, 250);
-        assertEquals(v.getFitScale() * 8, v.getScale(), 1e-8);
+        assertEquals(v.getFitScale() * Viewport.MAX_ZOOM, v.getScale(), 1e-8);
         v.zoom(1e-8, 250, 250, 250, 250);
         assertEquals(v.getFitScale(), v.getScale(), 1e-8);
         assertTrue(v.isAtFit());
@@ -101,6 +101,6 @@ public class ViewportTest {
         v.setTransform(edge[0], edge[1], edge[2]);
         assertTrue(v.screenX(950) >= 0 && v.screenX(950) <= 500);
         assertTrue(v.screenY(50) >= 0 && v.screenY(50) <= 500);
-        assertTrue(v.getScale() <= v.getFitScale() * 8);
+        assertTrue(v.getScale() <= v.getFitScale() * Viewport.MAX_ZOOM);
     }
 }

@@ -26,6 +26,21 @@ public class LabelPolicyTest {
             }
     }
 
+    @Test public void levelFallsFromLogoToCategoryBadgeToDotToNothing() {
+        assertEquals(LabelPolicy.Level.LOGO, LabelPolicy.level(1.0, 5, 1));
+        assertEquals(LabelPolicy.Level.BADGE, LabelPolicy.level(0, 40, 1));
+        assertEquals(LabelPolicy.Level.DOT, LabelPolicy.level(0, 6, 1));
+        assertEquals(LabelPolicy.Level.NONE, LabelPolicy.level(0, .5, 1));
+    }
+
+    @Test public void badgeNeverExceedsItsSafeCircleOrTheMaximumSize() {
+        for (double density : new double[]{1, 2, 3}) for (int radius = 1; radius <= 300; radius += 7) {
+            double d = LabelPolicy.badgeDiameter(radius, density);
+            assertTrue(d <= radius * LabelPolicy.BADGE_RADIUS_FACTOR + 1e-9);
+            assertTrue(d <= LabelPolicy.BADGE_MAX_DP * density + 1e-9);
+        }
+    }
+
     @Test public void missingOrInvalidImageDimensionsUseTheBrandName() {
         assertEquals(0, LabelPolicy.logoScale(80, 0, 100, true, 1, 1), 0);
         assertEquals(0, LabelPolicy.logoScale(80, 100, 0, true, 1, 1), 0);

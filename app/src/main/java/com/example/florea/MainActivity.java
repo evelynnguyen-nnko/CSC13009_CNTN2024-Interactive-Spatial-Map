@@ -144,14 +144,18 @@ public class MainActivity extends AppCompatActivity {
         int height = body.getHeight(); if (height <= 0) return;
         sheetReady = false; requestedExpanded = null;
         boolean landscape = isLandscape();
-        int peek = Math.max(1, Math.min(dp(landscape ? 88 : 96), Math.round(height * .4f)));
-        int expandedHeight = Math.max(peek, Math.round(height * (landscape ? .96f : .55f)));
+        // Landscape: a side panel pinned to the top of the right column and as tall as the
+        // map, so collapsed and expanded share one position and no empty space is left above it.
+        int peek = landscape ? height : Math.max(1, Math.min(dp(96), Math.round(height * .4f)));
+        int expandedHeight = landscape ? height : Math.max(peek, Math.round(height * .55f));
         ViewGroup.LayoutParams params = sheet.getLayoutParams();
         int panelWidth = landscape ? Math.min(dp(304), Math.round(body.getWidth() * .4f)) : body.getWidth();
         if (params.height != expandedHeight || params.width != panelWidth) {
             params.height = expandedHeight; params.width = panelWidth; sheet.setLayoutParams(params);
         }
         behavior.setPeekHeight(peek);
+        behavior.setDraggable(!landscape);
+        expand.setVisibility(landscape ? View.GONE : View.VISIBLE);
         sheet.post(() -> {
             if (isDestroyed()) return;
             sheetReady = true; applySheetState(state.getUi().getValue()); syncMapHeight(); performPendingLocate();
@@ -170,13 +174,18 @@ public class MainActivity extends AppCompatActivity {
     private boolean isLandscape() { return getResources().getConfiguration().orientation == Configuration.ORIENTATION_LANDSCAPE; }
     private int expectedMapHeight() { return Math.max(1, isLandscape() ? body.getHeight() : Math.min(body.getHeight(), sheet.getTop())); }
     private int expectedMapWidth() { return Math.max(1, isLandscape() ? body.getWidth() - sheet.getLayoutParams().width - dp(12) : body.getWidth()); }
+    /** Portrait locates once the sheet is collapsed; the landscape panel never covers the map. */
+    private boolean locateReady() { return isLandscape() || behavior.getState() == BottomSheetBehavior.STATE_COLLAPSED; }
     private boolean mapBoundsReady() { return map.getHeight() == expectedMapHeight() && map.getWidth() == expectedMapWidth(); }
 
     private void applySheetState(MapState.Snapshot snapshot) {
         if (!sheetReady || snapshot == null) return;
-        if (requestedExpanded == null || requestedExpanded != snapshot.expanded) {
-            requestedExpanded = snapshot.expanded;
-            behavior.setState(snapshot.expanded ? BottomSheetBehavior.STATE_EXPANDED : BottomSheetBehavior.STATE_COLLAPSED);
+        boolean wanted = snapshot.expanded || isLandscape();
+        if (requestedExpanded == null || requestedExpanded != wanted) {
+            requestedExpanded = wanted;
+            // Landscape panel is always fully open, so its list scrolls; the stored flag only drives portrait.
+            boolean open = snapshot.expanded || isLandscape();
+            behavior.setState(open ? BottomSheetBehavior.STATE_EXPANDED : BottomSheetBehavior.STATE_COLLAPSED);
         }
     }
 
@@ -261,11 +270,11 @@ public class MainActivity extends AppCompatActivity {
         android.graphics.Bitmap bitmap = details ? state.getBrandAssets().get(selected.id) : null;
         logo.setImageBitmap(bitmap); logo.setVisibility(bitmap == null ? View.GONE : View.VISIBLE);
         favorite.setVisibility(details ? View.VISIBLE : View.GONE);
-        findViewById(R.id.close_sheet).setVisibility((details && snapshot.expanded) || snapshot.mode == MapState.SheetMode.SAVED ? View.VISIBLE : View.GONE);
+        findViewById(R.id.close_sheet).setVisibility((details && (snapshot.expanded || isLandscape())) || snapshot.mode == MapState.SheetMode.SAVED ? View.VISIBLE : View.GONE);
         if (details) {
             summary.setText(selected.name);
-            subtitle.setText(getString(R.string.row_meta, selected.id, SheetAdapter.statusText(this, selected),
-                    data.categories.get(selected.categoryId).name));
+            subtitle.setText(getString(R.string.row_meta, data.categories.get(selected.categoryId).name,
+                    SheetAdapter.statusText(this, selected)));
             boolean isSaved = snapshot.favoriteIds.contains(selected.id);
             favorite.setImageResource(isSaved ? R.drawable.ic_heart_filled : R.drawable.ic_heart_outline);
             favorite.setSelected(isSaved);
@@ -291,12 +300,12 @@ public class MainActivity extends AppCompatActivity {
         MapState.Snapshot snapshot = state.getUi().getValue();
         if (snapshot == null || snapshot.locateTargetId == null || !sheetReady || imeVisible
                 || map.getWidth() <= 0 || map.getHeight() <= 0
-                || behavior.getState() != BottomSheetBehavior.STATE_COLLAPSED || !mapBoundsReady()) return;
+                || !locateReady() || !mapBoundsReady()) return;
         String id = snapshot.locateTargetId;
         map.post(() -> {
             MapState.Snapshot current = state.getUi().getValue();
             if (!isDestroyed() && current != null && Objects.equals(current.locateTargetId, id) && !imeVisible
-                    && behavior.getState() == BottomSheetBehavior.STATE_COLLAPSED && mapBoundsReady()) {
+                    && locateReady() && mapBoundsReady()) {
                 map.locateStore(id); state.consumeLocate(id);
             }
         });

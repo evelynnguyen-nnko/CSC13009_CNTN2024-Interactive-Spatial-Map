@@ -169,6 +169,42 @@ public class MapInteractionTest {
         awaitFit(); assertSelected("A-033");
     }
 
+    @Test public void zoomLevelsShowLogoThenCategoryBadgeThenDotWithoutCrashing() {
+        double[] levels = {1, 2, 3.5, 6};
+        for (int i = 0; i < levels.length; i++) {
+            double zoom = levels[i];
+            scenario.onActivity(a -> {
+                Viewport v = map(a).getViewport();
+                double cx = 1450, cy = 700;
+                double scale = v.getFitScale() * zoom;
+                assertTrue(v.setTransform(scale, map(a).getWidth() / 2.0 - cx * scale, map(a).getHeight() / 2.0 - cy * scale)
+                        || zoom == 1);
+                map(a).invalidate();
+            });
+            screenshot("phase-6-zoom-" + i + ".png");
+        }
+        scenario.onActivity(a -> assertTrue(map(a).getViewport().getScale() / map(a).getViewport().getFitScale() > 5));
+    }
+
+    @Test public void landscapeDefaultPanelSitsAtTopRightWithIconOnlyToolbar() {
+        scenario.onActivity(a -> a.setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE));
+        await(() -> {
+            AtomicBoolean ready = new AtomicBoolean();
+            scenario.onActivity(a -> ready.set(a.getResources().getConfiguration().orientation == Configuration.ORIENTATION_LANDSCAPE
+                    && mapBoundsReady(a) && map(a).getHeight() > 0));
+            return ready.get();
+        });
+        scenario.onActivity(a -> {
+            View panel = a.findViewById(R.id.bottom_sheet), body = a.findViewById(R.id.map_body);
+            assertTrue("Panel must start at the top of the map column", panel.getTop() <= 1);
+            assertEquals("Panel fills the column height", body.getHeight(), panel.getHeight());
+            assertEquals(View.GONE, a.findViewById(R.id.expand_sheet).getVisibility());
+            assertTrue(a.findViewById(R.id.legend_button) instanceof android.widget.ImageButton);
+            assertTrue(a.findViewById(R.id.reset_view) instanceof android.widget.ImageButton);
+        });
+        uiScreenshot("phase-6-landscape-default.png");
+    }
+
     @Test public void unavailableAndClosedStoresCanBeSelectedAndDeselectedWithoutChangingStatus() {
         String[] ids = {"A-002", "A-003"};
         Store.Status[] expected = {Store.Status.UNAVAILABLE, Store.Status.CLOSED};

@@ -1,83 +1,174 @@
-# Floréa — Shopping Gallery
+# Onni — Bản đồ tương tác trung tâm thương mại
 
-Bài giữa kỳ Phát triển phần mềm cho thiết bị di động: bản đồ trung tâm thương mại tương tác, một tầng, 180 gian hàng. Android Java + XML + một Custom Canvas View. Mọi vị trí, giờ, mô tả và trạng thái là dữ liệu giả lập; tên thương hiệu chỉ để minh họa.
+| MSSV | Họ tên |
+|---|---|
+| 24120114 | Nguyễn Ngọc Kiều Oanh |
 
-## Tiến độ
+Bài thi giữa kỳ học phần **Phát triển phần mềm cho thiết bị di động** (CSC13009). Ứng dụng Android hiển thị sơ đồ một tầng của trung tâm thương mại Onni với 180 gian hàng, vẽ hoàn toàn trên một Canvas duy nhất.
 
-**Phase 5 audit đã hoàn thành phần kỹ thuật** (build + 28 unit + 15 Android tests PASS; [đối chiếu đề](docs/final-audit.md)); còn video và nhật ký AI từ cuộc trò chuyện khác do sinh viên bổ sung. **Phase 4 polish đã hoàn thành**, sau Phase 3 (`0880d6e`): typography Cormorant Garamond/Be Vietnam Pro, icon Lucide, 104 logo local + 76 fallback tên, nhãn theo zoom, side panel landscape, selection highlight và hover chuột. Giữ 180 tenant, geometry, A–F và palette Floréa; tenant được gom theo cụm chức năng. [Biên bản Phase 4](docs/phase-4-verification.md). [Kế hoạch](docs/implementation-plan.md) · [Đề gốc](docs/De_thi_giua_ky_CNTN2024.md) · [Brief](docs/project-brief.md).
+- Đề tài: số 3, sơ đồ gian hàng trung tâm thương mại.
+- Công nghệ: Android native, Java + XML, một Custom View. `minSdk` 24.
+- Dữ liệu: giả lập. Vị trí, giờ mở cửa, mô tả và trạng thái đều là dữ liệu mock; tên thương hiệu và logo chỉ để minh họa.
 
-**Review local:** chạy `python tools/generate_mall.py`, mở `artifacts/previews/floor-plan-review.html` (kèm PNG/SVG cùng thư mục). [Báo cáo validation](docs/data-validation.md) · [Ghi chú mặt bằng](docs/floor-plan-review-notes.md). Đây là artifact duyệt dữ liệu, không phải app web.
+## 1. Mô tả đề tài
 
-**Cụm chức năng:** tenant được gom theo ngành hàng trên đúng 180 parcel hiện có; giữ 5 anchors và mọi ranh/hành lang/khu A–F. `tools/retail_clusters.py` chứa phân bổ cụm. Không đổi ID/tên/category/trạng thái; vị trí và zoneId của tenant thường thay đổi. Được commit cùng Phase 4.
-`artifacts/` và `ref/` được ignore: không stage/commit ảnh, PDF, nháp, preview. Các preview cũ chuyển vào `artifacts/archive/`, đã bỏ khỏi cây Git hiện tại ở checkpoint `ff675ce`; không viết lại lịch sử Git. Chỉ commit khi chốt phase hoặc sinh viên yêu cầu rõ, không commit rải rác từng sửa/test.
+Người dùng xem sơ đồ mặt bằng, kéo và phóng to để quan sát, chạm vào từng gian để xem thông tin, lưu gian yêu thích, tìm kiếm và lọc theo ngành hàng.
 
-## Build và chạy
+**Quy mô và bố cục**
 
-Mở root project trong Android Studio, Sync, chọn thiết bị/emulator API >=24 và Run `app`. Project hiện dùng compile/target SDK 37, AGP 9.4.1, Gradle Wrapper 9.6.0, Gradle daemon toolchain Java 25 theo cấu hình có sẵn; source compatibility Java 11. `local.properties` chỉ tồn tại trên máy và không commit.
+- 180 gian hàng thuộc 8 ngành hàng: Fashion & Sports 45, Food & Beverage 42, Home & Lifestyle 25, Beauty & Wellness 20, Jewelry & Accessories 18, Technology 12, Services & Specialty 10, Entertainment 8.
+- Sáu khu A–F (North Arcade, West Mews, Garden Court, East Gallery, South Gallery, Dining Terrace), có hành lang, Garden Court và khu ẩm thực. Năm gian lớn (UNIQLO, H&M, CGV, MUJI, KOHNAN) đặt ở các đầu tuyến. Các gian cùng ngành hàng được gom thành cụm.
+- 9 lối vào, 4 nhà vệ sinh, 3 ATM và 1 quầy thông tin nằm trên hành lang, các tiện ích đặt sát tường gian hàng.
 
-PowerShell trên máy hiện tại (đường dẫn cần điều chỉnh trên máy khác):
+**Trạng thái trực quan**
+
+| Trạng thái | Biểu diễn |
+|---|---|
+| Open (144 gian) | Chấm đặc |
+| Closed (24 gian) | Vòng tròn có gạch ngang |
+| Unavailable (12 gian) | Dấu gạch chéo |
+| Đang chọn | Viền xanh đậm kèm viền vàng nhạt bên ngoài |
+| Đã lưu | Biểu tượng trái tim |
+| Ngoài bộ lọc | Làm mờ |
+| Chuột đang rê qua | Viền vàng |
+
+**Chức năng**
+
+- Pan có giới hạn biên. Pinch-to-Zoom quanh tâm hai ngón, giới hạn từ mức vừa màn hình đến 12 lần.
+- Chạm để chọn hoặc bỏ chọn. Gian đang chọn có viền nổi bật; bỏ chọn thì về đúng giao diện cũ.
+- Tìm kiếm theo tên gian, lọc theo 8 ngành hàng; có thông báo khi không có kết quả và nút xóa điều kiện.
+- Bảng chú thích (Legend), Reset View có hiệu ứng chuyển động mượt (chỉ đổi góc nhìn).
+- Bottom Sheet thu gọn/mở rộng: thông tin tóm tắt hoặc chi tiết, danh sách kết quả, danh sách đã lưu; Locate để định vị và Remove để xóa; đồng bộ hai chiều với Canvas.
+- Hiển thị theo ba mức, giống ứng dụng bản đồ: logo thương hiệu khi đủ chỗ (104 gian), huy hiệu tròn theo ngành hàng (mỗi ngành một màu và một biểu tượng) khi chưa đủ chỗ cho logo, và chỉ một chấm tròn khi gian quá nhỏ. Gian chưa có logo hiện tên thương hiệu khi đủ rộng. Icon tiện ích hiện khi zoom gần.
+- Giao diện dọc và ngang; trạng thái được giữ khi xoay màn hình.
+
+## 2. Hướng dẫn chạy
+
+Yêu cầu: Android Studio (kèm JBR), Android SDK, emulator hoặc thiết bị Android API 24 trở lên. Lần đầu cần mạng để Gradle tải thư viện.
+
+**Android Studio:** mở thư mục dự án, chờ Gradle Sync, chọn thiết bị và chạy cấu hình `app`.
+
+**Dòng lệnh (PowerShell):**
 
 ```powershell
 $env:JAVA_HOME = 'C:\Program Files\Android\Android Studio\jbr'
-$env:GRADLE_USER_HOME = "$env:USERPROFILE\.gradle"
-.\gradlew.bat :app:assembleDebug --offline --console=plain
+.\gradlew.bat :app:assembleDebug
+.\gradlew.bat :app:testDebugUnitTest
 ```
 
-`--offline` dùng cache sẵn; máy mới cần mạng để Gradle tải dependencies/SDK. APK: `app/build/outputs/apk/debug/app-debug.apk`. Hiện tại: build PASS, 28 unit tests PASS, 15 Android tests PASS; lint 0 errors/6 warnings. Xem [biên bản và lệnh kiểm tra](docs/phase-4-verification.md) (Phase 3: [biên bản](docs/phase-3-verification.md)).
-
-Test nhanh trên emulator Windows: đặt chuột trong bản đồ, giữ **Ctrl** để hiện hai điểm, giữ chuột trái và kéo **tăng khoảng cách hai điểm** để phóng to, kéo lại gần để thu nhỏ. Phóng to rồi kéo một ngón để pan; chạm gian hàng để chọn/bỏ chọn. Phần trăm ở góc Running Devices là tỷ lệ hiển thị điện thoại trong IDE.
-
-Search `MUJI` hoặc `E-001`, vuốt ngang chips để chọn trong 8 ngành hàng. Bấm Search trên bàn phím hoặc chevron/kéo sheet lên để xem kết quả; Clear bỏ điều kiện, không có kết quả sẽ hiện thông báo. Tap store mở summary; heart lưu yêu thích, heart trên header mở Saved. Locate trong sheet chọn/định vị; bỏ heart trong Saved xóa mục và marker. Reset giữ selection/filter/favorites; xoay dọc/ngang giữ cả trạng thái sheet. Legend mở bảng chú thích có cuộn.
-
-## Kiến trúc và dữ liệu
-
-[Kiến trúc ngắn](docs/technical-architecture.md): `MallRepository` đọc JSON → immutable models → `MapState` actions/snapshot → `MapViewModel` LiveData → `MallMapView`/`MapRenderer` và native UI. `Viewport`/`HitTester` tách riêng để kiểm thử toán tọa độ. `SheetAdapter` tái sử dụng RecyclerView rows cho details/results/saved, BottomSheetBehavior xử lý kéo/mở/thu.
-180 stores: Fashion 45, F&B 42, Beauty 20, Jewelry/Accessories 18, Home 25, Technology 12, Entertainment 8, Services 10. Geometry rectangle/polygon dùng cùng tọa độ cho renderer và hit-test.
-`app/src/main/assets/data/` có `mall_layout.json`, `stores.json`, `zones.json`, `facilities.json`. **Revision 4:** 5 anchors, 175 shops/counter bays; 40 rectangle, 140 polygon, tối đa 31 đỉnh ở anchor. Footprint, vách ngăn và vòng hành lang lấy từ mẫu Katy Mills sinh viên cung cấp (directory ghi 11/07), không phải dữ liệu mall hiện hành. Ghép ba cặp gian liền nhau và dùng một quầy làm information service để giữ đúng 180 retail units. Garden Court gọn trong court phía tây, Dining Terrace dùng food-court của mẫu.
-Tenant mix giữ nguyên 180 ID/tên/category/trạng thái từ bản đầu: 154 tên thương hiệu thật và 26 tên hư cấu; chỉ các `referenceIds` đã ghi mới là tên quan sát trong directory. 144 OPEN / 24 CLOSED / 12 UNAVAILABLE; selected là viền overlay, favorite là heart riêng. ID là mã ổn định, zoneId là vị trí hiện tại, không suy ra zone từ tiền tố ID.
-
-## Tọa độ, hit-testing và trạng thái (thiết kế đã chốt)
-
-`screen = world * scale + translation`; `world = (screen - translation) / scale`. Pinch giữ world point dưới focal; clamp sau transform. Hit-test rectangle/polygon chính xác trong world space; tách tap khỏi drag/pinch. Reset animate fit, không xóa filter/favorites/selection.
-Selection là nullable ID, favorites là tập ID riêng, tách khỏi operating state. `MapViewModel` giữ scene/UI snapshot/viewport qua Activity recreation; resize giữ zoom tương đối và world focus trong giới hạn clamp. Rectangle hit-test inclusive bounds; polygon dùng point-on-segment + ray casting, gồm cả phần lõm. Biên chung chọn ID ổn định trong tập khớp filter. Cache Paint/Path/RectF/FontMetrics và nhãn, đọc JSON trên executor, không parse JSON trong onDraw, chỉ invalidate khi thay đổi.
-
-Query tên/mã kết hợp AND category; store không khớp được làm mờ, không nhận tap. Filter loại selection thì bỏ selection và đóng details, giữ favorites/base status. Saved luôn chứa toàn bộ favorites. Locate saved ngoài filter sẽ clear điều kiện và báo Snackbar; Remove chỉ bỏ favorite, giữ selection. Cùng một snapshot cập nhật Canvas/chips/count/sheet. State giữ qua xoay, chưa lưu qua process death/đóng app. Sheet/IME làm resize vùng Canvas thực, Locate chờ layout ổn định rồi mới animate.
-
-## Kiểm tra và nguồn
-
-[Checklist và tình trạng](docs/testing-checklist.md) · [Nguồn/ảnh tham khảo](docs/references/sources.md). Phase 4 đóng gói local: font Cormorant Garamond/Be Vietnam Pro (OFL), icon Lucide/Lucide Lab (ISC) và 104 logo PNG thương hiệu; nguồn/giấy phép ở [brand-asset-sources](docs/references/brand-asset-sources.md) và [ui-asset-sources](docs/references/ui-asset-sources.json). Logo chỉ để minh họa; 76 gian dùng tên làm fallback. Không có mạng khi chạy app. Preview là artifact review, không thay thế Android Canvas.
-
-Tạo lại dữ liệu và kiểm tra (Python 3.13 đã dùng tại máy hiện tại; Shapely chỉ cho công cụ offline, Pillow tùy chọn cho PNG):
+APK nằm ở `app/build/outputs/apk/debug/app-debug.apk`. Test Android chạy trên thiết bị đang kết nối:
 
 ```powershell
-python -m pip install -r tools/requirements.txt
-python tools/generate_mall.py
-python tools/validate_mall.py
-python -m unittest discover -s tools -p 'test_*.py' -v
+.\gradlew.bat :app:assembleDebugAndroidTest
+adb install -r app/build/outputs/apk/debug/app-debug.apk
+adb install -r app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
+adb shell am instrument -w -e class com.example.florea.MapInteractionTest com.example.florea.test/androidx.test.runner.AndroidJUnitRunner
 ```
 
-Revision 4, 29/11/2026: validator + 10 tests dữ liệu PASS, gồm bảo toàn catalog/palette, footprint khớp template, bắt overlap/gap/frontage sai. Exact public topology có một thành phần, đủ 180 storefront và mọi entrance nối được; không có diện tích chưa phân bổ. Grid 4 hướng chỉ để tham khảo vì bỏ sót một số đoạn chéo/hẹp. Không phải xác minh kiến trúc công trình. Không cần Python/Shapely/Pillow/PDF để build hoặc chạy APK.
+**Thao tác trên emulator:** giữ **Ctrl** để hiện hai điểm chạm, giữ chuột trái và kéo ra xa để phóng to, kéo lại gần để thu nhỏ. Kéo một ngón để di chuyển. Rê chuột lên gian để thấy viền vàng.
 
-Input geometry ở `tools/katy_geometry.json` và `tools/floor_plan.py`, tenant input ở `tools/tenant_catalog.json`. `tools/import_katy.py` dùng một lần để đọc PDF (cần PyMuPDF riêng); JSON geometry nhẹ đã đủ để regenerate, clone/build không cần `ref/`. Preview đọc cùng JSON runtime; tên đầy đủ ở directory/tooltip. Font/cỡ chữ/UI Android không thay đổi trong lần đổi mặt bằng.
+**Tạo lại dữ liệu (không bắt buộc, không cần để build):** `pip install -r tools/requirements.txt`, rồi `python tools/generate_mall.py` và `python tools/validate_mall.py`.
 
-## Demo video
+## 3. Kiến trúc mã nguồn
 
-**PENDING — sinh viên quay và cung cấp link video 1–5 phút trước khi nộp.** Repository cần tối thiểu 5–7 commit có ý nghĩa theo đề; lịch sử đang được tạo theo từng mốc thật.
+```
+app/src/main/java/com/example/florea/
+├── MainActivity.java      Gắn UI với ViewModel, sheet, tìm kiếm, chip, Legend
+├── data/                  MallRepository (JSON), BrandAssets (logo)
+├── model/                 MallData, Store, MapShape (bất biến)
+├── state/                 MapState (hành động và snapshot), MapViewModel
+├── map/                   MallMapView (Canvas + gesture), MapRenderer,
+│                          Viewport, HitTester, LabelPolicy
+└── ui/                    SheetAdapter, LegendDialog, WordmarkView,
+                           FacilityIcons, Typography
+```
 
-## Nhật ký AI Agent
+Luồng dữ liệu: `MallRepository` đọc JSON (luồng nền) → model bất biến → `MapState` nhận hành động, xuất `Snapshot` → `MapViewModel` (LiveData) → `MallMapView`/`MapRenderer` và các thành phần giao diện native cùng quan sát một snapshot. `Viewport`, `HitTester` và `LabelPolicy` là Java thuần nên kiểm thử được bằng unit test. Không dùng View riêng cho từng gian hàng. Chi tiết trong [kiến trúc kỹ thuật](docs/technical-architecture.md).
 
-| Ngày / phase | Agent / nhiệm vụ | File tạo/sửa | Hạn chế / lỗi | Kiểm tra thực tế / sinh viên điều chỉnh |
-|---|---|---|---|---|
-| 29/11/2026 — review | OpenAI Codex: đối chiếu đề/brief/references, inspect scaffold | Chưa sửa app | Build trong sandbox lần đầu không truy cập được distribution/cache | Agent đọc đề/brief, xem 8 ảnh, thử build; sinh viên yêu cầu đơn giản hóa quy trình và đa dạng geometry |
-| 29/11/2026 — p0 | OpenAI Codex: xác minh build, chốt mobile scope/schema/state, Git | AGENTS.md, .gitignore, README và planning docs | Chưa test emulator, chưa có tương tác; Git ownership khác giữa sandbox/user, dùng safe.directory chỉ trong lệnh | Agent chạy assembleDebug offline thành công với cache thật; đọc nguồn AEON; chưa có xác nhận sinh viên test app |
-| 29/11/2026 — p1 | OpenAI Codex: tạo 180 tenant và floor plan đa dạng, preview/validator | 4 JSON assets; tools/generate_mall.py, mall_geometry.py, preview_mall.py, validate_mall.py, test_mall_validation.py; preview SVG/PNG/HTML và docs | Legend PNG ban đầu thiếu glyph Closed, đã đổi sang vẽ ký hiệu; connectivity chỉ grid; app chưa có renderer/gesture | Agent chạy validator, 7 tests, kiểm tra deterministic outputs, xem PNG, build APK có assets thành công; chờ sinh viên duyệt preview trước Phase 2 |
-| 29/11/2026 — p1 revision 2 (đã loại) | OpenAI Codex: tham khảo Dolphin, Vaughan Mills, AEON; làm vòng chuyển hướng và thu vườn | JSON, floor_plan.py, tenant_catalog.json, generator/validator/preview/tests | Sinh viên nhận xét polygon subdivision vẫn méo/cắt xéo và luồng đi bộ không hợp lý; kết quả pass hình học chưa chứng minh chất lượng bố cục | Agent đã đối chiếu PDF/web/ảnh và chạy 9 tests; sinh viên không duyệt, yêu cầu dựng lại |
-| 29/11/2026 — p1 revision 3 | OpenAI Codex: bỏ Voronoi, chỉ định khối và mặt tiền retail vuông vắn, giữ 180 tenant; sửa Git decorations | Geometry/preview/validator/tests và docs; safe.directory giới hạn đúng repo dưới tài khoản Admin | Bản trước quá nhiều góc méo; sửa bằng 178 rectangle + 2 anchor chữ L có sảnh; UI mobile chưa làm | Validator, 10 tests và deterministic outputs PASS; assembleDebug PASS; agent xem PNG, chờ sinh viên duyệt revision 3. Git status dưới Admin đã đọc được repo |
-| 29/11/2026 — p2 | OpenAI Codex: sau khi sinh viên duyệt mặt bằng, làm Canvas/core interaction và test Android | model/data/state/map Java; MainActivity/XML/resources; unit/Android tests; docs verification | Fixture pinch ban đầu sai giả định minimum span; phát hiện tap nhanh bị double-tap nuốt, đã tắt listener. Emulator crash libhwui và thiếu service sau reboot, cold boot để chạy lại. UI chưa có sheet/filter/favorites; chưa đo FPS/điện thoại thật | Build + 14 unit tests + 5 Android tests PASS; lint 0 errors/5 warnings; agent xem ba snapshot Canvas dọc/zoom/ngang. Log và giới hạn tại docs/phase-2-verification.md; sinh viên cần review thao tác trước Phase 3 |
-| 29/11/2026 — p2 manual review | OpenAI Codex: kiểm tra phản ánh không zoom bằng Ctrl + kéo | Probe instrumentation tạm đã gỡ; README, verification | Test trước phát MotionEvents trực tiếp nên chưa chứng minh thao tác chuột qua emulator; chưa rõ nguyên nhân lần thử ban đầu | Sinh viên thao tác và xác nhận zoom được; log nhận 2 pointer, zoom 1,0 → 2,9014 lần fit; không thay đổi code pinch production |
-| 29/11/2026 — p2 pinch-out review | OpenAI Codex: tái hiện và sửa pinch không thu nhỏ hết | MallMapView, Android regression test và docs; AGENTS ghi quy tắc chỉ commit khi chốt phase | Test mới tái hiện dừng 1,0509× do detector ngừng callback ở span nhỏ; test cũ mới phủ zoom vào/Reset | Tiếp tục span/focus cho đến hết cử chỉ; build PASS, 14 unit tests PASS, 6 Android tests PASS. Sau đó được sinh viên cho phép gộp vào checkpoint Phase 1 revision 4 `ff675ce` |
-| 29/11/2026 — p1 revision 4 | OpenAI Codex: đổi layout sang PDF Katy Mills theo yêu cầu; giữ tenant và style Floréa | import_katy.py, katy_geometry.json, floor_plan.py, generator/validator/preview, 4 assets, Android data fixtures và docs | PDF có nét viền kép/lớp màu chồng; chuẩn hóa stroke và shared edges. Ba cặp gian được ghép; một counter làm information service. Grid thô bỏ sót đường chéo nên dùng exact topology | 10 Python tests, 14 Java unit tests, 6 Android tests PASS; build PASS. Sinh viên duyệt cả phân khu địa lý và yêu cầu commit; checkpoint `ff675ce` đã push, preview/ảnh nguồn ở artifacts được ignore |
-| 29/11/2026 — p3 | OpenAI Codex: triển khai UI/shared state theo đề và bốn draft screenshots | MapState/ViewModel, MainActivity/XML, SheetAdapter/LegendDialog, filter/favorite rendering, Locate, unit/Android tests và docs | Coordinator đặt sheet tạm ở y=0 gây resize sai/zoom lệch; Locate đôi lúc mắc khi IME/sheet kết thúc layout. Đã đọc top/retry Locate sau layout/insets; probe tạm đã gỡ. Chưa đo FPS/điện thoại thật, nhãn ngang khi sheet mở còn dày | Build + 24 unit + 11 Android tests PASS, lint 0 errors/7 warnings; xem snapshots dọc/ngang/details/saved/rỗng. Không sửa geometry/data. Dừng review trước Phase 4; video vẫn sinh viên phụ trách |
-| 29/11/2026 — functional cluster review | OpenAI Codex: gom ngành hàng theo yêu cầu mới, giữ hình mặt bằng | retail_clusters.py, generate_mall.py, stores.json, preview generator và ghi chú review | Home chia hai cụm quanh hai anchor; mã tenant ổn định không còn thể hiện vị trí. Không đổi ranh gian/đường đi hoặc UI style; chưa commit | Validator + 10 Python tests PASS; 180 parcel giữ geometry/frontage/label/status points, ba JSON không gian và 5 anchors không đổi. Build + 24 JVM tests (không đổi) xanh; 11 Android regression tests PASS với assignment cuối (41,77 giây), log local trong artifacts/testing. Agent xem preview mới |
-| 29/11/2026 — p4 | OpenAI Codex: typography, icon Lucide, logo local, nhãn theo zoom, landscape side panel, selection/hover | Typography/FacilityIcons/BrandAssets/LabelPolicy, MapRenderer/MallMapView, layouts, res/font, drawables, brand_logos + manifest, tools asset/validator, tests, docs | Lucide SVG arc flags làm crash inflate; cache vượt 12 MiB; Locate chờ sau IME; theme override font; emulator SIGSEGV libhwui khi vẽ text trong clipPath, đổi sang clipRect rồi cold boot; ID bị cắt trên gian nhỏ. Wikimedia 429 nên 76 gian dùng tên fallback. Chưa đo FPS/máy thật | Build + 28 unit + 13 Android tests PASS, lint 0 errors/7 warnings, validators PASS, cache 8.104.276 byte; xem snapshot native View. Chi tiết docs/phase-4-verification.md |
-| 29/11/2026 — p5 | OpenAI Codex: audit đối chiếu đề §2/§3/§5/§8, bổ sung test ổn định, hoàn thiện hồ sơ | MapInteractionTest (2 test mới), docs/final-audit.md, README, checklist, plan, architecture | Sửa docs cũ nói polygon dùng clipPath. Chưa đo FPS/máy thật; video và nhật ký AI ở cuộc trò chuyện khác do sinh viên bổ sung | Build sạch + 28 unit + 15 Android tests PASS, không crash sau cold boot; xem docs/final-audit.md |
+## 4. Tổ chức dữ liệu
+
+Bốn tệp JSON trong `app/src/main/assets/data/`, đọc một lần khi khởi động:
+
+| Tệp | Nội dung |
+|---|---|
+| `mall_layout.json` | Kích thước thế giới 3000×1280, đường viền, hành lang, Garden Court, danh mục và màu |
+| `stores.json` | 180 gian: id, tên, ngành hàng, khu, trạng thái, giờ mở cửa, mô tả, hình học, điểm đặt nhãn |
+| `zones.json` | Sáu khu A–F |
+| `facilities.json` | Lối vào, nhà vệ sinh, ATM, quầy thông tin |
+
+Hình học của gian là hình chữ nhật hoặc đa giác (tối đa 31 đỉnh), dùng chung một nguồn cho cả vẽ và hit-testing. Logo là PNG trong `assets/brand_logos/` (tra qua `brand_logos.json`). Dữ liệu được sinh và kiểm tra bằng các script Python trong `tools/`, nằm ngoài ứng dụng.
+
+## 5. Công thức chuyển đổi tọa độ
+
+```
+screen = world * scale + translation
+world  = (screen - translation) / scale
+```
+
+- `scale` nằm trong khoảng `[fit, 12 × fit]`; `fit` là mức bản đồ vừa vùng nhìn thấy kèm padding 16dp.
+- Pan: cộng độ dịch vào `translation` rồi kẹp biên. Trục nhỏ hơn vùng nhìn thì căn giữa; trục lớn hơn thì mép bản đồ không vượt vào trong mép vùng nhìn, nên không thể kéo bản đồ ra khỏi màn hình.
+- Pinch: lấy điểm thế giới `w` dưới tâm hai ngón cũ, tính `scale` mới bằng tỷ lệ khoảng cách hai ngón, rồi đặt `translation` sao cho `w` nằm dưới tâm mới; sau đó kẹp. Cách này giữ điểm dưới tâm hai ngón cố định.
+- Mọi tọa độ dùng hệ tọa độ cục bộ của `MallMapView`, nên vẫn đúng khi Bottom Sheet hoặc bàn phím làm đổi kích thước vùng bản đồ.
+
+## 6. Phương pháp hit-testing
+
+1. Đổi điểm chạm từ màn hình sang tọa độ thế giới bằng công thức nghịch đảo ở trên (đã tính cả zoom và pan).
+2. Với từng gian, kiểm tra điểm có nằm trong **hình học thật**: hình chữ nhật dùng so sánh biên; đa giác (kể cả lõm) dùng kiểm tra điểm trên cạnh rồi ray casting.
+3. Điểm trên biên chung của hai gian chọn gian có id nhỏ hơn; dung sai chỉ 1e-6 đơn vị thế giới cho sai số làm tròn, không mở rộng vùng chạm sang gian bên cạnh.
+4. Gian nằm ngoài bộ lọc không nhận chạm. Chạm sau khi kéo hoặc pinch bị bỏ qua để không chọn nhầm.
+
+Vì phép kiểm tra thực hiện trong tọa độ thế giới nên kết quả vẫn đúng sau khi Pan hoặc Zoom và khi chạm gần biên gian.
+
+## 7. Quản lý trạng thái
+
+- `MapState` giữ selection, favorites, truy vấn, ngành hàng và chế độ Bottom Sheet. Mỗi hành động tạo ra một `Snapshot` bất biến; Canvas, chip, bộ đếm và sheet cùng quan sát snapshot này nên luôn nhất quán.
+- Selection và favorites tách khỏi trạng thái vận hành (Open, Closed, Unavailable), nên chọn hoặc bỏ chọn không làm đổi trạng thái gốc của gian.
+- Tìm kiếm kết hợp AND với ngành hàng. Nếu bộ lọc loại gian đang chọn thì bỏ chọn nhưng giữ danh sách yêu thích. Locate một gian ngoài bộ lọc sẽ xóa điều kiện và báo bằng Snackbar. Reset chỉ đổi góc nhìn.
+- `MapViewModel` sống qua xoay màn hình và giữ dữ liệu, snapshot và viewport (zoom tương đối và tâm thế giới). Không khóa hướng màn hình. Trạng thái không được lưu khi hệ thống hủy tiến trình.
+
+## 8. Tối ưu hiệu năng
+
+- Dựng sẵn `Path`, `Paint`, `RectF`, `FontMetrics`, độ rộng chữ và dòng nhãn; `onDraw` không tạo đối tượng nặng, không đọc tệp, không giải mã ảnh.
+- JSON và logo được đọc và giải mã một lần trên luồng nền. Một bộ nhớ đệm bitmap duy nhất dùng chung cho Canvas, Bottom Sheet, Search Results và Saved (104 logo, khoảng 7,7 MiB).
+- Bỏ qua các gian ngoài vùng nhìn. Logo, huy hiệu và chấm chọn theo diện tích chỗ trống của từng gian ở mức zoom hiện tại.
+- Chỉ gọi `invalidate()` khi viewport, selection, hover hoặc trạng thái thay đổi; đứng yên thì không vẽ lại.
+- Chưa đo khung hình mỗi giây (FPS) và chưa thử trên thiết bị thật.
+
+## 9. Kiểm thử
+
+- Unit test JVM (30 test): `Viewport` (chuyển đổi tọa độ, kẹp biên, zoom quanh tâm), `HitTester` (hình chữ nhật, đa giác lõm, biên chung), `MapState` (chọn, lọc, yêu thích, Locate) và `LabelPolicy` (chọn logo, huy hiệu hoặc chấm).
+- Test Android (17 test, `MapInteractionTest`) trên emulator Medium Phone API 35: pan, pinch, chạm sau pan/zoom, chọn và bỏ chọn kể cả gian Closed/Unavailable, tìm kiếm và lọc, yêu thích và Locate hai chiều, Reset View giữ trạng thái, xoay màn hình, bàn phím và Legend, logo dùng chung bộ nhớ đệm, hover chuột, chu trình lặp pan/pinch/tap/lọc/Reset.
+- Công cụ dữ liệu: `validate_mall.py` kiểm tra 180 gian, không chồng lấn, mặt tiền và liên thông lối đi; 10 test Python; `validate_brand_assets.py` kiểm tra bộ logo.
+- Lint: 0 lỗi, 6 cảnh báo (phiên bản thư viện mới hơn, `notifyDataSetChanged`, overdraw, `performClick`).
+- Giới hạn: pinch và hover được kiểm tra bằng sự kiện giả lập; chưa thử trên thiết bị thật hoặc API 24.
+
+## 10. Video minh họa
+
+**Đường dẫn video (1–5 phút):** [Xem video minh họa trên Google Drive](https://drive.google.com/file/d/14jtO7SmH7xuGYuf8UQK-U3ksHve3jaCn/view?usp=sharing)
+
+## 11. Tài nguyên bên thứ ba
+
+- Phông chữ: Cormorant Garamond và Be Vietnam Pro (SIL OFL).
+- Biểu tượng: Lucide và Lucide Lab (ISC).
+- Logo thương hiệu: PNG đóng gói cục bộ, dùng để minh họa; nguồn và giấy phép từng logo ở [docs/references/brand-asset-sources.md](docs/references/brand-asset-sources.md). Các nguồn tham khảo bố cục ở [docs/references/sources.md](docs/references/sources.md). Kế hoạch và quy trình làm việc ở [docs/project-plan.md](docs/project-plan.md).
+
+## 12. Nhật ký sử dụng AI Agent
+
+| STT | Công cụ AI | Nội dung Prompt | Hạng mục sử dụng |
+|---|---|---|---|
+| 1 | Codex | Đọc đề thi và tài liệu tham khảo, rà soát project Android có sẵn, rồi đề xuất phạm vi tập trung vào kiến thức di động (Canvas, gesture, tọa độ, state), bỏ backend và các tính năng ngoài đề. Sau khi nhận đề xuất, tôi yêu cầu rút gọn quy trình và đa dạng hóa hình học các gian | Phân tích yêu cầu, chốt phạm vi |
+| 2 | Codex | Đề xuất kiến trúc: tách dữ liệu, trạng thái và lớp vẽ; schema JSON cho gian hàng, khu và tiện ích; quy ước tọa độ. Tôi đọc lại và đối chiếu từng mục với mục 3 của đề trước khi chấp nhận | Thiết kế kiến trúc và dữ liệu |
+| 3 | Codex | Tạo bộ dữ liệu 180 gian (tên, ngành hàng, trạng thái, giờ mở cửa, mô tả) và script sinh mặt bằng cùng script kiểm tra. Tôi xem ảnh xuất ra, đối chiếu số lượng ngành hàng và trạng thái, và chạy lại validator | Sinh dữ liệu giả lập, công cụ kiểm tra |
+| 4 | Codex | Dựng mặt bằng bằng hình học thật dựa trên các sơ đồ trung tâm thương mại tham khảo. Hai bản đầu bị tôi loại vì đa giác méo, lối đi không hợp lý; yêu cầu làm lại cho ngay ngắn hơn. Cuối cùng tôi chọn một mẫu sơ đồ thực tế làm nền hình học và giữ nguyên dữ liệu gian | Thiết kế bố cục, vòng lặp chỉnh sửa |
+| 5 | Codex | Viết lớp Canvas: chuyển đổi tọa độ, Pan có kẹp biên, Pinch-to-Zoom quanh tâm hai ngón, hit-testing trên hình học thật (hình chữ nhật và đa giác lõm). Kèm unit test JVM cho phần tính toán | Canvas, tọa độ, gesture |
+| 6 | Codex | Sửa lỗi pinch: không thu nhỏ về hết mức fit vì `ScaleGestureDetector` ngừng gọi lại khi hai ngón gần nhau. Tôi tự thao tác bằng Ctrl và chuột trên emulator để xác nhận lỗi, sau đó đối chiếu test hồi quy với hành vi thật. Cũng sửa tap nhanh bị listener double-tap nuốt | Debug gesture |
+| 7 | Codex | Làm UI và quản lý trạng thái theo đề: tìm kiếm, lọc, favorites, Legend, Bottom Sheet, Locate, Reset View, giữ trạng thái khi xoay. Tôi đối chiếu với các ảnh phác thảo giao diện đã chuẩn bị | Chức năng UI, state, Bottom Sheet |
+| 8 | Codex | Gỡ lỗi bố cục khi bàn phím và Bottom Sheet làm đổi kích thước vùng bản đồ (zoom lệch, Locate chạy khi layout chưa ổn định). Tôi kiểm tra lại bằng test Android và thao tác trực tiếp | Debug layout và đồng bộ |
+| 9 | Codex | Gom các gian cùng ngành hàng thành cụm chức năng trên đúng 180 vị trí cũ; giữ nguyên ranh giới, hành lang, khu A–F và vị trí 5 gian lớn. Tôi so lại số lượng, vị trí gian lớn và xem ảnh kết quả | Tinh chỉnh dữ liệu |
+| 10 | Codex | Hoàn thiện giao diện: phông chữ, bộ icon Lucide, logo thương hiệu lưu cục bộ, nhãn theo mức zoom, panel bên ở chế độ ngang, viền chọn và hover chuột. Tôi xem ảnh chụp trên emulator, báo các chỗ chưa ổn (căn lề Legend, số trên nút Saved bị cắt, WC đặt giữa lối đi) và yêu cầu sửa | Thiết kế giao diện, tài nguyên |
+| 11 | Codex | Tìm nguyên nhân khi app crash lúc khởi động và khi chạy test: cú pháp SVG của icon, bộ nhớ đệm logo vượt ngưỡng, lỗi native khi vẽ chữ trong vùng cắt đa giác. Tôi kiểm tra logcat, khởi động lại emulator và chạy lại toàn bộ test | Debug, ổn định |
+| 12 | Codex | Đối chiếu từng mục của đề (yêu cầu chức năng, kỹ thuật, danh mục kiểm tra) với mã nguồn; bổ sung test cho gian Closed/Unavailable và chu trình thao tác lặp; rà soát `onDraw` không tạo đối tượng nặng | Kiểm thử, rà soát cuối |
+| 13 | Codex | Thêm huy hiệu tròn theo ngành hàng (màu và biểu tượng riêng) cho gian chưa đủ chỗ hiện logo, chấm tròn cho gian nhỏ hơn; bỏ tên khi đã có logo và bỏ mã gian khỏi giao diện; bổ sung tài liệu kế hoạch dự án. Tôi xem ảnh ở nhiều mức zoom, báo icon hơi to và yêu cầu thu nhỏ | Tinh chỉnh hiển thị bản đồ |
+| 14 | Codex | Nới giới hạn zoom từ 8 lên 12 lần fit nhưng vẫn giữ giới hạn trên và dưới theo đề; đổi tên thương hiệu thành Onni với dấu chấm chữ i cách điệu hình chiếc lá; dọn tài liệu nội bộ khỏi repo | Tinh chỉnh cuối |
+
+**Cách kiểm soát kết quả AI:** mọi đề xuất được đối chiếu với đề thi trước khi dùng; mã được build, chạy unit test và test Android trên emulator, đồng thời xem ảnh chụp màn hình để kiểm tra giao diện. Lỗi do AI tạo ra (gesture, layout, crash) được ghi lại và sửa theo nguyên nhân thực tế, không loại bỏ hay làm yếu test. Các giới hạn còn lại: chưa đo FPS, chưa thử trên thiết bị thật, video do tôi tự quay.
