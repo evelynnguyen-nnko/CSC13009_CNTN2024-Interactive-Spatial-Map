@@ -31,6 +31,6 @@ Xây dựng ứng dụng Android bản đồ trung tâm thương mại **Onni** 
 | 2. Canvas và tương tác | Viewport, Pan, Pinch, hit-testing, Reset, unit test | Bản đồ tương tác đúng sau Pan/Zoom |
 | 3. Giao diện và trạng thái | Tìm kiếm, lọc, yêu thích, Legend, Bottom Sheet, Locate, giữ state khi xoay | Đồng bộ Canvas ↔ Bottom Sheet |
 | 4. Hoàn thiện giao diện | Phông chữ, icon, logo thương hiệu, nhãn theo mức zoom, bố cục ngang, viền chọn, hover | Giao diện đẹp, đọc được ở mọi mức zoom |
-| 5. Kiểm tra và hồ sơ | Đối chiếu đề, bổ sung test, README, nhật ký AI | Sẵn sàng nộp; chỉ còn video |
+| 5. Kiểm tra và hồ sơ | Đối chiếu đề, bổ sung test, README, nhật ký AI | Đã bổ sung link video trong README; quyền truy cập và nội dung video cần được kiểm tra trước khi nộp |
 
 Mỗi giai đoạn chỉ bắt đầu khi giai đoạn trước đã chạy và được xem lại. Giai đoạn 1 cần xem ảnh xem trước và chốt thì mới sang giai đoạn 2.
