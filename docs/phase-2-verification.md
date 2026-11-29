@@ -30,6 +30,12 @@ Năm case: load đủ 180/8 và không chọn nhầm sảnh lõm UNIQLO; pinch/p
 
 Các ảnh `phase-2-fit.png`, `phase-2-zoom-selected.png`, `phase-2-landscape.png` là snapshot riêng Canvas View từ Activity đang chạy, không phải ảnh toàn màn hình hoặc mockup UI. Không dùng ảnh để thay bằng chứng gesture.
 
+### Kiểm tra Ctrl + kéo thật trên emulator
+
+Sinh viên ban đầu báo thấy hai điểm chạm nhưng không zoom. Agent dùng một instrumentation probe tạm, chỉ gắn OnTouchListener trả false để quan sát; không tự phát MotionEvents và không thay đổi code xử lý pinch. Sinh viên thử lại và xác nhận zoom được. Log ngày 29/11/2026 ghi nhận hai pointer từ emulator, tỷ lệ tăng từ 1,0 lên 2,9014 lần fit (15:30:41–15:30:43). Probe đã được gỡ sau chẩn đoán. Đây là xác nhận thao tác chuột qua emulator; chưa phải kiểm tra điện thoại thật, và chưa xác định chắc nguyên nhân lần thử ban đầu.
+
+Để thử: đặt chuột trong vùng bản đồ, giữ Ctrl để hiện hai điểm chạm, giữ chuột trái rồi kéo tăng khoảng cách hai điểm để phóng to, giảm khoảng cách để thu nhỏ. Cần kéo đủ khoảng cách để Android nhận cử chỉ; ở min zoom, kéo thu nhỏ thêm sẽ không đổi hình. Tỷ lệ phần trăm ở góc Running Devices là kích thước hiển thị điện thoại trong IDE, không phải zoom của bản đồ. Hướng dẫn emulator: https://developer.android.com/studio/run/emulator#common-actions.
+
 ## Lỗi đã xử lý và giới hạn
 
 - Test pinch ban đầu giả định mọi span đều được Android áp dụng. Điều chỉnh fixture để hai pointer nằm trong View và xét minimum span/touch slop; pure Java tests vẫn kiểm tra toán focal/min/max chính xác.
